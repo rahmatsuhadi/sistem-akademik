@@ -13,7 +13,10 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'SIAKAD'),
+
+    'school_name' => env('APP_SCHOOL_NAME', 'Darul Falah Cijati'),
+
 
     /*
     |--------------------------------------------------------------------------
