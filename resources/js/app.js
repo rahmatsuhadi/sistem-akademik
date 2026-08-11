@@ -1,7 +1,4 @@
+import Cropper from 'cropperjs';
+import 'cropperjs/dist/cropper.css';
 
-
-import Alpine from 'alpinejs';
-
-window.Alpine = Alpine;
-
-Alpine.start();
+window.Cropper = Cropper;

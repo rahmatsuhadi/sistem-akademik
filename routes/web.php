@@ -3,6 +3,10 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
+use App\Livewire\Guru\GuruForm;
+use App\Livewire\Guru\GuruTable;
+use App\Livewire\Santri\SantriForm;
+use App\Livewire\Santri\SantriTable;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -19,6 +23,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware('admin')->group(function () {
         // Kelola User & Role
         Route::resource('users', UserController::class)->except(['show']);
+
+        // Manajemen Santri
+        Route::get('/santri', SantriTable::class)->name('santri.index');
+        Route::get('/santri/create', SantriForm::class)->name('santri.create');
+        Route::get('/santri/{id}/edit', SantriForm::class)->name('santri.edit');
+
+        // Manajemen Guru
+        Route::get('/guru', GuruTable::class)->name('guru.index');
+        Route::get('/guru/create', GuruForm::class)->name('guru.create');
+        Route::get('/guru/{id}/edit', GuruForm::class)->name('guru.edit');
     });
 
     // === Guru + Admin routes ===
