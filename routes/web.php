@@ -5,6 +5,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use App\Livewire\Guru\GuruForm;
 use App\Livewire\Guru\GuruTable;
+use App\Livewire\Jadwal\JadwalIndex;
 use App\Livewire\Santri\SantriForm;
 use App\Livewire\Santri\SantriTable;
 use Illuminate\Support\Facades\Route;
@@ -33,6 +34,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/guru', GuruTable::class)->name('guru.index');
         Route::get('/guru/create', GuruForm::class)->name('guru.create');
         Route::get('/guru/{id}/edit', GuruForm::class)->name('guru.edit');
+
+        // Manajemen Jadwal Pelajaran (Admin)
+        Route::get('/jadwal', JadwalIndex::class)->name('jadwal.index');
     });
 
     // === Guru + Admin routes ===

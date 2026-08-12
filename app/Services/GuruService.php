@@ -56,6 +56,14 @@ class GuruService
         return Guru::find($id);
     }
 
+    /**
+     * Ambil daftar guru untuk dijadikan opsi dropdown (id + nama), diurutkan abjad.
+     */
+    public function listForSelect(): array
+    {
+        return Guru::query()->orderBy('nama')->pluck('nama', 'id')->toArray();
+    }
+
     public function create(array $data, $foto = null): Guru
     {
         if ($foto) {

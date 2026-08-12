@@ -109,21 +109,23 @@
                 </div>
             @endif
 
-            <!-- Jadwal Pelajaran -->
-            <div class="relative group">
-                <a href="#" class="flex items-center gap-3 px-2 py-2 text-on-surface-variant font-medium text-sm hover:text-on-surface transition"
-                   :class="collapsed ? 'justify-center' : ''">
-                    <div class="w-10 h-10 flex items-center justify-center text-outline shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                        </svg>
+            @if (auth()->user()->isAdmin())
+                <div class="relative group">
+                    <a href="{{ route('jadwal.index') }}" wire:navigate
+                       class="flex items-center gap-3 px-2 py-2 rounded-xl transition-all duration-200 {{ request()->routeIs('jadwal.*') ? 'text-primary font-extrabold' : 'text-on-surface-variant font-medium hover:text-on-surface' }}"
+                       :class="collapsed ? 'justify-center' : ''">
+                        <div class="w-10 h-10 rounded-xl {{ request()->routeIs('jadwal.*') ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant' }} flex items-center justify-center shadow-sm shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <span x-show="!collapsed" class="text-sm whitespace-nowrap transition-opacity duration-200">Jadwal Pelajaran</span>
+                    </a>
+                    <div x-show="collapsed" class="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-3 py-1.5 bg-neutral-900 text-white text-xs font-semibold rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-50 shadow-lg">
+                        Jadwal Pelajaran
                     </div>
-                    <span x-show="!collapsed" class="whitespace-nowrap transition-opacity duration-200">Jadwal Pelajaran</span>
-                </a>
-                <div x-show="collapsed" class="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-3 py-1.5 bg-neutral-900 text-white text-xs font-semibold rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-50 shadow-lg">
-                    Jadwal Pelajaran
                 </div>
-            </div>
+            @endif
 
             <!-- Presensi Santri -->
             <div class="relative group">
