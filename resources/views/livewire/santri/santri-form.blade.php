@@ -65,7 +65,7 @@
                 <div class="md:col-span-2">
                     <x-input-label for="alamat" value="Alamat" :required="true" />
                     <textarea id="alamat" wire:model="form.alamat" rows="2" placeholder="Alamat lengkap tempat tinggal"
-                              class="w-full px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 outline-none border bg-surface-container-lowest border-outline-variant/60 text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-2 focus:ring-primary-container/30 {{ $errors->has('form.alamat') ? 'border-error focus:border-error focus:ring-error/20' : 'hover:border-outline' }}"></textarea>
+                              class="w-full px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 outline-none border bg-surface-container-lowest border-outline-variant/60 text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary-container/30 {{ $errors->has('form.alamat') ? 'border-error focus:border-error focus:ring-error/20' : 'hover:border-outline' }}"></textarea>
                     <x-input-error :messages="$errors->get('form.alamat')" class="mt-2" />
                 </div>
 
@@ -75,9 +75,9 @@
                     <div class="flex items-center gap-4">
                         <div class="w-32 h-32 rounded-sm bg-surface-container flex items-center justify-center text-on-surface-variant shrink-0 overflow-hidden">
                             @if ($fotoUpload)
-                                <img src="{{ $fotoUpload->temporaryUrl() }}" class="w-full h-full object-cover">
+                                <img src="{{ $fotoUpload->temporaryUrl() }}" class="w-full h-full object-cover" alt="Pratinjau foto santri">
                             @elseif ($fotoLama)
-                                <img src="{{ asset('storage/' . $fotoLama) }}" class="w-full h-full object-cover">
+                                <img src="{{ asset('storage/' . $fotoLama) }}" class="w-full h-full object-cover" alt="Pratinjau foto santri">
                             @else
                                 <x-heroicon-o-user class="w-7 h-7" />
                             @endif
@@ -124,14 +124,14 @@
                                             <x-heroicon-o-cloud-arrow-up class="w-6 h-6" />
                                         </div>
                                         <p class="text-sm font-bold text-on-surface">Klik untuk pilih foto atau seret gambar ke sini</p>
-                                        <p class="text-[11px] text-outline mt-1 font-medium">PNG, JPG, atau WEBP (Maks 2MB)</p>
+                                        <p class="text-xs text-outline mt-1 font-medium">PNG, JPG, atau WEBP (Maks 2MB)</p>
                                         <input type="file" @change="selectFile" class="sr-only" accept="image/*">
                                     </label>
                                 </div>
 
                                 <div x-show="imageUrl" class="space-y-3">
                                     <div class="relative w-full h-72 bg-surface-container-low rounded-lg overflow-hidden flex items-center justify-center">
-                                        <img x-ref="image" class="block max-w-full max-h-full">
+                                        <img x-ref="image" class="block max-w-full max-h-full" alt="">
                                     </div>
                                     <div class="flex justify-end">
                                         <label class="text-xs font-bold text-primary hover:underline cursor-pointer flex items-center gap-1">

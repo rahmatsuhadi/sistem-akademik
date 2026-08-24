@@ -7,7 +7,7 @@
 
         <!-- Email Address -->
         <div>
-            <label for="email" class="block text-xs font-bold text-on-surface uppercase tracking-wider mb-1.5">
+            <label for="email" class="block text-sm font-semibold text-on-surface mb-1.5">
                 Alamat Email
             </label>
             <div class="relative">
@@ -31,7 +31,7 @@
 
         <!-- Password -->
         <div x-data="{ showPassword: false }">
-            <label for="password" class="block text-xs font-bold text-on-surface uppercase tracking-wider mb-1.5">
+            <label for="password" class="block text-sm font-semibold text-on-surface mb-1.5">
                 Kata Sandi
             </label>
             <div class="relative">
@@ -65,7 +65,7 @@
                 <input 
                     id="remember_me" 
                     type="checkbox" 
-                    class="rounded border-outline-variant/80 text-primary shadow-sm focus:ring-primary/40 focus:ring-offset-0 w-4 h-4" 
+                    class="rounded border-outline-variant/80 text-primary focus:ring-primary/40 focus:ring-offset-0 w-4 h-4" 
                     name="remember"
                 >
                 <span class="ms-2 text-xs font-semibold text-on-surface-variant">Ingat Saya</span>
@@ -74,7 +74,7 @@
 
         <!-- Submit Button -->
         <div class="pt-2">
-            <x-button variant="primary" size="lg" type="submit" class="w-full shadow-md font-bold tracking-wide">
+            <x-button variant="primary" size="lg" type="submit" class="w-full font-bold tracking-wide">
                 Masuk
             </x-button>
         </div>

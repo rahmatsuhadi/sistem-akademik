@@ -40,7 +40,7 @@
             </div>
             <div>
                 <div class="text-2xl font-extrabold text-on-surface leading-none">{{ $filledCount }}</div>
-                <div class="text-[11px] font-semibold text-on-surface-variant mt-1">Slot terisi</div>
+                <div class="text-xs font-semibold text-on-surface-variant mt-1">Slot terisi</div>
             </div>
         </div>
         <div
@@ -51,7 +51,7 @@
             </div>
             <div>
                 <div class="text-2xl font-extrabold text-primary leading-none">{{ count($kelasOptions) }}</div>
-                <div class="text-[11px] font-semibold text-on-surface-variant mt-1">Kelas KMI</div>
+                <div class="text-xs font-semibold text-on-surface-variant mt-1">Kelas KMI</div>
             </div>
         </div>
         <div
@@ -62,7 +62,7 @@
             </div>
             <div>
                 <div class="text-2xl font-extrabold text-on-surface leading-none">{{ count($optionsKbm) }}</div>
-                <div class="text-[11px] font-semibold text-on-surface-variant mt-1">Slot KBM / hari</div>
+                <div class="text-xs font-semibold text-on-surface-variant mt-1">Slot KBM / hari</div>
             </div>
         </div>
         <div
@@ -73,7 +73,7 @@
             </div>
             <div>
                 <div class="text-2xl font-extrabold text-tertiary leading-none">{{ count($semuaGuru) }}</div>
-                <div class="text-[11px] font-semibold text-on-surface-variant mt-1">Pengajar tersedia</div>
+                <div class="text-xs font-semibold text-on-surface-variant mt-1">Pengajar tersedia</div>
             </div>
         </div>
     </div>
@@ -83,7 +83,7 @@
             <div class="flex flex-wrap items-center gap-2">
                 @foreach ($hariOptions as $day)
                     <button wire:click="$set('hari', '{{ $day }}')" wire:loading.attr="disabled"
-                        class="inline-flex items-center px-3.5 py-2 rounded-sm text-sm font-bold transition-all duration-200 {{ $this->hari === $day ? 'bg-primary text-on-primary shadow-sm' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high' }}">
+                        class="inline-flex items-center px-3.5 py-2 rounded-sm text-sm font-bold transition-all duration-200 {{ $this->hari === $day ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high' }}">
                         {{ $day }}
                     </button>
                 @endforeach
@@ -118,12 +118,12 @@
                     <!-- Toggle Grid / List -->
                     <div class="inline-flex items-center rounded-sm bg-surface-container p-1 lg:col-span-1">
                         <button wire:click="$set('view', 'grid')"
-                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-bold transition-all {{ $view === 'grid' ? 'bg-surface-container-lowest text-primary shadow-sm' : 'text-on-surface-variant' }}">
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-bold transition-all {{ $view === 'grid' ? 'bg-surface-container-lowest text-primary' : 'text-on-surface-variant' }}">
                             <x-heroicon-o-squares-2x2 class="w-4 h-4" />
                             <span class="hidden sm:inline">Matriks</span>
                         </button>
                         <button wire:click="$set('view', 'list')"
-                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-bold transition-all {{ $view === 'list' ? 'bg-surface-container-lowest text-primary shadow-sm' : 'text-on-surface-variant' }}">
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-bold transition-all {{ $view === 'list' ? 'bg-surface-container-lowest text-primary' : 'text-on-surface-variant' }}">
                             <x-heroicon-o-list-bullet class="w-4 h-4" />
                             <span class="hidden sm:inline">List</span>
                         </button>
@@ -199,7 +199,7 @@
                                                         class="text-sm font-extrabold text-on-surface leading-snug truncate">
                                                         {{ $item->mata_pelajaran }}</p>
                                                     <p
-                                                        class="text-[11px] font-semibold text-on-surface-variant mt-0.5 truncate">
+                                                        class="text-xs font-semibold text-on-surface-variant mt-0.5 truncate">
                                                         {{ $item->pengajar ?? ($item->guru->nama ?? ($item->pengajar_label ?? '-')) }}
                                                     </p>
                                                 </div>
@@ -208,13 +208,13 @@
                                                     <button wire:click="edit({{ $item->id }})"
                                                         @click="openForm = true"
                                                         class="p-1.5 rounded-md text-on-surface-variant hover:text-primary hover:bg-primary-fixed/30 transition"
-                                                        title="Edit">
+                                                        title="Edit" aria-label="Edit {{ $item->mata_pelajaran }}">
                                                         <x-heroicon-o-pencil-square class="w-4 h-4" />
                                                     </button>
                                                     <button
                                                         @click="openDelete = true; selectedId = {{ $item->id }}; deletingKbm = '{{ $kbm }}'; deletingTitle = '{{ addslashes($item->mata_pelajaran) }}'"
                                                         class="p-1.5 rounded-md text-on-surface-variant hover:text-error hover:bg-error-container/40 transition"
-                                                        title="Hapus">
+                                                        title="Hapus" aria-label="Hapus {{ $item->mata_pelajaran }}">
                                                         <x-heroicon-o-trash class="w-4 h-4" />
                                                     </button>
                                                 </div>
@@ -222,7 +222,7 @@
                                             <div class="flex flex-wrap gap-1 mt-2">
                                                 @foreach ($item->kelases as $kelasRel)
                                                     <span
-                                                        class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container-lowest border border-outline-variant/30 text-[10px] font-bold text-on-surface-variant">
+                                                        class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container-lowest border border-outline-variant/30 text-xs font-bold text-on-surface-variant">
                                                         {{ $kelasRel->kelas_kmi }}
                                                     </span>
                                                 @endforeach
@@ -256,19 +256,19 @@
                     <thead class="bg-surface-container/60">
                         <tr>
                             <th
-                                class="px-5 py-3.5 text-left text-[11px] font-extrabold text-on-surface-variant uppercase tracking-wider">
+                                class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant">
                                 Hari / KBM</th>
                             <th
-                                class="px-5 py-3.5 text-left text-[11px] font-extrabold text-on-surface-variant uppercase tracking-wider">
+                                class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant">
                                 Mata Pelajaran</th>
                             <th
-                                class="px-5 py-3.5 text-left text-[11px] font-extrabold text-on-surface-variant uppercase tracking-wider hidden md:table-cell">
+                                class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant hidden md:table-cell">
                                 Kelas</th>
                             <th
-                                class="px-5 py-3.5 text-left text-[11px] font-extrabold text-on-surface-variant uppercase tracking-wider hidden lg:table-cell">
+                                class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant hidden lg:table-cell">
                                 Pengajar</th>
                             <th
-                                class="px-5 py-3.5 text-right text-[11px] font-extrabold text-on-surface-variant uppercase tracking-wider">
+                                class="px-5 py-3.5 text-right text-xs font-extrabold text-on-surface-variant">
                                 Aksi</th>
                         </tr>
                     </thead>
@@ -279,7 +279,7 @@
                                 <td class="px-5 py-4 whitespace-nowrap">
                                     <div class="text-sm font-extrabold text-on-surface">{{ $item->hari }}</div>
                                     <div class="text-xs font-semibold text-primary mt-0.5">{{ $item->kbm_ke }}</div>
-                                    <div class="text-[11px] font-medium text-outline tabular-nums">
+                                    <div class="text-xs font-medium text-outline tabular-nums">
                                         {{ $item->jam_mulai }} – {{ $item->jam_selesai }}</div>
                                 </td>
                                 <td class="px-5 py-4">
@@ -294,7 +294,7 @@
                                     <div class="flex flex-wrap gap-1">
                                         @foreach ($item->kelases as $kelasRel)
                                             <span
-                                                class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container text-[11px] font-bold text-on-surface-variant">{{ $kelasRel->kelas_kmi }}</span>
+                                                class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container text-xs font-bold text-on-surface-variant">{{ $kelasRel->kelas_kmi }}</span>
                                         @endforeach
                                     </div>
                                 </td>
@@ -315,7 +315,7 @@
                                 <td class="px-5 py-4 whitespace-nowrap text-right">
                                     <div
                                         class="flex items-center justify-end gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
-                                        <button wire:click="edit({{ $item->id }})" @click="openForm = true">
+                                        <button wire:click="edit({{ $item->id }})" @click="openForm = true" aria-label="Edit {{ $item->mata_pelajaran }}">
                                             <span
                                                 class="inline-flex items-center justify-center p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-primary-fixed/30 transition"
                                                 title="Edit">
@@ -325,7 +325,7 @@
                                         <button
                                             @click="openDelete = true; selectedId = {{ $item->id }}; deletingKbm = '{{ $item->kbm_ke }}'; deletingTitle = '{{ addslashes($item->mata_pelajaran) }}'"
                                             class="inline-flex items-center justify-center p-2 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/40 transition"
-                                            title="Hapus">
+                                            title="Hapus" aria-label="Hapus {{ $item->mata_pelajaran }}">
                                             <x-heroicon-o-trash class="w-4 h-4" />
                                         </button>
                                     </div>
@@ -454,7 +454,7 @@
                                 <button type="button" wire:key="kelas-{{ $k }}"
                                     wire:click="toggleKelas('{{ $k }}')"
                                     class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-xs font-bold cursor-pointer select-none transition-all
-                                    {{ in_array($k, $kelases) ? 'bg-primary text-on-primary border-primary shadow-sm' : 'bg-surface-container-lowest border-outline-variant/60 text-on-surface-variant hover:border-primary/60' }}">
+                                    {{ in_array($k, $kelases) ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container-lowest border-outline-variant/60 text-on-surface-variant hover:border-primary/60' }}">
                                     @if (in_array($k, $kelases))
                                         <x-heroicon-o-check class="w-3.5 h-3.5 shrink-0" />
                                     @endif
@@ -480,7 +480,7 @@
                         <x-input-label for="pengajar_label" value="Pengajar Custom (opsional)" />
                         <x-input id="pengajar_label" wire:model="form.pengajar_label" type="text"
                             placeholder="cth. WALI KELAS / AYAH / wali santri" :error="$errors->has('form.pengajar_label')" />
-                        <p class="text-[11px] font-medium text-on-surface-variant/80 mt-1.5">Gunakan bila pengajar
+                        <p class="text-xs font-medium text-on-surface-variant/80 mt-1.5">Gunakan bila pengajar
                             bukan guru terdaftar.</p>
                         <x-input-error :messages="$errors->get('form.pengajar_label')" class="mt-2" />
                     </div>
@@ -491,7 +491,7 @@
                             Batal
                         </button>
                         <button type="submit"
-                            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl text-on-primary bg-primary border border-transparent hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-1 active:scale-[0.98]"
+                            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl text-on-primary bg-primary border border-transparent hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-1 active:scale-[0.98]"
                             wire:loading.attr="disabled" wire:target="save">
                             <span wire:loading.remove wire:target="save">Simpan Jadwal</span>
                             <span wire:loading wire:target="save">Menyimpan...</span>

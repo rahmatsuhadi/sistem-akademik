@@ -34,8 +34,8 @@
                 <x-heroicon-o-users class="w-5 h-5" />
             </div>
             <div>
-                <div class="text-2xl font-extrabold text-on-surface leading-none">{{ method_exists($santris, 'total') ? $santris->total() : count($santris) }}</div>
-                <div class="text-[11px] font-semibold text-on-surface-variant mt-1">Total santri</div>
+                <div class="text-2xl font-extrabold text-on-surface leading-none tabular-nums">{{ method_exists($santris, 'total') ? $santris->total() : count($santris) }}</div>
+                <div class="text-xs font-semibold text-on-surface-variant mt-1">Total santri</div>
             </div>
         </div>
         <div
@@ -45,8 +45,8 @@
                 <x-heroicon-o-academic-cap class="w-5 h-5" />
             </div>
             <div>
-                <div class="text-2xl font-extrabold text-on-surface leading-none">6</div>
-                <div class="text-[11px] font-semibold text-on-surface-variant mt-1">Kelas KMI</div>
+                <div class="text-2xl font-extrabold text-on-surface leading-none tabular-nums">6</div>
+                <div class="text-xs font-semibold text-on-surface-variant mt-1">Kelas KMI</div>
             </div>
         </div>
         <div
@@ -56,8 +56,8 @@
                 <x-heroicon-o-building-library class="w-5 h-5" />
             </div>
             <div>
-                <div class="text-2xl font-extrabold text-on-surface leading-none">5</div>
-                <div class="text-[11px] font-semibold text-on-surface-variant mt-1">Satuan pendidikan</div>
+                <div class="text-2xl font-extrabold text-on-surface leading-none tabular-nums">5</div>
+                <div class="text-xs font-semibold text-on-surface-variant mt-1">Satuan pendidikan</div>
             </div>
         </div>
         <div
@@ -67,8 +67,8 @@
                 <x-heroicon-o-check-circle class="w-5 h-5" />
             </div>
             <div>
-                <div class="text-2xl font-extrabold text-tertiary leading-none">100%</div>
-                <div class="text-[11px] font-semibold text-on-surface-variant mt-1">Data lengkap</div>
+                <div class="text-2xl font-extrabold text-tertiary leading-none tabular-nums">100%</div>
+                <div class="text-xs font-semibold text-on-surface-variant mt-1">Data lengkap</div>
             </div>
         </div>
     </div>
@@ -122,19 +122,19 @@
                 <thead class="bg-surface-container/60">
                     <tr>
                         <th
-                            class="px-5 py-3.5 text-left text-[11px] font-extrabold text-on-surface-variant uppercase tracking-wider">
+                            class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant">
                             Santri</th>
                         <th
-                            class="px-5 py-3.5 text-left text-[11px] font-extrabold text-on-surface-variant uppercase tracking-wider hidden md:table-cell">
+                            class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant hidden md:table-cell">
                             Tempat, Tanggal lahir</th>
                         <th
-                            class="px-5 py-3.5 text-left text-[11px] font-extrabold text-on-surface-variant uppercase tracking-wider">
+                            class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant">
                             Kelas</th>
                         <th
-                            class="px-5 py-3.5 text-left text-[11px] font-extrabold text-on-surface-variant uppercase tracking-wider hidden lg:table-cell">
+                            class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant hidden lg:table-cell">
                             Satuan Pendidikan</th>
                         <th
-                            class="px-5 py-3.5 text-right text-[11px] font-extrabold text-on-surface-variant uppercase tracking-wider">
+                            class="px-5 py-3.5 text-right text-xs font-extrabold text-on-surface-variant">
                             Aksi</th>
                     </tr>
                 </thead>
@@ -144,7 +144,7 @@
                             <td class="px-5 py-4 whitespace-nowrap">
                                 <div class="flex items-center gap-3">
                                     @if(!empty($santri['foto']))
-                                        <img src="{{ asset('storage/' . $santri['foto']) }}" class="w-8 sm:w-12 h-8 sm:h-12 rounded-full object-cover">
+                                        <img src="{{ asset('storage/' . $santri['foto']) }}" class="w-8 sm:w-12 h-8 sm:h-12 rounded-full object-cover" alt="Foto {{ $santri['nama'] }}">
                                     @else
                                         <x-avatar :name="$santri['nama']" />
                                     @endif
@@ -180,13 +180,13 @@
                                 <div
                                     class="flex items-center justify-end gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
                                     <a href="{{ route('santri.edit', $santri['id']) }}">
-                                        <x-button variant="ghost">
+                                        <x-button variant="ghost" title="Edit" aria-label="Edit {{ $santri['nama'] }}">
                                             <x-heroicon-o-pencil-square class="w-4 h-4" />
                                         </x-button>
                                     </a>
                                     <x-button variant="ghost" 
                                         x-on:click="openDelete = true; selectedId = {{ $santri['id'] }}; selectedName = '{{ addslashes($santri['nama']) }}'"
-                                        title="Hapus">
+                                        title="Hapus" aria-label="Hapus {{ $santri['nama'] }}">
                                         <x-heroicon-o-trash class="w-4 h-4" />
                                     </x-button>
                                 </div>

@@ -14,7 +14,7 @@ class GuruForm extends Component
 
     public bool $isEdit = false;
 
-    public float $cropRatio = 1.0; // 1:1 default ratio
+    public float $cropRatio = 3/4; // 1:1 default ratio
     
     // Konfigurasi file upload
     public int $maxFileSize = 2048; // dalam kilobyte (2MB)

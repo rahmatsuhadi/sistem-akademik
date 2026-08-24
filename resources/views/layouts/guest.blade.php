@@ -10,7 +10,7 @@
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -21,7 +21,7 @@
 
         <div class="relative w-full max-w-[420px] transition-all duration-300">
             <!-- Main Login Card Container -->
-            <div class="bg-surface-container-low border border-outline-variant/40 rounded-2xl shadow-xl shadow-surface-tint/5 overflow-hidden backdrop-blur-sm">
+            <div class="bg-surface-container-low border border-outline-variant/40 rounded-2xl overflow-hidden">
                 <!-- Header Badge / Icon -->
                 <div class="pt-8 pb-4 text-center flex flex-col items-center">
                     <div class="mb-4">

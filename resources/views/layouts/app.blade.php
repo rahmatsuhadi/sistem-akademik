@@ -9,7 +9,6 @@
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        {{-- <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" /> --}}
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
 
         <!-- Scripts -->
@@ -46,12 +45,12 @@
                         <!-- Top Right User & Icons -->
                         <div class="flex items-center gap-3 sm:gap-6">
                             <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-full bg-surface-container-lowest text-primary font-bold flex items-center justify-center text-sm shadow-md overflow-hidden shrink-0">
+                                <div class="w-10 h-10 rounded-full bg-surface-container-lowest text-primary font-bold flex items-center justify-center text-sm shrink-0 overflow-hidden">
                                     {{ strtoupper(substr(Auth::user()->name, 0, 2)) }}
                                 </div>
                                 <div class="text-right hidden md:block">
                                     <div class="text-sm font-bold leading-tight">{{ Auth::user()->name }}</div>
-                                    <div class="text-[11px] text-on-primary-container font-medium">{{ Auth::user()->email }}</div>
+                                    <div class="text-xs text-on-primary-container font-medium">{{ Auth::user()->email }}</div>
                                 </div>
                             </div>
                             

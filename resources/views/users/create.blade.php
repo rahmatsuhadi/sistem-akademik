@@ -1,60 +1,71 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Tambah User') }}
-        </h2>
-    </x-slot>
-
-    <div class="py-12">
-        <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                <form method="POST" action="{{ route('users.store') }}">
-                    @csrf
-
-                    <!-- Name -->
-                    <div class="mb-4">
-                        <x-input-label for="name" :value="__('Nama')" />
-                        <x-text-input id="name" name="name" type="text" class="mt-1 block w-full"
-                                      :value="old('name')" required autofocus />
-                        <x-input-error :messages="$errors->get('name')" class="mt-2" />
-                    </div>
-
-                    <!-- Email -->
-                    <div class="mb-4">
-                        <x-input-label for="email" :value="__('Email')" />
-                        <x-text-input id="email" name="email" type="email" class="mt-1 block w-full"
-                                      :value="old('email')" required />
-                        <x-input-error :messages="$errors->get('email')" class="mt-2" />
-                    </div>
-
-                    <!-- Password -->
-                    <div class="mb-4">
-                        <x-input-label for="password" :value="__('Password')" />
-                        <x-text-input id="password" name="password" type="password" class="mt-1 block w-full"
-                                      required />
-                        <x-input-error :messages="$errors->get('password')" class="mt-2" />
-                    </div>
-
-                    <!-- Role -->
-                    <div class="mb-6">
-                        <x-input-label for="role" :value="__('Role')" />
-                        <select id="role" name="role"
-                                class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
-                            @foreach ($roles as $role)
-                                <option value="{{ $role }}" {{ old('role') === $role ? 'selected' : '' }}>
-                                    {{ ucfirst($role) }}
-                                </option>
-                            @endforeach
-                        </select>
-                        <x-input-error :messages="$errors->get('role')" class="mt-2" />
-                    </div>
-
-                    <div class="flex items-center justify-end gap-4">
-                        <a href="{{ route('users.index') }}" class="text-gray-600 hover:underline">Batal</a>
-                        <x-primary-button>{{ __('Simpan') }}</x-primary-button>
-                    </div>
-                </form>
+    <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/10 px-5 sm:px-6 py-5 sm:py-6 mb-6">
+        <div class="flex items-center gap-2 text-sm font-semibold text-on-surface-variant">
+            <a href="{{ route('users.index') }}" class="inline-flex items-center gap-1 hover:text-primary transition">
+                <x-heroicon-o-arrow-left class="w-4 h-4" />
+                Kelola User
+            </a>
+            <span class="text-outline">/</span>
+            <span class="text-primary">Tambah User</span>
+        </div>
+        <div class="flex items-center gap-4 mt-3">
+            <div class="w-12 h-12 rounded-xl bg-primary-fixed/25 text-primary flex items-center justify-center shrink-0">
+                <x-heroicon-o-user-plus class="w-6 h-6" />
+            </div>
+            <div>
+                <h2 class="text-xl font-extrabold text-on-surface tracking-tight">Tambah User Baru</h2>
+                <p class="text-sm text-on-surface-variant font-medium mt-0.5">Buat akun pengguna untuk akses sistem.</p>
             </div>
         </div>
     </div>
+
+    <form method="POST" action="{{ route('users.store') }}" class="space-y-6">
+        @csrf
+
+        <section class="bg-surface-container-lowest rounded-2xl border border-outline-variant/10 overflow-hidden">
+            <div class="px-6 py-4 bg-surface-container/60 border-b border-outline-variant/15">
+                <h3 class="text-base font-extrabold text-on-surface">Informasi Akun</h3>
+                <p class="text-sm font-medium text-on-surface-variant">Data login dan peran pengguna</p>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                    <x-input-label for="name" value="Nama" :required="true" />
+                    <x-input id="name" name="name" type="text" :value="old('name')" :error="$errors->has('name')" required autofocus />
+                    <x-input-error :messages="$errors->get('name')" class="mt-2" />
+                </div>
+
+                <div>
+                    <x-input-label for="email" value="Email" :required="true" />
+                    <x-input id="email" name="email" type="email" :value="old('email')" :error="$errors->has('email')" required />
+                    <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                </div>
+
+                <div>
+                    <x-input-label for="password" value="Password" :required="true" />
+                    <x-input id="password" name="password" type="password" :error="$errors->has('password')" required />
+                    <x-input-error :messages="$errors->get('password')" class="mt-2" />
+                </div>
+
+                <div>
+                    <x-input-label for="role" value="Role" :required="true" />
+                    <x-select id="role" name="role" :error="$errors->has('role')">
+                        @foreach ($roles as $role)
+                            <option value="{{ $role }}" {{ old('role') === $role ? 'selected' : '' }}>
+                                {{ ucfirst($role) }}
+                            </option>
+                        @endforeach
+                    </x-select>
+                    <x-input-error :messages="$errors->get('role')" class="mt-2" />
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-surface-container/40 border-t border-outline-variant/15 flex items-center justify-end gap-3">
+                <a href="{{ route('users.index') }}">
+                    <x-button variant="ghost">Batal</x-button>
+                </a>
+                <x-button type="submit">Simpan</x-button>
+            </div>
+        </section>
+    </form>
 </x-app-layout>

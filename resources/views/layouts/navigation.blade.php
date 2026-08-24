@@ -53,12 +53,12 @@
         </div>
 
         <!-- Navigation Links -->
-        <nav class="flex-1 overflow-y-auto space-y-1.5 px-3 min-h-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <nav class="flex-1 overflow-y-auto space-y-1.5 px-3 min-h-0 scrollbar-none [&::-webkit-scrollbar]:hidden">
             <div class="relative group">
                 <a href="{{ route('dashboard') }}" 
                    class="flex items-center gap-3 px-2 py-2 rounded-xl transition-all duration-200 {{ request()->routeIs('dashboard') ? 'text-primary font-extrabold' : 'text-on-surface-variant font-medium hover:text-on-surface' }}"
                    :class="collapsed ? 'justify-center' : ''">
-                    <div class="w-10 h-10 rounded-xl {{ request()->routeIs('dashboard') ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant' }} flex items-center justify-center shadow-sm shrink-0">
+                    <div class="w-10 h-10 rounded-xl {{ request()->routeIs('dashboard') ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant' }} flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 00-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                         </svg>
@@ -114,7 +114,7 @@
                     <a href="{{ route('jadwal.index') }}" wire:navigate
                        class="flex items-center gap-3 px-2 py-2 rounded-xl transition-all duration-200 {{ request()->routeIs('jadwal.*') ? 'text-primary font-extrabold' : 'text-on-surface-variant font-medium hover:text-on-surface' }}"
                        :class="collapsed ? 'justify-center' : ''">
-                        <div class="w-10 h-10 rounded-xl {{ request()->routeIs('jadwal.*') ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant' }} flex items-center justify-center shadow-sm shrink-0">
+                        <div class="w-10 h-10 rounded-xl {{ request()->routeIs('jadwal.*') ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant' }} flex items-center justify-center shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                             </svg>
@@ -129,9 +129,10 @@
 
             <!-- Presensi Santri -->
             <div class="relative group">
-                <a href="#" class="flex items-center gap-3 px-2 py-2 text-on-surface-variant font-medium text-sm hover:text-on-surface transition"
+                <a href="{{ route('presensi.index') }}" wire:navigate
+                   class="flex items-center gap-3 px-2 py-2 rounded-xl transition-all duration-200 {{ request()->routeIs('presensi.index') || request()->routeIs('presensi.input') ? 'text-primary font-extrabold' : 'text-on-surface-variant font-medium hover:text-on-surface' }}"
                    :class="collapsed ? 'justify-center' : ''">
-                    <div class="w-10 h-10 flex items-center justify-center text-outline shrink-0">
+                    <div class="w-10 h-10 rounded-xl {{ request()->routeIs('presensi.index') || request()->routeIs('presensi.input') ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant' }} flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
@@ -163,8 +164,8 @@
                 </div>
             @endif
 
-            <div class="pt-4 pb-1 px-2 text-xs font-extrabold text-on-surface tracking-wider overflow-hidden">
-                <span x-show="!collapsed" class="whitespace-nowrap">LAPORAN & AUDIT</span>
+            <div class="pt-4 pb-1 px-2 text-xs font-bold text-on-surface overflow-hidden">
+                <span x-show="!collapsed" class="whitespace-nowrap">Laporan &amp; audit</span>
                 <hr x-show="collapsed" class="border-outline-variant/30 my-2"/>
             </div>
 
@@ -183,6 +184,25 @@
                     Rekap & Laporan
                 </div>
             </div>
+
+            @if (auth()->user()->isAdmin())
+                <!-- Rekap Presensi (Khusus Admin) -->
+                <div class="relative group">
+                    <a href="{{ route('presensi.rekap') }}" wire:navigate
+                       class="flex items-center gap-3 px-2 py-2 rounded-xl transition-all duration-200 {{ request()->routeIs('presensi.rekap') ? 'text-primary font-extrabold' : 'text-on-surface-variant font-medium hover:text-on-surface' }}"
+                       :class="collapsed ? 'justify-center' : ''">
+                        <div class="w-10 h-10 rounded-xl {{ request()->routeIs('presensi.rekap') ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant' }} flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                        <span x-show="!collapsed" class="whitespace-nowrap transition-opacity duration-200">Rekap Presensi</span>
+                    </a>
+                    <div x-show="collapsed" class="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-3 py-1.5 bg-neutral-900 text-white text-xs font-semibold rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-50 shadow-lg">
+                        Rekap Presensi
+                    </div>
+                </div>
+            @endif
 
             @if (auth()->user()->isAdmin())
                 <!-- Audit Trail (Khusus Admin) -->
@@ -209,7 +229,7 @@
             @csrf
             <div class="relative group">
                 <button type="submit" 
-                        class="w-full flex items-center gap-3 px-3 py-3 rounded-2xl bg-surface-container text-primary font-bold text-sm hover:bg-error-container/40 hover:text-error transition duration-200"
+                        class="w-full flex items-center gap-3 px-3 py-3 rounded-xl bg-surface-container text-primary font-bold text-sm hover:bg-error-container/40 hover:text-error transition duration-200"
                         :class="collapsed ? 'justify-center' : ''">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>

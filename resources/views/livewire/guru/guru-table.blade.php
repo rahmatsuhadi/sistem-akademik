@@ -36,7 +36,7 @@
             </div>
             <div>
                 <div class="text-2xl font-extrabold text-on-surface leading-none">{{ count($gurus) }}</div>
-                <div class="text-[11px] font-semibold text-on-surface-variant mt-1">Total guru</div>
+                <div class="text-xs font-semibold text-on-surface-variant mt-1">Total guru</div>
             </div>
         </div>
         <div
@@ -48,7 +48,7 @@
             <div>
                 <div class="text-2xl font-extrabold text-primary leading-none">
                     {{ $gurus->where('status_kepegawaian', 'Tetap')->count() }}</div>
-                <div class="text-[11px] font-semibold text-on-surface-variant mt-1">Status tetap</div>
+                <div class="text-xs font-semibold text-on-surface-variant mt-1">Status tetap</div>
             </div>
         </div>
         <div
@@ -59,7 +59,7 @@
             </div>
             <div>
                 <div class="text-2xl font-extrabold text-on-surface leading-none">{{ count($bagianOptions) }}</div>
-                <div class="text-[11px] font-semibold text-on-surface-variant mt-1">Bagian</div>
+                <div class="text-xs font-semibold text-on-surface-variant mt-1">Bagian</div>
             </div>
         </div>
         <div
@@ -71,7 +71,7 @@
             <div>
                 <div class="text-2xl font-extrabold text-tertiary leading-none">
                     {{ $gurus->where('status_kepegawaian', 'Kontrak')->count() }}</div>
-                <div class="text-[11px] font-semibold text-on-surface-variant mt-1">Status kontrak</div>
+                <div class="text-xs font-semibold text-on-surface-variant mt-1">Status kontrak</div>
             </div>
         </div>
     </div>
@@ -118,19 +118,19 @@
                 <thead class="bg-surface-container/60">
                     <tr>
                         <th
-                            class="px-5 py-3.5 text-left text-[11px] font-extrabold text-on-surface-variant uppercase tracking-wider">
+                            class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant">
                             Guru</th>
                         <th
-                            class="px-5 py-3.5 text-left text-[11px] font-extrabold text-on-surface-variant uppercase tracking-wider hidden md:table-cell">
+                            class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant hidden md:table-cell">
                             Bagian</th>
                         <th
-                            class="px-5 py-3.5 text-left text-[11px] font-extrabold text-on-surface-variant uppercase tracking-wider">
+                            class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant">
                             Status</th>
                         <th
-                            class="px-5 py-3.5 text-left text-[11px] font-extrabold text-on-surface-variant uppercase tracking-wider hidden lg:table-cell">
+                            class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant hidden lg:table-cell">
                             Pendidikan / Kontak</th>
                         <th
-                            class="px-5 py-3.5 text-right text-[11px] font-extrabold text-on-surface-variant uppercase tracking-wider">
+                            class="px-5 py-3.5 text-right text-xs font-extrabold text-on-surface-variant">
                             Aksi</th>
                     </tr>
                 </thead>
@@ -140,7 +140,7 @@
                             <td class="px-5 py-4 whitespace-nowrap">
                                 <div class="flex items-center gap-3">
                                     @if(!empty($guru['foto']))
-                                        <img src="{{ asset('storage/' . $guru['foto']) }}" class="w-8 sm:w-12 h-8 sm:h-12 rounded-full object-cover">
+                                        <img src="{{ asset('storage/' . $guru['foto']) }}" class="w-8 sm:w-12 h-8 sm:h-12 rounded-full object-cover" alt="Foto {{ $guru['nama'] }}">
                                     @else
                                         <x-avatar :name="$guru['nama']" />
                                     @endif
@@ -181,13 +181,13 @@
                                 <div
                                     class="flex items-center justify-end gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
                                     <a href="{{ route('guru.edit', $guru['id']) }}">
-                                        <x-button variant="ghost">
+                                        <x-button variant="ghost" title="Edit" aria-label="Edit {{ $guru['nama'] }}">
                                             <x-heroicon-o-pencil-square class="w-4 h-4" />
                                         </x-button>
                                     </a>
                                     <x-button variant="ghost" 
                                     x-on:click="openDelete = true; selectedId = {{ $guru['id'] }}; selectedName = '{{ addslashes($guru['nama']) }}'"
-                                    title="Hapus">
+                                    title="Hapus" aria-label="Hapus {{ $guru['nama'] }}">
                                         <x-heroicon-o-trash class="w-4 h-4" />
                                     </x-button>
 

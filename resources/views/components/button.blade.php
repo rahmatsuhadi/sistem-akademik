@@ -15,13 +15,13 @@ $sizeClasses = [
 ][$size] ?? 'px-4 py-2 text-sm rounded-lg gap-2';
 
 $variantClasses = [
-    'primary' => 'bg-primary text-on-primary border-transparent hover:bg-primary-container hover:text-on-primary-container focus:ring-primary/40 shadow-sm hover:shadow',
-    'secondary' => 'bg-secondary text-on-secondary border-transparent hover:bg-secondary-container hover:text-on-secondary-container focus:ring-secondary/40 shadow-sm',
+    'primary' => 'bg-primary text-on-primary border-transparent hover:bg-primary-container hover:text-on-primary-container focus:ring-primary/40',
+    'secondary' => 'bg-secondary text-on-secondary border-transparent hover:bg-secondary-container hover:text-on-secondary-container focus:ring-secondary/40',
     'tertiary' => 'bg-tertiary text-on-tertiary border-transparent hover:bg-tertiary-container hover:text-on-tertiary-container focus:ring-tertiary/40',
     'outline' => 'bg-transparent text-on-surface border-outline-variant/80 hover:bg-surface-container-high hover:border-outline focus:ring-outline/30',
     'ghost' => 'bg-transparent text-on-surface-variant border-transparent hover:bg-surface-container-high hover:text-on-surface focus:ring-surface-variant',
-    'danger' => 'bg-error text-on-error border-transparent hover:bg-error-container hover:text-on-error-container focus:ring-error/40 shadow-sm',
-][$variant] ?? 'bg-primary text-on-primary border-transparent hover:bg-primary-container focus:ring-primary/40 shadow-sm';
+    'danger' => 'bg-error text-on-error border-transparent hover:bg-error-container hover:text-on-error-container focus:ring-error/40',
+][$variant] ?? 'bg-primary text-on-primary border-transparent hover:bg-primary-container focus:ring-primary/40';
 
 $classes = $baseClasses . ' ' . $sizeClasses . ' ' . $variantClasses;
 @endphp
