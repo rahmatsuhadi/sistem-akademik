@@ -15,7 +15,7 @@ return [
 
     'name' => env('APP_NAME', 'SIAKAD'),
 
-    'school_name' => env('APP_SCHOOL_NAME', 'SMKN 1 Bantul'),
+    'school_name' => env('APP_SCHOOL_NAME', 'Pondok Pesantren Indah Permata'),
 
 
     /*

@@ -17,7 +17,12 @@
         @stack('styles')
     </head>
     <body class="font-sans antialiased bg-surface text-on-surface min-h-screen">
-        <div x-data="{ mobileOpen: false, collapsed: false }" class="flex min-h-screen relative overflow-x-hidden">
+        <div x-data="{ 
+                mobileOpen: false, 
+                collapsed: {{ request()->cookie('sidebar_collapsed') === 'true' ? 'true' : 'false' }} 
+            }" 
+            x-init="$watch('collapsed', value => document.cookie = 'sidebar_collapsed=' + value + '; path=/; max-age=31536000')"
+            class="flex min-h-screen relative overflow-x-hidden">
             <!-- Sidebar Navigation (Kiri) -->
             @include('layouts.navigation')
 

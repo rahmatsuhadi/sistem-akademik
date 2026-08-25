@@ -14,6 +14,7 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @livewireStyles
     </head>
     <body class="font-sans text-on-surface antialiased bg-surface min-h-screen flex items-center justify-center p-4 selection:bg-primary-container selection:text-on-primary-container">
         <!-- Seamless Islamic Ornament Pattern Background -->
@@ -45,6 +46,7 @@
                 </div>
             </div>
         </div>
+        @livewireScripts
     </body>
 </html>
 

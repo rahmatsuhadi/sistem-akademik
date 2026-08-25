@@ -23,7 +23,7 @@
                     placeholder="ustadz@pesantren.ac.id" 
                     required 
                     autofocus 
-                    autocomplete="username" 
+                    autocomplete="email" 
                 />
             </div>
             <x-input-error :messages="$errors->get('email')" class="mt-1.5" />
@@ -74,7 +74,7 @@
 
         <!-- Submit Button -->
         <div class="pt-2">
-            <x-button variant="primary" size="lg" type="submit" class="w-full font-bold tracking-wide">
+            <x-button variant="primary" size="lg" type="submit" class="w-full font-bold">
                 Masuk
             </x-button>
         </div>

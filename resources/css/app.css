@@ -77,3 +77,8 @@
     --color-attendance-t: #6366F1;
 }
 
+[x-cloak] {
+    display: none !important;
+}
+
+
