@@ -86,6 +86,29 @@ class SantriForm extends Component
         ];
     }
 
+    public function messages(): array
+    {
+        return [
+            'form.nis.unique' => 'NIS sudah terdaftar.',
+            'form.nis.max' => 'NIS maksimal 50 karakter.',
+            'form.nama.required' => 'Nama lengkap wajib diisi.',
+            'form.nama.max' => 'Nama lengkap maksimal 255 karakter.',
+            'form.tempat_lahir.required' => 'Tempat lahir wajib diisi.',
+            'form.tempat_lahir.max' => 'Tempat lahir maksimal 100 karakter.',
+            'form.tanggal_lahir.required' => 'Tanggal lahir wajib diisi.',
+            'form.tanggal_lahir.date' => 'Format tanggal lahir tidak valid.',
+            'form.alamat.required' => 'Alamat wajib diisi.',
+            'form.kelas_kmi.required' => 'Kelas KMI wajib dipilih.',
+            'form.kelas_kmi.in' => 'Pilihan kelas KMI tidak valid.',
+            'form.kelas_umum.required' => 'Kelas umum wajib dipilih.',
+            'form.kelas_umum.in' => 'Pilihan kelas umum tidak valid.',
+            'form.satuan_pendidikan.required' => 'Satuan pendidikan wajib dipilih.',
+            'fotoUpload.image' => 'File foto harus berupa gambar.',
+            'fotoUpload.mimes' => 'Format foto yang didukung hanya: JPG, JPEG, PNG, atau WEBP.',
+            'fotoUpload.max' => 'Ukuran foto maksimal 2MB.',
+        ];
+    }
+
     public function save(SantriService $service): void
     {
         $this->validate();

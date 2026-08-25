@@ -20,6 +20,8 @@ class SantriDetail extends Component
             abort(404);
         }
 
+        $santri->load(['prestasi' => fn ($q) => $q->latest('tanggal')]);
+
         $this->santri = $santri;
     }
 

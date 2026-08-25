@@ -14,11 +14,6 @@
                 <h2 class="text-xl sm:text-2xl font-extrabold text-on-surface tracking-tight">
                     Profil Santri
                 </h2>
-                @if (!empty($santri->nis))
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary-fixed/40 text-on-primary-fixed-variant">
-                        NIS: {{ $santri->nis }}
-                    </span>
-                @endif
             </div>
         </div>
 
@@ -37,6 +32,15 @@
             </a>
         </div>
     </div>
+
+    @if (session()->has('success'))
+        <div class="mb-6 flex items-center gap-3 p-4 bg-primary-fixed/20 border border-primary-fixed-dim/50 rounded-md">
+            <div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+                <x-heroicon-o-check class="w-6 h-6" />
+            </div>
+            <p class="text-sm font-semibold text-on-primary-fixed-variant">{{ session('success') }}</p>
+        </div>
+    @endif
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {{-- Sisi Kiri: Profil Card --}}
@@ -57,10 +61,10 @@
                 <p class="text-xs font-semibold text-outline mt-0.5">{{ $santri->nis ? 'NIS: ' . $santri->nis : 'Belum memiliki NIS' }}</p>
 
                 <div class="flex flex-wrap justify-center gap-1.5 mt-4">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-primary-fixed/30 text-on-primary-fixed-variant">
+                    <span class="inline-flex items-center px-2.5 py-1 text-xs font-bold ">
                         KMI {{ $santri->kelas_kmi }}
                     </span>
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-secondary-fixed/40 text-on-secondary-fixed-variant">
+                    <span class="inline-flex items-center px-2.5 py-1 text-xs font-bold ">
                         Kelas {{ $santri->kelas_umum }}
                     </span>
                 </div>
@@ -89,7 +93,7 @@
             {{-- Informasi Pribadi --}}
             <section class="bg-surface-container-lowest rounded-md border border-outline-variant/10 shadow-xs overflow-hidden">
                 <div class="px-6 py-4 bg-surface-container/60 border-b border-outline-variant/15 flex items-center gap-2.5">
-                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-primary-fixed text-primary">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm  text-primary">
                         <x-heroicon-o-user class="w-5 h-5" />
                     </span>
                     <div>
@@ -112,15 +116,19 @@
                     <div>
                         <dt class="text-xs font-bold text-on-surface-variant/80 uppercase tracking-wider">Tempat, Tanggal Lahir</dt>
                         <dd class="mt-1 font-semibold text-on-surface">
-                            {{ $santri->tempat_lahir }}, 
-                            {{ is_object($santri->tanggal_lahir) ? $santri->tanggal_lahir->translatedFormat('d F Y') : \Carbon\Carbon::parse($santri->tanggal_lahir)->translatedFormat('d F Y') }}
-                            <span class="text-xs text-outline font-medium">({{ \Carbon\Carbon::parse($santri->tanggal_lahir)->age }} tahun)</span>
+                            {{ $santri->tempat_lahir ? $santri->tempat_lahir . ', ' : '' }}{{ \App\Helpers\DateHelper::formatDate($santri->tanggal_lahir) }}
+                            
                         </dd>
                     </div>
 
                     <div>
                         <dt class="text-xs font-bold text-on-surface-variant/80 uppercase tracking-wider">Nama Orang Tua / Wali</dt>
                         <dd class="mt-1 font-semibold text-on-surface">{{ $santri->nama_orang_tua ?? '-' }}</dd>
+                    </div>
+
+                    <div>
+                        <dt class="text-xs font-bold text-on-surface-variant/80 uppercase tracking-wider">Umur</dt>
+                        <dd class="mt-1 font-semibold text-on-surface">{{ $santri->umur ?? '-' }} Tahun</dd>
                     </div>
 
                     <div>
@@ -138,7 +146,7 @@
             {{-- Informasi Akademik --}}
             <section class="bg-surface-container-lowest rounded-md border border-outline-variant/10 shadow-xs overflow-hidden">
                 <div class="px-6 py-4 bg-surface-container/60 border-b border-outline-variant/15 flex items-center gap-2.5">
-                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-secondary-fixed text-secondary">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-secondary">
                         <x-heroicon-o-academic-cap class="w-5 h-5" />
                     </span>
                     <div>
@@ -162,6 +170,67 @@
                         <span class="text-xs font-bold text-on-surface-variant block mb-1">Satuan Pendidikan</span>
                         <span class="text-base font-extrabold text-on-surface">{{ $santri->satuan_pendidikan }}</span>
                     </div>
+                </div>
+            </section>
+
+            {{-- Riwayat Prestasi Santri --}}
+            <section class="bg-surface-container-lowest rounded-md border border-outline-variant/10 shadow-xs overflow-hidden">
+                <div class="px-6 py-4 bg-surface-container/60 border-b border-outline-variant/15 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <span class="inline-flex items-center justify-center w-8 h-8  text-primary">
+                            <x-heroicon-o-trophy class="w-5 h-5" />
+                        </span>
+                        <div>
+                            <h3 class="text-base font-extrabold text-on-surface">Riwayat Prestasi</h3>
+                            <p class="text-xs font-medium text-on-surface-variant">Daftar capaian & kejuaraan yang pernah diraih</p>
+                        </div>
+                    </div>
+                    <a href="{{ route('prestasi.create', ['santri_id' => $santri->id]) }}" wire:navigate>
+                        <x-button variant="outline" size="sm">
+                            <x-heroicon-o-plus class="w-3.5 h-3.5" />
+                            Tambah Prestasi
+                        </x-button>
+                    </a>
+                </div>
+
+                <div class="p-6">
+                    @if ($santri->prestasi && $santri->prestasi->isNotEmpty())
+                        <div class="space-y-3">
+                            @foreach ($santri->prestasi as $p)
+                                <div class="flex items-center justify-between p-3.5 rounded-lg bg-surface-container-low/50 border border-outline-variant/15 hover:bg-surface-container-low transition">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-md bg-primary-fixed/30 text-primary flex items-center justify-center shrink-0">
+                                            <x-heroicon-o-trophy class="w-4 h-4" />
+                                        </div>
+                                        <div>
+                                            <a href="{{ route('prestasi.show', $p->id) }}" wire:navigate class="text-sm font-bold text-on-surface hover:text-primary transition line-clamp-1">
+                                                {{ $p->prestasi }}
+                                            </a>
+                                            <div class="text-xs text-outline font-medium flex items-center gap-2 mt-0.5">
+                                                <span>{{ is_object($p->tanggal) ? $p->tanggal->translatedFormat('d M Y') : \Carbon\Carbon::parse($p->tanggal)->translatedFormat('d M Y') }}</span>
+                                                @if ($p->keterangan)
+                                                    <span>&bull;</span>
+                                                    <span class="line-clamp-1 max-w-xs">{{ $p->keterangan }}</span>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <a href="{{ route('prestasi.show', $p->id) }}" wire:navigate>
+                                            <x-button variant="ghost" size="sm" title="Lihat">
+                                                <x-heroicon-o-eye class="w-4 h-4 text-primary" />
+                                            </x-button>
+                                        </a>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @else
+                        <div class="py-6 text-center text-outline">
+                            <x-heroicon-o-trophy class="w-8 h-8 mx-auto stroke-1 mb-1" />
+                            <p class="text-xs font-semibold">Santri ini belum memiliki catatan prestasi.</p>
+                        </div>
+                    @endif
                 </div>
             </section>
         </div>

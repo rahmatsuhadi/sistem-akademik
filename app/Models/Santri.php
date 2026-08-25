@@ -5,6 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use App\Helpers\DateHelper;
 
 class Santri extends Model
 {
@@ -59,8 +62,20 @@ class Santri extends Model
         return $query->when($satuan, fn (Builder $q) => $q->where('satuan_pendidikan', $satuan));
     }
 
-    public function prestasi(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function prestasi(): HasMany
     {
         return $this->hasMany(PrestasiSantri::class);
     }
+
+    /**
+     * Accessor umur angka .
+     * Penggunaan: $santri->umur
+     */
+    protected function umur(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => DateHelper::calculateAge($this->tanggal_lahir),
+        );
+    }
+
 }

@@ -155,7 +155,6 @@
                                         @if (!empty($santri['nis']))
                                             <div class="text-xs font-semibold text-secondary">NIS: {{ $santri['nis'] }}</div>
                                         @endif
-                                        <div class="text-xs font-medium text-outline">{{ $santri['alamat'] }}</div>
                                     </div>
                                 </div>
                             </td>
@@ -166,7 +165,7 @@
                             <td class="px-5 py-4 whitespace-nowrap">
                                 <div class="flex items-center gap-1.5">
                                     <span
-                                        class="inline-flex items-center px-2.5 py-1 rounded-sm text-xs font-bold bg-primary-fixed/30 text-on-primary-fixed-variant">
+                                        class="inline-flex items-center px-2.5 py-1  text-xs font-bold ">
                                         KMI {{ $santri['kelas_kmi'] }}
                                     </span>
                                     <span
