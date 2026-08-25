@@ -128,6 +128,11 @@
                                     </button>
                                 </div>
                                 
+                                <div x-show="errorMessage" class="mb-4 p-3 rounded-lg bg-error-container/20 border border-error-container text-error text-xs font-semibold flex items-center gap-2">
+                                    <x-heroicon-o-exclamation-triangle class="w-4 h-4 shrink-0" />
+                                    <span x-text="errorMessage"></span>
+                                </div>
+
                                 <div x-show="!imageUrl">
                                     <label @dragover.prevent="dragOver = true"
                                            @dragleave.prevent="dragOver = false"
@@ -236,10 +241,12 @@ document.addEventListener('alpine:init', () => {
             imageUrl: null,
             cropper: null,
             dragOver: false,
+            errorMessage: null,
             ratio: config.ratio || 1,
 
             openModal() {
                 this.showModal = true;
+                this.errorMessage = null;
             },
 
             closeModal() {
@@ -249,9 +256,11 @@ document.addEventListener('alpine:init', () => {
                     this.cropper = null;
                 }
                 this.imageUrl = null;
+                this.errorMessage = null;
             },
 
             selectFile(event) {
+                this.errorMessage = null;
                 const file = event.target.files[0];
                 if (file) {
                     this.loadFile(file);
@@ -261,13 +270,20 @@ document.addEventListener('alpine:init', () => {
 
             dropFile(event) {
                 this.dragOver = false;
+                this.errorMessage = null;
                 const file = event.dataTransfer.files[0];
                 if (file && file.type.startsWith('image/')) {
                     this.loadFile(file);
+                } else if (file) {
+                    this.errorMessage = 'Format file harus berupa gambar (PNG, JPG, WEBP).';
                 }
             },
 
             loadFile(file) {
+                if (file.size > 2 * 1024 * 1024) {
+                    this.errorMessage = 'Ukuran gambar melebihi batas maksimal 2MB.';
+                    return;
+                }
                 this.imageUrl = URL.createObjectURL(file);
                 this.$nextTick(() => {
                     if (this.cropper) {
@@ -284,6 +300,7 @@ document.addEventListener('alpine:init', () => {
 
             cropImage() {
                 if (this.cropper) {
+                    this.errorMessage = null;
                     this.cropper.getCroppedCanvas({
                         width: 512,
                         height: 512,
@@ -293,7 +310,7 @@ document.addEventListener('alpine:init', () => {
                         this.$wire.upload('fotoUpload', file, () => {
                             this.closeModal();
                         }, () => {
-                            alert('Gagal mengupload gambar.');
+                            this.errorMessage = 'Gagal mengupload gambar. Silakan coba lagi.';
                         });
                     }, 'image/jpeg', 0.9);
                 }

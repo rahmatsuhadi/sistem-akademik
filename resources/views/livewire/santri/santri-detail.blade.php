@@ -61,10 +61,10 @@
                 <p class="text-xs font-semibold text-outline mt-0.5">{{ $santri->nis ? 'NIS: ' . $santri->nis : 'Belum memiliki NIS' }}</p>
 
                 <div class="flex flex-wrap justify-center gap-1.5 mt-4">
-                    <span class="inline-flex items-center px-2.5 py-1 text-xs font-bold ">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-sm text-xs font-bold bg-primary-fixed/40 text-primary">
                         KMI {{ $santri->kelas_kmi }}
                     </span>
-                    <span class="inline-flex items-center px-2.5 py-1 text-xs font-bold ">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-sm text-xs font-bold bg-surface-container text-on-surface-variant">
                         Kelas {{ $santri->kelas_umum }}
                     </span>
                 </div>
@@ -195,7 +195,7 @@
 
                 <div class="p-6">
                     @if ($santri->prestasi && $santri->prestasi->isNotEmpty())
-                        <div class="space-y-3">
+                        <div class="space-y-3 max-h-96 overflow-y-auto pr-1">
                             @foreach ($santri->prestasi as $p)
                                 <div class="flex items-center justify-between p-3.5 rounded-lg bg-surface-container-low/50 border border-outline-variant/15 hover:bg-surface-container-low transition">
                                     <div class="flex items-center gap-3">
@@ -256,7 +256,7 @@
 
                 <div class="p-6">
                     @if ($santri->pelanggaran && $santri->pelanggaran->isNotEmpty())
-                        <div class="space-y-3">
+                        <div class="space-y-3 max-h-96 overflow-y-auto pr-1">
                             @foreach ($santri->pelanggaran as $pl)
                                 <div class="flex items-center justify-between p-3.5 rounded-lg bg-surface-container-low/50 border border-outline-variant/15 hover:bg-surface-container-low transition">
                                     <div class="flex items-center gap-3">

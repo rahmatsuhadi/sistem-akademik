@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             SantriSeeder::class,
             JadwalSeeder::class,
+            PresensiSeeder::class,
         ]);
     }
 }

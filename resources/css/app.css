@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/forms";
 
+
 @theme {
     /* Font Family */
     /* --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; */
@@ -18,8 +19,8 @@
     --color-surface-container-highest: #e0e3e5;
     --color-surface-variant: #e0e3e5;
     --color-surface-tint: #1b6b51;
-    --color-on-surface: #191c1e;
-    --color-on-surface-variant: #3f4944;
+    --color-on-surface: #1d1e1f;
+    --color-on-surface-variant: #323232;
     --color-inverse-surface: #2d3133;
     --color-inverse-on-surface: #eff1f3;
 

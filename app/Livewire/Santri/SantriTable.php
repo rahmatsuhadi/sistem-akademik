@@ -74,8 +74,25 @@ class SantriTable extends Component
             'satuan_pendidikan' => $this->satuanPendidikan,
         ], $this->perPage);
 
+        $totalSantri = \App\Models\Santri::count();
+        $totalKelasKmi = count($this->kelasKmiOptions);
+        $totalSatuan = count($this->satuanOptions);
+        
+        $santriLengkap = $totalSantri > 0 
+            ? \App\Models\Santri::whereNotNull('nis')
+                ->whereNotNull('nama_orang_tua')
+                ->whereNotNull('nomor_telepon')
+                ->count() 
+            : 0;
+            
+        $persentaseLengkap = $totalSantri > 0 ? round(($santriLengkap / $totalSantri) * 100) : 0;
+
         return view('livewire.santri.santri-table', [
             'santris' => $data,
+            'totalSantri' => $totalSantri,
+            'totalKelasKmi' => $totalKelasKmi,
+            'totalSatuan' => $totalSatuan,
+            'persentaseLengkap' => $persentaseLengkap,
         ]);
     }
 }

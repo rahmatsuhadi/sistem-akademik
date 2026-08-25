@@ -34,7 +34,7 @@
                 <x-heroicon-o-users class="w-5 h-5" />
             </div>
             <div>
-                <div class="text-2xl font-extrabold text-on-surface leading-none tabular-nums">{{ method_exists($santris, 'total') ? $santris->total() : count($santris) }}</div>
+                <div class="text-2xl font-extrabold text-on-surface leading-none tabular-nums">{{ number_format($totalSantri) }}</div>
                 <div class="text-xs font-semibold text-on-surface-variant mt-1">Total santri</div>
             </div>
         </div>
@@ -45,7 +45,7 @@
                 <x-heroicon-o-academic-cap class="w-5 h-5" />
             </div>
             <div>
-                <div class="text-2xl font-extrabold text-on-surface leading-none tabular-nums">6</div>
+                <div class="text-2xl font-extrabold text-on-surface leading-none tabular-nums">{{ $totalKelasKmi }}</div>
                 <div class="text-xs font-semibold text-on-surface-variant mt-1">Kelas KMI</div>
             </div>
         </div>
@@ -56,7 +56,7 @@
                 <x-heroicon-o-building-library class="w-5 h-5" />
             </div>
             <div>
-                <div class="text-2xl font-extrabold text-on-surface leading-none tabular-nums">5</div>
+                <div class="text-2xl font-extrabold text-on-surface leading-none tabular-nums">{{ $totalSatuan }}</div>
                 <div class="text-xs font-semibold text-on-surface-variant mt-1">Satuan pendidikan</div>
             </div>
         </div>
@@ -67,7 +67,7 @@
                 <x-heroicon-o-check-circle class="w-5 h-5" />
             </div>
             <div>
-                <div class="text-2xl font-extrabold text-tertiary leading-none tabular-nums">100%</div>
+                <div class="text-2xl font-extrabold text-tertiary leading-none tabular-nums">{{ $persentaseLengkap }}%</div>
                 <div class="text-xs font-semibold text-on-surface-variant mt-1">Data lengkap</div>
             </div>
         </div>
@@ -165,7 +165,7 @@
                             <td class="px-5 py-4 whitespace-nowrap">
                                 <div class="flex items-center gap-1.5">
                                     <span
-                                        class="inline-flex items-center px-2.5 py-1  text-xs font-bold ">
+                                        class="inline-flex items-center px-2.5 py-1 rounded-sm text-xs font-bold bg-primary-fixed/40 text-primary">
                                         KMI {{ $santri['kelas_kmi'] }}
                                     </span>
                                     <span

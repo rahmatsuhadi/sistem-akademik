@@ -12,16 +12,16 @@ class UserSeeder extends Seeder
     {
         User::create([
             'name' => 'Administrator',
-            'email' => 'admin@siakad.test',
-            'password' => Hash::make('password'),
+            'email' => 'admin@local.test',
+            'password' => Hash::make('2wsx1qaz'),
             'role' => 'admin',
             'email_verified_at' => now(),
         ]);
 
         User::create([
             'name' => 'Ustadz Demo',
-            'email' => 'guru@siakad.test',
-            'password' => Hash::make('password'),
+            'email' => 'guru@local.test',
+            'password' => Hash::make('2wsx1qaz'),
             'role' => 'guru',
             'email_verified_at' => now(),
         ]);
