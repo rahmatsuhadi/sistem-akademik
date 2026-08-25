@@ -17,33 +17,34 @@ class FileUploadService
      * @param string|null $filename
      * @return string The path to the stored file.
      */
-    public function upload($file, string $directory = 'uploads', ?string $oldFilePath = null, ?string $filename = null): string
+    public function upload($file, string $directory = 'uploads', ?string $oldFilePath = null, ?string $filename = null, string $disk = 'public'): string
     {
         // Hapus file lama jika ada
         if ($oldFilePath) {
-            $this->delete($oldFilePath);
+            $this->delete($oldFilePath, $disk);
         }
 
         // Simpan dengan nama custom jika diberikan
         if ($filename) {
             $extension = $file->getClientOriginalExtension();
-            return $file->storeAs($directory, $filename . '.' . $extension, 'public');
+            return $file->storeAs($directory, $filename . '.' . $extension, $disk);
         }
 
-        // Simpan file baru di disk 'public' dengan nama random (default)
-        return $file->store($directory, 'public');
+        // Simpan file baru di disk dengan nama random (default)
+        return $file->store($directory, $disk);
     }
 
     /**
      * Hapus file dari storage.
      *
      * @param string $filePath
+     * @param string $disk
      * @return bool
      */
-    public function delete(string $filePath): bool
+    public function delete(string $filePath, string $disk = 'public'): bool
     {
-        if (Storage::disk('public')->exists($filePath)) {
-            return Storage::disk('public')->delete($filePath);
+        if (Storage::disk($disk)->exists($filePath)) {
+            return Storage::disk($disk)->delete($filePath);
         }
 
         return false;
