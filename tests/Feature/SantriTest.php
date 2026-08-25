@@ -124,7 +124,7 @@ class SantriTest extends TestCase
             ->assertHasNoErrors()
             ->assertRedirect(route('santri.index'));
 
-        $this->assertDatabaseHas('santris', [
+        $this->assertDatabaseHas('santri', [
             'id' => $santri->id,
             'nama' => 'Santri Terupdate',
         ]);
@@ -148,7 +148,7 @@ class SantriTest extends TestCase
         Livewire::test(SantriTable::class)
             ->call('delete', $santri->id);
 
-        $this->assertDatabaseMissing('santris', [
+        $this->assertDatabaseMissing('santri', [
             'id' => $santri->id,
         ]);
     }

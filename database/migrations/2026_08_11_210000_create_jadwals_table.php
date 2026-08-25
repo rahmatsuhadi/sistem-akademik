@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('jadwals', function (Blueprint $table) {
+        Schema::create('jadwal', function (Blueprint $table) {
             $table->id();
             $table->enum('hari', ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu']);
             $table->enum('kbm_ke', [
@@ -19,7 +19,7 @@ return new class extends Migration
             $table->time('jam_selesai')->nullable();
             $table->string('mata_pelajaran');
             $table->string('buku')->nullable();
-            $table->foreignId('guru_id')->nullable()->constrained('gurus')->nullOnDelete();
+            $table->foreignId('guru_id')->nullable()->constrained('guru')->nullOnDelete();
             $table->string('pengajar_label')->nullable();
             $table->timestamps();
         });
@@ -27,6 +27,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('jadwals');
+        Schema::dropIfExists('jadwal');
     }
 };

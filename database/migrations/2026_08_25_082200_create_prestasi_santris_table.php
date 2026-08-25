@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('prestasi_santris', function (Blueprint $table) {
+        Schema::create('prestasi_santri', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('santri_id')->constrained('santris')->cascadeOnDelete();
+            $table->foreignId('santri_id')->constrained('santri')->cascadeOnDelete();
             $table->date('tanggal');
             $table->string('prestasi');
             $table->text('keterangan')->nullable();
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('prestasi_santris');
+        Schema::dropIfExists('prestasi_santri');
     }
 };

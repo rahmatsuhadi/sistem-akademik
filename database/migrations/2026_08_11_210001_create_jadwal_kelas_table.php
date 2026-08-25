@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('jadwal_kelas', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('jadwal_id')->constrained('jadwals')->cascadeOnDelete();
+            $table->foreignId('jadwal_id')->constrained('jadwal')->cascadeOnDelete();
             $table->string('kelas_kmi');
             $table->timestamps();
 

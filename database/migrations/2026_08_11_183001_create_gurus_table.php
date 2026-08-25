@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('gurus', function (Blueprint $table) {
+        Schema::create('guru', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->string('nip')->unique()->nullable();
@@ -18,16 +18,16 @@ return new class extends Migration
             $table->text('alamat');
             $table->string('foto')->nullable();
             $table->string('kontak');
-            $table->string('pendidikan');
-            $table->enum('status_kepegawaian', ['Pengabdian', 'Kontrak', 'Tetap']);
-            $table->enum('status_pernikahan', ['Lajang', 'Menikah', 'Duda', 'Janda']);
-            $table->string('bagian');
+            $table->enum('pendidikan', ['SMA/K', 'D3', 'S1', 'S2', 'S3']);
+            $table->enum('status_kepegawaian', ['Tetap', 'Kontrak', 'Magang']);
+            $table->enum('status_pernikahan', ['Belum Kawin', 'Kawin', 'Cerai Hidup', 'Cerai Mati']);
+            $table->enum('bagian', ['Pengasuhan', 'Pengajaran', 'Tahfidz']);
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('gurus');
+        Schema::dropIfExists('guru');
     }
 };

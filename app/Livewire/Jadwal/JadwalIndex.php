@@ -114,7 +114,7 @@ class JadwalIndex extends Component
             'form.jam_selesai' => ['nullable', 'date_format:H:i', 'after:form.jam_mulai'],
             'form.mata_pelajaran' => ['required', 'string', 'max:255'],
             'form.buku' => ['nullable', 'string', 'max:255'],
-            'form.guru_id' => ['nullable', 'integer', 'exists:gurus,id'],
+            'form.guru_id' => ['nullable', 'integer', 'exists:guru,id'],
             'form.pengajar_label' => ['nullable', 'string', 'max:255'],
             'kelases' => ['array', 'min:1'],
             'kelases.*' => ['required', 'string', 'in:' . implode(',', $this->optionsKelas)],

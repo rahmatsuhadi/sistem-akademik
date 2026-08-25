@@ -12,7 +12,7 @@ class Jadwal extends Model
 {
     use HasFactory;
 
-    protected $table = 'jadwals';
+    protected $table = 'jadwal';
 
     protected $fillable = [
         'hari',

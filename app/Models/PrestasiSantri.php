@@ -10,7 +10,7 @@ class PrestasiSantri extends Model
 {
     use HasFactory;
 
-    protected $table = 'prestasi_santris';
+    protected $table = 'prestasi_santri';
 
     protected $fillable = [
         'santri_id',

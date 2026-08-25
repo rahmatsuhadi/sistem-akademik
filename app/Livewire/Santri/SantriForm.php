@@ -32,6 +32,8 @@ class SantriForm extends Component
         'tempat_lahir' => '',
         'tanggal_lahir' => '',
         'alamat' => '',
+        'nama_orang_tua' => '',
+        'nomor_telepon' => '',
         'kelas_kmi' => '',
         'kelas_umum' => '',
         'satuan_pendidikan' => '',
@@ -70,11 +72,13 @@ class SantriForm extends Component
     public function rules(): array
     {
         return [
-            'form.nis' => ['nullable', 'string', 'max:50', Rule::unique('santris', 'nis')->ignore($this->santriId)],
+            'form.nis' => ['nullable', 'string', 'max:50', Rule::unique('santri', 'nis')->ignore($this->santriId)],
             'form.nama' => ['required', 'string', 'max:255'],
             'form.tempat_lahir' => ['required', 'string', 'max:100'],
             'form.tanggal_lahir' => ['required', 'date'],
             'form.alamat' => ['required', 'string'],
+            'form.nama_orang_tua' => ['nullable', 'string', 'max:255'],
+            'form.nomor_telepon' => ['nullable', 'string', 'max:50'],
             'form.kelas_kmi' => ['required', 'in:1,2,3,4,5,6'],
             'form.kelas_umum' => ['required', 'in:7,8,9,10,11,12,Kuliah'],
             'form.satuan_pendidikan' => ['required', 'string'],
@@ -87,7 +91,7 @@ class SantriForm extends Component
         $this->validate();
 
         $data = array_intersect_key($this->form, array_flip([
-            'nis', 'nama', 'tempat_lahir', 'tanggal_lahir', 'alamat', 'kelas_kmi', 'kelas_umum', 'satuan_pendidikan',
+            'nis', 'nama', 'tempat_lahir', 'tanggal_lahir', 'alamat', 'nama_orang_tua', 'nomor_telepon', 'kelas_kmi', 'kelas_umum', 'satuan_pendidikan',
         ]));
 
         if (array_key_exists('nis', $data) && trim((string) $data['nis']) === '') {

@@ -10,6 +10,8 @@ class Guru extends Model
 {
     use HasFactory;
 
+    protected $table = 'guru';
+
     protected $fillable = [
         'user_id',
         'nip',

@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('santris', function (Blueprint $table) {
+        Schema::table('santri', function (Blueprint $table) {
             $table->string('nama_orang_tua')->nullable()->after('alamat');
             $table->string('nomor_telepon')->nullable()->after('nama_orang_tua');
         });
@@ -16,7 +16,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('santris', function (Blueprint $table) {
+        Schema::table('santri', function (Blueprint $table) {
             $table->dropColumn(['nama_orang_tua', 'nomor_telepon']);
         });
     }
