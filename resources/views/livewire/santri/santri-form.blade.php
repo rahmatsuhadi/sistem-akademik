@@ -9,9 +9,9 @@
             <span class="text-primary">{{ $isEdit ? 'Edit' : 'Tambah' }} Santri</span>
         </div>
         <div class="flex items-center gap-4 mt-3">
-            <div class="w-12 h-12 rounded-sm bg-primary-fixed/25 text-primary flex items-center justify-center shrink-0">
+            {{-- <div class="w-12 h-12 rounded-sm bg-primary-fixed/25 text-primary flex items-center justify-center shrink-0">
                 <x-heroicon-o-user class="w-6 h-6" />
-            </div>
+            </div> --}}
             <div>
                 <h2 class="text-xl sm:text-lg font-extrabold text-on-surface tracking-tight">
                     {{ $isEdit ? 'Ubah Data Santri' : 'Tambah Santri Baru' }}
@@ -24,7 +24,7 @@
     <form wire:submit="save" class="space-y-6">
         <section class="bg-surface-container-lowest rounded-md border border-outline-variant/10 shadow-xs overflow-hidden">
             <div class="px-6 py-4 bg-surface-container/60 border-b border-outline-variant/15 flex items-center gap-2.5">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-primary-fixed/30 text-primary">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-primary-fixed text-primary">
                     <x-heroicon-o-user class="w-6 h-6" />
                 </span>
                 <div>
@@ -36,36 +36,50 @@
             <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
                     <x-input-label for="nis" value="NIS (Nomor Induk Santri)" />
-                    <x-input id="nis" wire:model="form.nis" type="text" placeholder="cth. 202601001"
-                             :error="$errors->has('form.nis')" />
+                    <x-input id="nis" wire:model="form.nis" type="text" placeholder="202601001"
+                             :error="$errors->has('form.nis')"  />
                     <x-input-error :messages="$errors->get('form.nis')" class="mt-2" />
                 </div>
 
                 <div>
                     <x-input-label for="nama" value="Nama Lengkap" :required="true" />
-                    <x-input id="nama" wire:model="form.nama" type="text" placeholder="cth. Ahmad Fauzi"
-                             :error="$errors->has('form.nama')" />
+                    <x-input id="nama" wire:model="form.nama" type="text" placeholder="Ahmad Rivaldi"
+                             :error="$errors->has('form.nama')" required />
                     <x-input-error :messages="$errors->get('form.nama')" class="mt-2" />
                 </div>
 
                 <div>
                     <x-input-label for="tempat_lahir" value="Tempat Lahir" :required="true" />
-                    <x-input id="tempat_lahir" wire:model="form.tempat_lahir" type="text" placeholder="cth. Bandung"
-                             :error="$errors->has('form.tempat_lahir')" />
+                    <x-input id="tempat_lahir" wire:model="form.tempat_lahir" type="text" placeholder="Bantul"
+                             :error="$errors->has('form.tempat_lahir')" required />
                     <x-input-error :messages="$errors->get('form.tempat_lahir')" class="mt-2" />
                 </div>
 
                 <div>
                     <x-input-label for="tanggal_lahir" value="Tanggal Lahir" :required="true" />
                     <x-input id="tanggal_lahir" wire:model="form.tanggal_lahir" type="date"
-                             :error="$errors->has('form.tanggal_lahir')" />
+                             :error="$errors->has('form.tanggal_lahir')" required />
                     <x-input-error :messages="$errors->get('form.tanggal_lahir')" class="mt-2" />
+                </div>
+
+                <div>
+                    <x-input-label for="nama_orang_tua" value="Nama Orang Tua / Wali" />
+                    <x-input id="nama_orang_tua" wire:model="form.nama_orang_tua" type="text" placeholder="Herman Herlambang"
+                             :error="$errors->has('form.nama_orang_tua')" />
+                    <x-input-error :messages="$errors->get('form.nama_orang_tua')" class="mt-2" />
+                </div>
+
+                <div>
+                    <x-input-label for="nomor_telepon" value="Nomor Telepon / WhatsApp" />
+                    <x-input id="nomor_telepon" wire:model="form.nomor_telepon" type="text" placeholder="081234567890"
+                             :error="$errors->has('form.nomor_telepon')" />
+                    <x-input-error :messages="$errors->get('form.nomor_telepon')" class="mt-2" />
                 </div>
 
                 <div class="md:col-span-2">
                     <x-input-label for="alamat" value="Alamat" :required="true" />
                     <textarea id="alamat" wire:model="form.alamat" rows="2" placeholder="Alamat lengkap tempat tinggal"
-                              class="w-full px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 outline-none border bg-surface-container-lowest border-outline-variant/60 text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary-container/30 {{ $errors->has('form.alamat') ? 'border-error focus:border-error focus:ring-error/20' : 'hover:border-outline' }}"></textarea>
+                              class="w-full px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 outline-none border bg-surface-container-lowest border-outline-variant/60 text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary-container/30 {{ $errors->has('form.alamat') ? 'border-error focus:border-error focus:ring-error/20' : 'hover:border-outline' }}" required></textarea>
                     <x-input-error :messages="$errors->get('form.alamat')" class="mt-2" />
                 </div>
 
@@ -157,7 +171,7 @@
 
         <section class="bg-surface-container-lowest rounded-md border border-outline-variant/10 shadow-xs overflow-hidden">
             <div class="px-6 py-4 bg-surface-container/60 border-b border-outline-variant/15 flex items-center gap-2.5">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-secondary-fixed/40 text-secondary">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-secondary-fixed text-secondary">
                     <x-heroicon-o-academic-cap class="w-6 h-6" />
                 </span>
                 <div>
@@ -169,7 +183,7 @@
             <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div>
                     <x-input-label for="kelas_kmi" value="Kelas KMI" :required="true" />
-                    <x-select id="kelas_kmi" wire:model="form.kelas_kmi" :error="$errors->has('form.kelas_kmi')">
+                    <x-select id="kelas_kmi" wire:model="form.kelas_kmi" :error="$errors->has('form.kelas_kmi')" required>
                         <option value="">-- Pilih Kelas KMI --</option>
                         @foreach ($kelasKmiOptions as $k)
                             <option value="{{ $k }}">KMI {{ $k }}</option>
@@ -180,7 +194,7 @@
 
                 <div>
                     <x-input-label for="kelas_umum" value="Kelas Umum" :required="true" />
-                    <x-select id="kelas_umum" wire:model="form.kelas_umum" :error="$errors->has('form.kelas_umum')">
+                    <x-select id="kelas_umum" wire:model="form.kelas_umum" :error="$errors->has('form.kelas_umum')" required>
                         <option value="">-- Pilih Kelas Umum --</option>
                         @foreach ($kelasUmumOptions as $k)
                             <option value="{{ $k }}">{{ $k }}</option>
@@ -191,7 +205,7 @@
 
                 <div>
                     <x-input-label for="satuan_pendidikan" value="Satuan Pendidikan" :required="true" />
-                    <x-select id="satuan_pendidikan" wire:model="form.satuan_pendidikan" :error="$errors->has('form.satuan_pendidikan')">
+                    <x-select id="satuan_pendidikan" wire:model="form.satuan_pendidikan" :error="$errors->has('form.satuan_pendidikan')" required> 
                         <option value="">-- Pilih Satuan Pendidikan --</option>
                         @foreach ($satuanOptions as $s)
                             <option value="{{ $s }}">{{ $s }}</option>

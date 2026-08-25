@@ -149,7 +149,9 @@
                                         <x-avatar :name="$santri['nama']" />
                                     @endif
                                     <div>
-                                        <div class="text-sm font-extrabold text-on-surface">{{ $santri['nama'] }}</div>
+                                        <a href="{{ route('santri.show', $santri['id']) }}" wire:navigate class="text-sm font-extrabold text-on-surface hover:text-primary transition">
+                                            {{ $santri['nama'] }}
+                                        </a>
                                         @if (!empty($santri['nis']))
                                             <div class="text-xs font-semibold text-secondary">NIS: {{ $santri['nis'] }}</div>
                                         @endif
@@ -179,7 +181,12 @@
                             <td class="px-5 py-4 whitespace-nowrap text-right">
                                 <div
                                     class="flex items-center justify-end gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
-                                    <a href="{{ route('santri.edit', $santri['id']) }}">
+                                    <a href="{{ route('santri.show', $santri['id']) }}" wire:navigate>
+                                        <x-button variant="ghost" title="Lihat Detail" aria-label="Detail {{ $santri['nama'] }}">
+                                            <x-heroicon-o-eye class="w-4 h-4 text-primary" />
+                                        </x-button>
+                                    </a>
+                                    <a href="{{ route('santri.edit', $santri['id']) }}" wire:navigate>
                                         <x-button variant="ghost" title="Edit" aria-label="Edit {{ $santri['nama'] }}">
                                             <x-heroicon-o-pencil-square class="w-4 h-4" />
                                         </x-button>
