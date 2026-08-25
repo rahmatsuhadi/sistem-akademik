@@ -218,7 +218,7 @@
                                     <div class="flex items-center gap-1">
                                         <a href="{{ route('prestasi.show', $p->id) }}" wire:navigate>
                                             <x-button variant="ghost" size="sm" title="Lihat">
-                                                <x-heroicon-o-eye class="w-4 h-4 text-primary" />
+                                                <x-heroicon-o-eye class="w-4 h-4" />
                                             </x-button>
                                         </a>
                                     </div>
@@ -279,7 +279,7 @@
                                     <div class="flex items-center gap-1">
                                         <a href="{{ route('pelanggaran-santri.show', $pl->id) }}" wire:navigate>
                                             <x-button variant="ghost" size="sm" title="Lihat">
-                                                <x-heroicon-o-eye class="w-4 h-4 text-primary" />
+                                                <x-heroicon-o-eye class="w-4 h-4" />
                                             </x-button>
                                         </a>
                                     </div>

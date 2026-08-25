@@ -109,8 +109,9 @@ class PrestasiForm extends Component
             session()->flash('success', 'Prestasi santri baru berhasil dicatat.');
         }
 
+
         if ($this->redirectSantriId) {
-            $this->redirectRoute('santri.show', ['id' => $this->redirectSantriId], navigate: true);
+            $this->redirectRoute('santri.show', ['id' => (int) $data['santri_id']], navigate: true);
         } else {
             $this->redirectRoute('prestasi.index', navigate: true);
         }
@@ -118,13 +119,6 @@ class PrestasiForm extends Component
 
     public function render()
     {
-        $santriOptions = Santri::query()
-            ->select('id', 'nama', 'nis', 'kelas_kmi')
-            ->orderBy('nama')
-            ->get();
-
-        return view('livewire.prestasi.prestasi-form', [
-            'santriOptions' => $santriOptions,
-        ]);
+        return view('livewire.prestasi.prestasi-form');
     }
 }

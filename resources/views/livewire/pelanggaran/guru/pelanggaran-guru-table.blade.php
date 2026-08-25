@@ -151,7 +151,7 @@
                                 <div class="flex items-center justify-end gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
                                     <a href="{{ route('pelanggaran-guru.show', $item->id) }}" wire:navigate>
                                         <x-button variant="ghost" title="Detail" aria-label="Detail {{ $item->pelanggaran }}">
-                                            <x-heroicon-o-eye class="w-4 h-4 text-primary" />
+                                            <x-heroicon-o-eye class="w-4 h-4" />
                                         </x-button>
                                     </a>
                                     <a href="{{ route('pelanggaran-guru.edit', $item->id) }}" wire:navigate>

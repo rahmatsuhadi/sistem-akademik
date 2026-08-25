@@ -182,7 +182,7 @@
                                     class="flex items-center justify-end gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
                                     <a href="{{ route('santri.show', $santri['id']) }}" wire:navigate>
                                         <x-button variant="ghost" title="Lihat Detail" aria-label="Detail {{ $santri['nama'] }}">
-                                            <x-heroicon-o-eye class="w-4 h-4 text-primary" />
+                                            <x-heroicon-o-eye class="w-4 h-4" />
                                         </x-button>
                                     </a>
                                     <a href="{{ route('santri.edit', $santri['id']) }}" wire:navigate>

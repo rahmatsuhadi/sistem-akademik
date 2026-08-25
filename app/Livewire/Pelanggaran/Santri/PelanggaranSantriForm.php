@@ -110,7 +110,7 @@ class PelanggaranSantriForm extends Component
         }
 
         if ($this->redirectSantriId) {
-            $this->redirectRoute('santri.show', ['id' => $this->redirectSantriId], navigate: true);
+            $this->redirectRoute('santri.show', ['id' => (int) $data['santri_id']], navigate: true);
         } else {
             $this->redirectRoute('pelanggaran-santri.index', navigate: true);
         }
@@ -118,13 +118,6 @@ class PelanggaranSantriForm extends Component
 
     public function render()
     {
-        $santriOptions = Santri::query()
-            ->select('id', 'nama', 'nis', 'kelas_kmi')
-            ->orderBy('nama')
-            ->get();
-
-        return view('livewire.pelanggaran.santri.pelanggaran-santri-form', [
-            'santriOptions' => $santriOptions,
-        ]);
+        return view('livewire.pelanggaran.santri.pelanggaran-santri-form');
     }
 }

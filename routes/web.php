@@ -25,8 +25,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Dashboard — role-based view
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Profile (dihapus karena tidak dipakai)
-
     // === Admin-only routes ===
     Route::middleware('admin')->group(function () {
         // Kelola User & Role

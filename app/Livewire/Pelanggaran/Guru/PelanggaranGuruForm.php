@@ -114,13 +114,6 @@ class PelanggaranGuruForm extends Component
 
     public function render()
     {
-        $guruOptions = Guru::query()
-            ->select('id', 'nama', 'nip', 'bagian')
-            ->orderBy('nama')
-            ->get();
-
-        return view('livewire.pelanggaran.guru.pelanggaran-guru-form', [
-            'guruOptions' => $guruOptions,
-        ]);
+        return view('livewire.pelanggaran.guru.pelanggaran-guru-form');
     }
 }
