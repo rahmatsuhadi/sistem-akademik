@@ -7,6 +7,6 @@
         : strtoupper(substr($name, 0, 2));
 @endphp
 
-<div {{ $attributes->merge(['class' => 'w-10 h-10 rounded-full bg-surface-container text-primary font-bold flex items-center justify-center text-sm shrink-0']) }}>
+<div {{ $attributes->merge(['class' => 'w-10 h-10 rounded-full bg-surface-container  font-bold flex items-center justify-center text-sm shrink-0']) }}>
     {{ $initials }}
 </div>

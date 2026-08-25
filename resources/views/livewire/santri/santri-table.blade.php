@@ -219,15 +219,8 @@
             </table>
         </div>
 
-        <div class="px-5 py-3 border-t border-outline-variant/15">
-            @if (is_a($santris, \Illuminate\Pagination\AbstractPaginator::class))
-                {{ $santris->links() }}
-            @else
-                <div class="flex items-center justify-between text-xs font-semibold text-outline">
-                    <span>Menampilkan {{ method_exists($santris, 'count') ? $santris->count() : count($santris) }} santri</span>
-                    <span>Terakhir diperbarui hari ini</span>
-                </div>
-            @endif
+        <div class="px-5 py-4 border-t border-outline-variant/15">
+            {{ $santris->onEachSide(1)->links() }}
         </div>
     </div>
 

@@ -24,7 +24,7 @@
     <form wire:submit="save" class="space-y-6">
         <section class="bg-surface-container-lowest rounded-md border border-outline-variant/10 shadow-xs overflow-hidden">
             <div class="px-6 py-4 bg-surface-container/60 border-b border-outline-variant/15 flex items-center gap-2.5">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-primary-fixed text-primary">
+                <span class="inline-flex items-center justify-center w-8 h-8  text-primary">
                     <x-heroicon-o-user class="w-6 h-6" />
                 </span>
                 <div>
@@ -171,7 +171,7 @@
 
         <section class="bg-surface-container-lowest rounded-md border border-outline-variant/10 shadow-xs overflow-hidden">
             <div class="px-6 py-4 bg-surface-container/60 border-b border-outline-variant/15 flex items-center gap-2.5">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-secondary-fixed text-secondary">
+                <span class="inline-flex items-center justify-center w-8 h-8  text-secondary">
                     <x-heroicon-o-academic-cap class="w-6 h-6" />
                 </span>
                 <div>

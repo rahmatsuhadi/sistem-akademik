@@ -132,7 +132,7 @@
                                 <div class="flex items-center justify-end gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
                                     <a href="{{ route('prestasi.show', $item->id) }}" wire:navigate>
                                         <x-button variant="ghost" title="Detail" aria-label="Detail {{ $item->prestasi }}">
-                                            <x-heroicon-o-eye class="w-4 h-4 text-primary" />
+                                            <x-heroicon-o-eye class="w-4 h-4" />
                                         </x-button>
                                     </a>
                                     <a href="{{ route('prestasi.edit', $item->id) }}" wire:navigate>
@@ -167,14 +167,8 @@
             </table>
         </div>
 
-        <div class="px-5 py-3 border-t border-outline-variant/15">
-            @if (is_a($prestasis, \Illuminate\Pagination\AbstractPaginator::class))
-                {{ $prestasis->links() }}
-            @else
-                <div class="flex items-center justify-between text-xs font-semibold text-outline">
-                    <span>Menampilkan {{ method_exists($prestasis, 'count') ? $prestasis->count() : count($prestasis) }} data prestasi</span>
-                </div>
-            @endif
+        <div class="px-5 py-4 border-t border-outline-variant/15">
+            {{ $prestasis->onEachSide(1)->links() }}
         </div>
     </div>
 

@@ -28,7 +28,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // === Admin-only routes ===
     Route::middleware('admin')->group(function () {
         // Kelola User & Role
-        Route::resource('users', UserController::class)->except(['show']);
+        Route::get('/users', \App\Livewire\Users\UserTable::class)->name('users.index');
+        Route::resource('users', UserController::class)->except(['index', 'show']);
 
         // Manajemen Santri
         Route::get('/santri', SantriTable::class)->name('santri.index');

@@ -27,7 +27,7 @@
             @include('layouts.navigation')
 
             <!-- Main Right Container -->
-            <div class="flex-1 flex flex-col min-w-0 bg-gray-200/60 overflow-x-hidden max-h-screen">
+            <div class="flex-1 flex flex-col min-w-0 bg-gray-200/60 overflow-y-auto min-h-screen">
                 <!-- Top Dark Header Banner (Nuansa Pesantren / Islamic Portal) -->
                 <header class="bg-primary text-on-primary px-4 sm:px-8 pt-6 sm:pt-8 pb-28 sm:pb-32 relative">
                     <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">

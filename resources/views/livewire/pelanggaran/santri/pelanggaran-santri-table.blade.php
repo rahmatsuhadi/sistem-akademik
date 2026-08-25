@@ -181,14 +181,8 @@
             </table>
         </div>
 
-        <div class="px-5 py-3 border-t border-outline-variant/15">
-            @if (is_a($pelanggarans, \Illuminate\Pagination\AbstractPaginator::class))
-                {{ $pelanggarans->links() }}
-            @else
-                <div class="flex items-center justify-between text-xs font-semibold text-outline">
-                    <span>Menampilkan {{ method_exists($pelanggarans, 'count') ? $pelanggarans->count() : count($pelanggarans) }} data pelanggaran</span>
-                </div>
-            @endif
+        <div class="px-5 py-4 border-t border-outline-variant/15">
+            {{ $pelanggarans->onEachSide(1)->links() }}
         </div>
     </div>
 

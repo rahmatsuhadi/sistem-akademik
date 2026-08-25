@@ -3,6 +3,7 @@
 namespace App\Livewire\Santri;
 
 use App\Services\SantriService;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -10,13 +11,20 @@ class SantriTable extends Component
 {
     use WithPagination;
 
+    #[Url(history: true)]
     public string $search = '';
 
+    #[Url(history: true)]
     public string $kelasKmi = '';
 
+    #[Url(history: true)]
     public string $kelasUmum = '';
 
+    #[Url(history: true)]
     public string $satuanPendidikan = '';
+
+    #[Url(as: 'limit', history: true)]
+    public int $perPage = 10;
 
     public array $selected = [];
 
@@ -37,7 +45,7 @@ class SantriTable extends Component
 
     public function updated(string $property): void
     {
-        if (in_array($property, ['kelasKmi', 'kelasUmum', 'satuanPendidikan', 'search'], true)) {
+        if (in_array($property, ['kelasKmi', 'kelasUmum', 'satuanPendidikan', 'search', 'perPage'], true)) {
             $this->selected = [];
             $this->resetPage();
         }
@@ -64,7 +72,7 @@ class SantriTable extends Component
             'kelas_kmi' => $this->kelasKmi,
             'kelas_umum' => $this->kelasUmum,
             'satuan_pendidikan' => $this->satuanPendidikan,
-        ]);
+        ], $this->perPage);
 
         return view('livewire.santri.santri-table', [
             'santris' => $data,
