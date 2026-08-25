@@ -67,6 +67,11 @@ class Santri extends Model
         return $this->hasMany(PrestasiSantri::class);
     }
 
+    public function pelanggaran(): HasMany
+    {
+        return $this->hasMany(PelanggaranSantri::class);
+    }
+
     /**
      * Accessor umur angka .
      * Penggunaan: $santri->umur

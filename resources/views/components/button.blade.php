@@ -6,7 +6,7 @@
 ])
 
 @php
-$baseClasses = 'inline-flex items-center justify-center font-semibold transition-all duration-200 ease-in-out border select-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-1 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none disabled:transform-none';
+$baseClasses = 'inline-flex items-center justify-center font-semibold transition-all duration-200 ease-in-out border select-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-1 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none disabled:transform-none whitespace-nowrap shrink-0';
 
 $sizeClasses = [
     'sm' => 'px-3 py-1.5 text-xs rounded-md gap-1.5',

@@ -1,0 +1,103 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\PelanggaranGuru;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Str;
+
+class PelanggaranGuruService
+{
+    protected FileUploadService $fileUploadService;
+
+    public function __construct(FileUploadService $fileUploadService)
+    {
+        $this->fileUploadService = $fileUploadService;
+    }
+
+    /**
+     * Ambil data pelanggaran guru dengan filter dan pagination.
+     */
+    public function all(array $filters = [], int $perPage = 10): LengthAwarePaginator
+    {
+        return PelanggaranGuru::query()
+            ->with(['guru', 'creator'])
+            ->when(! empty($filters['search']), function ($query) use ($filters) {
+                $term = $filters['search'];
+                $query->where(function ($q) use ($term) {
+                    $q->where('pelanggaran', 'like', "%{$term}%")
+                        ->orWhere('keterangan', 'like', "%{$term}%")
+                        ->orWhereHas('guru', function ($sq) use ($term) {
+                            $sq->where('nama', 'like', "%{$term}%")
+                                ->orWhere('nip', 'like', "%{$term}%");
+                        });
+                });
+            })
+            ->when(! empty($filters['bagian']), function ($query) use ($filters) {
+                $query->whereHas('guru', function ($sq) use ($filters) {
+                    $sq->where('bagian', $filters['bagian']);
+                });
+            })
+            ->latest('tanggal')
+            ->latest('id')
+            ->paginate($perPage);
+    }
+
+    /**
+     * Cari Pelanggaran Guru berdasarkan ID.
+     */
+    public function find(int $id): ?PelanggaranGuru
+    {
+        return PelanggaranGuru::with(['guru', 'creator', 'updater'])->find($id);
+    }
+
+    /**
+     * Simpan data Pelanggaran Guru baru.
+     */
+    public function create(array $data, $dokumenFile = null): PelanggaranGuru
+    {
+        if ($dokumenFile) {
+            $filename = 'pelanggaran-guru-' . Str::slug($data['pelanggaran'] ?? 'dokumen') . '-' . time();
+            $data['dokumen_file'] = $this->fileUploadService->upload($dokumenFile, 'pelanggaran-guru', null, $filename, 'local');
+        }
+
+        return PelanggaranGuru::create($data);
+    }
+
+    /**
+     * Update data Pelanggaran Guru.
+     */
+    public function update(int $id, array $data, $dokumenFile = null): bool
+    {
+        $pelanggaran = $this->find($id);
+        if (! $pelanggaran) {
+            return false;
+        }
+
+        if ($dokumenFile) {
+            $filename = 'pelanggaran-guru-' . Str::slug($data['pelanggaran'] ?? 'dokumen') . '-' . time();
+            $data['dokumen_file'] = $this->fileUploadService->upload($dokumenFile, 'pelanggaran-guru', $pelanggaran->dokumen_file, $filename, 'local');
+        }
+
+        return $pelanggaran->update($data);
+    }
+
+    /**
+     * Hapus data Pelanggaran Guru beserta file dokumen jika ada.
+     */
+    public function delete(int $id): bool
+    {
+        $pelanggaran = $this->find($id);
+        if (! $pelanggaran) {
+            return false;
+        }
+
+        if ($pelanggaran->dokumen_file) {
+            if (! $this->fileUploadService->delete($pelanggaran->dokumen_file, 'local')) {
+                $this->fileUploadService->delete($pelanggaran->dokumen_file, 'public');
+            }
+        }
+
+        return (bool) $pelanggaran->delete();
+    }
+}

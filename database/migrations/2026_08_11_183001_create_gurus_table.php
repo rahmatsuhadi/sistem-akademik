@@ -18,10 +18,10 @@ return new class extends Migration
             $table->text('alamat');
             $table->string('foto')->nullable();
             $table->string('kontak');
-            $table->enum('pendidikan', ['SMA/K', 'D3', 'S1', 'S2', 'S3']);
-            $table->enum('status_kepegawaian', ['Tetap', 'Kontrak', 'Magang']);
-            $table->enum('status_pernikahan', ['Belum Kawin', 'Kawin', 'Cerai Hidup', 'Cerai Mati']);
-            $table->enum('bagian', ['Pengasuhan', 'Pengajaran', 'Tahfidz']);
+            $table->string('pendidikan');
+            $table->string('status_kepegawaian');
+            $table->string('status_pernikahan');
+            $table->string('bagian');
             $table->timestamps();
         });
     }

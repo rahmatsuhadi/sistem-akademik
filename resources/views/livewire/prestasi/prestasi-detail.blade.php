@@ -17,16 +17,16 @@
             </div>
         </div>
 
-        <div class="flex items-center gap-2">
-            <a href="{{ route('prestasi.index') }}" wire:navigate>
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <a href="{{ route('prestasi.index') }}" wire:navigate class="shrink-0">
                 <x-button variant="ghost" size="md">
-                    <x-heroicon-o-arrow-left class="w-4 h-4" />
+                    <x-heroicon-o-arrow-left class="w-4 h-4 shrink-0" />
                     Kembali
                 </x-button>
             </a>
-            <a href="{{ route('prestasi.edit', $prestasi->id) }}" wire:navigate>
+            <a href="{{ route('prestasi.edit', $prestasi->id) }}" wire:navigate class="shrink-0">
                 <x-button variant="primary" size="md">
-                    <x-heroicon-o-pencil-square class="w-4 h-4" />
+                    <x-heroicon-o-pencil-square class="w-4 h-4 shrink-0" />
                     Edit Data
                 </x-button>
             </a>

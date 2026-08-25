@@ -46,6 +46,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/prestasi/{id}/dokumen', [\App\Http\Controllers\PrestasiDokumenController::class, 'show'])->name('prestasi.dokumen');
         Route::get('/prestasi/{id}/edit', \App\Livewire\Prestasi\PrestasiForm::class)->name('prestasi.edit');
 
+        // Manajemen Pelanggaran Santri
+        Route::get('/pelanggaran-santri', \App\Livewire\Pelanggaran\Santri\PelanggaranSantriTable::class)->name('pelanggaran-santri.index');
+        Route::get('/pelanggaran-santri/create', \App\Livewire\Pelanggaran\Santri\PelanggaranSantriForm::class)->name('pelanggaran-santri.create');
+        Route::get('/pelanggaran-santri/{id}/detail', \App\Livewire\Pelanggaran\Santri\PelanggaranSantriDetail::class)->name('pelanggaran-santri.show');
+        Route::get('/pelanggaran-santri/{id}/dokumen', [\App\Http\Controllers\PelanggaranDokumenController::class, 'showSantri'])->name('pelanggaran-santri.dokumen');
+        Route::get('/pelanggaran-santri/{id}/edit', \App\Livewire\Pelanggaran\Santri\PelanggaranSantriForm::class)->name('pelanggaran-santri.edit');
+
+        // Manajemen Pelanggaran Guru
+        Route::get('/pelanggaran-guru', \App\Livewire\Pelanggaran\Guru\PelanggaranGuruTable::class)->name('pelanggaran-guru.index');
+        Route::get('/pelanggaran-guru/create', \App\Livewire\Pelanggaran\Guru\PelanggaranGuruForm::class)->name('pelanggaran-guru.create');
+        Route::get('/pelanggaran-guru/{id}/detail', \App\Livewire\Pelanggaran\Guru\PelanggaranGuruDetail::class)->name('pelanggaran-guru.show');
+        Route::get('/pelanggaran-guru/{id}/dokumen', [\App\Http\Controllers\PelanggaranDokumenController::class, 'showGuru'])->name('pelanggaran-guru.dokumen');
+        Route::get('/pelanggaran-guru/{id}/edit', \App\Livewire\Pelanggaran\Guru\PelanggaranGuruForm::class)->name('pelanggaran-guru.edit');
+
         // Manajemen Jadwal Pelajaran (Admin)
         Route::get('/jadwal', JadwalIndex::class)->name('jadwal.index');
 

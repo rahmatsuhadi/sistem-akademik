@@ -177,7 +177,7 @@
             <section class="bg-surface-container-lowest rounded-md border border-outline-variant/10 shadow-xs overflow-hidden">
                 <div class="px-6 py-4 bg-surface-container/60 border-b border-outline-variant/15 flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
-                        <span class="inline-flex items-center justify-center w-8 h-8  text-primary">
+                        <span class="inline-flex items-center justify-center w-8 h-8 text-primary">
                             <x-heroicon-o-trophy class="w-5 h-5" />
                         </span>
                         <div>
@@ -229,6 +229,67 @@
                         <div class="py-6 text-center text-outline">
                             <x-heroicon-o-trophy class="w-8 h-8 mx-auto stroke-1 mb-1" />
                             <p class="text-xs font-semibold">Santri ini belum memiliki catatan prestasi.</p>
+                        </div>
+                    @endif
+                </div>
+            </section>
+
+            {{-- Riwayat Pelanggaran Santri --}}
+            <section class="bg-surface-container-lowest rounded-md border border-outline-variant/10 shadow-xs overflow-hidden">
+                <div class="px-6 py-4 bg-surface-container/60 border-b border-outline-variant/15 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <span class="inline-flex items-center justify-center w-8 h-8 text-error">
+                            <x-heroicon-o-exclamation-triangle class="w-5 h-5" />
+                        </span>
+                        <div>
+                            <h3 class="text-base font-extrabold text-on-surface">Riwayat Pelanggaran</h3>
+                            <p class="text-xs font-medium text-on-surface-variant">Catatan kedisiplinan dan evaluasi santri</p>
+                        </div>
+                    </div>
+                    <a href="{{ route('pelanggaran-santri.create', ['santri_id' => $santri->id]) }}" wire:navigate>
+                        <x-button variant="outline" size="sm">
+                            <x-heroicon-o-plus class="w-3.5 h-3.5" />
+                            Catat Pelanggaran
+                        </x-button>
+                    </a>
+                </div>
+
+                <div class="p-6">
+                    @if ($santri->pelanggaran && $santri->pelanggaran->isNotEmpty())
+                        <div class="space-y-3">
+                            @foreach ($santri->pelanggaran as $pl)
+                                <div class="flex items-center justify-between p-3.5 rounded-lg bg-surface-container-low/50 border border-outline-variant/15 hover:bg-surface-container-low transition">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-md bg-error-container/30 text-error flex items-center justify-center shrink-0">
+                                            <x-heroicon-o-exclamation-triangle class="w-4 h-4" />
+                                        </div>
+                                        <div>
+                                            <a href="{{ route('pelanggaran-santri.show', $pl->id) }}" wire:navigate class="text-sm font-bold text-on-surface hover:text-primary transition line-clamp-1">
+                                                {{ $pl->pelanggaran }}
+                                            </a>
+                                            <div class="text-xs text-outline font-medium flex items-center gap-2 mt-0.5">
+                                                <span>{{ is_object($pl->tanggal) ? $pl->tanggal->translatedFormat('d M Y') : \Carbon\Carbon::parse($pl->tanggal)->translatedFormat('d M Y') }}</span>
+                                                @if ($pl->keterangan)
+                                                    <span>&bull;</span>
+                                                    <span class="line-clamp-1 max-w-xs">{{ $pl->keterangan }}</span>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <a href="{{ route('pelanggaran-santri.show', $pl->id) }}" wire:navigate>
+                                            <x-button variant="ghost" size="sm" title="Lihat">
+                                                <x-heroicon-o-eye class="w-4 h-4 text-primary" />
+                                            </x-button>
+                                        </a>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @else
+                        <div class="py-6 text-center text-outline">
+                            <x-heroicon-o-check-badge class="w-8 h-8 mx-auto stroke-1 mb-1 text-primary" />
+                            <p class="text-xs font-semibold">Santri ini tidak memiliki catatan pelanggaran.</p>
                         </div>
                     @endif
                 </div>
