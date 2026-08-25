@@ -6,6 +6,9 @@ use App\Http\Controllers\UserController;
 use App\Livewire\Guru\GuruForm;
 use App\Livewire\Guru\GuruTable;
 use App\Livewire\Jadwal\JadwalIndex;
+use App\Livewire\Presensi\PresensiForm;
+use App\Livewire\Presensi\PresensiIndex;
+use App\Livewire\Presensi\PresensiRekap;
 use App\Livewire\Santri\SantriForm;
 use App\Livewire\Santri\SantriTable;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +31,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Manajemen Santri
         Route::get('/santri', SantriTable::class)->name('santri.index');
         Route::get('/santri/create', SantriForm::class)->name('santri.create');
+        Route::get('/santri/{id}/detail', \App\Livewire\Santri\SantriDetail::class)->name('santri.show');
         Route::get('/santri/{id}/edit', SantriForm::class)->name('santri.edit');
 
         // Manajemen Guru
@@ -35,13 +39,25 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/guru/create', GuruForm::class)->name('guru.create');
         Route::get('/guru/{id}/edit', GuruForm::class)->name('guru.edit');
 
+        // Manajemen Prestasi Santri
+        Route::get('/prestasi', \App\Livewire\Prestasi\PrestasiTable::class)->name('prestasi.index');
+        Route::get('/prestasi/create', \App\Livewire\Prestasi\PrestasiForm::class)->name('prestasi.create');
+        Route::get('/prestasi/{id}/detail', \App\Livewire\Prestasi\PrestasiDetail::class)->name('prestasi.show');
+        Route::get('/prestasi/{id}/dokumen', [\App\Http\Controllers\PrestasiDokumenController::class, 'show'])->name('prestasi.dokumen');
+        Route::get('/prestasi/{id}/edit', \App\Livewire\Prestasi\PrestasiForm::class)->name('prestasi.edit');
+
         // Manajemen Jadwal Pelajaran (Admin)
         Route::get('/jadwal', JadwalIndex::class)->name('jadwal.index');
+
+        // Rekap Presensi (Admin only)
+        Route::get('/presensi/rekap', PresensiRekap::class)->name('presensi.rekap');
     });
 
     // === Guru + Admin routes ===
     Route::middleware('role:admin,guru')->group(function () {
-        // Presensi & Jadwal (akan diimplementasi di task berikutnya)
+        // Modul Presensi (Open System)
+        Route::get('/presensi', PresensiIndex::class)->name('presensi.index');
+        Route::get('/presensi/input/{jadwalId}', PresensiForm::class)->name('presensi.input');
     });
 });
 
