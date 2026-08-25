@@ -18,6 +18,8 @@ class Santri extends Model
         'tempat_lahir',
         'tanggal_lahir',
         'alamat',
+        'nama_orang_tua',
+        'nomor_telepon',
         'foto',
         'kelas_kmi',
         'kelas_umum',
@@ -55,5 +57,10 @@ class Santri extends Model
     public function scopeFilterSatuanPendidikan(Builder $query, ?string $satuan): Builder
     {
         return $query->when($satuan, fn (Builder $q) => $q->where('satuan_pendidikan', $satuan));
+    }
+
+    public function prestasi(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PrestasiSantri::class);
     }
 }
