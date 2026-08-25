@@ -17,6 +17,16 @@ class PelanggaranDokumenController extends Controller
     {
         $pelanggaran = PelanggaranSantri::findOrFail($id);
 
+        return $this->serveFile($pelanggaran->dokumen_file, $request->boolean('download'));
+    }
+
+    /**
+     * Tampilkan via access token.
+     */
+    public function showSantriPublic(Request $request, string $token): Response
+    {
+        $pelanggaran = PelanggaranSantri::where('access_token', $token)->firstOrFail();
+
         if (! $pelanggaran->dokumen_file) {
             abort(404, 'Dokumen bukti pelanggaran tidak ditemukan.');
         }

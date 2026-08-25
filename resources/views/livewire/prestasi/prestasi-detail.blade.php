@@ -24,6 +24,19 @@
                     Kembali
                 </x-button>
             </a>
+
+            @if ($prestasi->dokumen_file && $prestasi->access_token)
+                <div x-data="{ copied: false }">
+                    <x-button type="button"
+                              variant="outline"
+                              size="md"
+                              @click="navigator.clipboard.writeText('{{ route('public.prestasi.dokumen', $prestasi->access_token) }}'); copied = true; setTimeout(() => copied = false, 2500)">
+                        <x-heroicon-o-link class="w-4 h-4 text-primary shrink-0" />
+                        <span x-text="copied ? 'Link Tersalin! ✓' : 'Salin Link Dokumen'">Salin Link Dokumen</span>
+                    </x-button>
+                </div>
+            @endif
+
             <a href="{{ route('prestasi.edit', $prestasi->id) }}" wire:navigate class="shrink-0">
                 <x-button variant="primary" size="md">
                     <x-heroicon-o-pencil-square class="w-4 h-4 shrink-0" />

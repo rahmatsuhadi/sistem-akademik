@@ -6,6 +6,7 @@ use App\Traits\Blameable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 class PelanggaranSantri extends Model
 {
@@ -19,9 +20,19 @@ class PelanggaranSantri extends Model
         'pelanggaran',
         'keterangan',
         'dokumen_file',
+        'access_token',
         'created_by',
         'updated_by',
     ];
+
+    protected static function booted(): void
+    {
+        static::creating(function ($model) {
+            if (empty($model->access_token)) {
+                $model->access_token = Str::random(40);
+            }
+        });
+    }
 
     protected function casts(): array
     {

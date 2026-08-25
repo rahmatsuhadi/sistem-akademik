@@ -17,6 +17,10 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
+//  Public Access Token Routes 
+Route::get('/dokumen/prestasi/{token}', [\App\Http\Controllers\PrestasiDokumenController::class, 'showPublic'])->name('public.prestasi.dokumen');
+Route::get('/dokumen/pelanggaran-santri/{token}', [\App\Http\Controllers\PelanggaranDokumenController::class, 'showSantriPublic'])->name('public.pelanggaran-santri.dokumen');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     // Dashboard — role-based view
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');

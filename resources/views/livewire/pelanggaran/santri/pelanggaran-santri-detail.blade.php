@@ -24,6 +24,18 @@
                     Kembali
                 </x-button>
             </a>
+
+            @if ($pelanggaran->dokumen_file && $pelanggaran->access_token)
+                <div x-data="{ copied: false }">
+                    <x-button type="button"
+                              variant="outline"
+                              size="md"
+                              @click="navigator.clipboard.writeText('{{ route('public.pelanggaran-santri.dokumen', $pelanggaran->access_token) }}'); copied = true; setTimeout(() => copied = false, 2500)">
+                        <x-heroicon-o-link class="w-4 h-4 text-primary shrink-0" />
+                        <span x-text="copied ? 'Link Tersalin! ✓' : 'Salin Link Bukti'">Salin Link Bukti</span>
+                    </x-button>
+                </div>
+            @endif
            
             <a href="{{ route('pelanggaran-santri.edit', $pelanggaran->id) }}" wire:navigate class="shrink-0">
                 <x-button variant="primary" size="md">
