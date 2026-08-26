@@ -28,61 +28,63 @@
     <!-- Main Form Formular -->
     <form wire:submit="save" class="space-y-8">
         
-        <!-- Section 1: Upload Foto Profil Santri -->
-        <div class="bg-white border border-outline shadow-sm p-6 space-y-6 rounded-lg" x-data="imageCropper({ ratio: {{ $cropRatio }} })">
-            <div class="border-b border-outline pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                    <h3 class="text-base font-extrabold text-primary tracking-tight flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 bg-secondary rounded-full"></span>
-                        Foto Profil & Dokumen Pasfoto Santri
-                    </h3>
-                    <p class="text-xs text-on-surface-variant/80 mt-0.5">Unggah pasfoto resmi mengenakan peci/jilbab latar belakang hijau atau merah</p>
-                </div>
-                <span class="text-[11px] font-mono font-bold text-secondary-dark bg-secondary/10 border border-secondary/30 px-2.5 py-1 rounded self-start sm:self-auto">
-                    Format: {{ strtoupper(implode(', ', $allowedExtensions)) }} (Max {{ $maxFileSize / 1024 }}MB)
-                </span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+        <!-- Section 1: Upload Foto Profil Santri (Minimalist Single-Row Strip) -->
+        <div class="bg-white border border-outline p-4 sm:p-5 rounded-lg" x-data="imageCropper({ ratio: {{ $cropRatio }} })">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 
-                <!-- Preview Box -->
-                <div class="sm:col-span-4 flex flex-col items-center justify-center">
-                    <div class="w-40 h-48 rounded border-2 border-dashed border-secondary/60 bg-surface-bright relative overflow-hidden flex flex-col items-center justify-center text-center p-2 group shadow-inner">
+                <!-- Left: Photo Thumbnail + Spec Info -->
+                <div class="flex items-center gap-4">
+                    <!-- Photo 3:4 Frame -->
+                    <div class="w-16 h-20 sm:w-20 sm:h-24 rounded border border-outline bg-surface-bright relative overflow-hidden shrink-0 flex flex-col items-center justify-center group">
                         @if ($fotoUpload)
-                            <img src="{{ $fotoUpload->temporaryUrl() }}" class="w-full h-full object-cover rounded" alt="Pratinjau foto santri">
+                            <img src="{{ $fotoUpload->temporaryUrl() }}" class="w-full h-full object-cover" alt="Foto santri">
+                            <button type="button" @click="openModal()" class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                                <x-heroicon-o-pencil-square class="w-4 h-4" />
+                            </button>
                         @elseif ($fotoLama)
-                            <img src="{{ asset('storage/' . $fotoLama) }}" class="w-full h-full object-cover rounded" alt="Pratinjau foto santri">
+                            <img src="{{ asset('storage/' . $fotoLama) }}" class="w-full h-full object-cover" alt="Foto santri">
+                            <button type="button" @click="openModal()" class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                                <x-heroicon-o-pencil-square class="w-4 h-4" />
+                            </button>
                         @else
-                            <div class="flex flex-col items-center justify-center space-y-2 p-4">
-                                <div class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center">
-                                    <x-heroicon-o-camera class="w-6 h-6 text-secondary-dark" />
-                                </div>
-                                <span class="text-xs font-bold text-primary">Belum Ada Foto</span>
-                                <span class="text-[10px] text-on-surface-variant/60">Rasio 3x4 atau 4x6</span>
-                            </div>
+                            <button type="button" @click="openModal()" class="w-full h-full flex flex-col items-center justify-center text-stone-400 hover:text-stone-700 hover:bg-surface-dim transition p-1">
+                                <x-heroicon-o-camera class="w-5 h-5 text-secondary-dark mb-0.5" />
+                                <span class="text-[10px] font-mono font-bold text-on-surface-variant/70">3:4</span>
+                            </button>
                         @endif
+
+                        <div wire:loading wire:target="fotoUpload" class="absolute inset-0 bg-white/80 flex items-center justify-center">
+                            <svg class="animate-spin h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                        </div>
+                    </div>
+
+                    <!-- Spec Info -->
+                    <div>
+                        <h3 class="text-sm font-extrabold text-primary tracking-tight">Pasfoto Santri</h3>
+                        <ul class="text-xs text-on-surface-variant/80 space-y-1 mt-1">
+                            <li class="flex items-center gap-1.5">
+                                <span class="w-1 h-1 rounded-full bg-secondary shrink-0"></span>
+                                <span>Gunakan ekstensi berkas <strong class="font-mono text-primary">{{ strtoupper(implode(', ', $allowedExtensions)) }}</strong></span>
+                            </li>
+                            <li class="flex items-center gap-1.5">
+                                <span class="w-1 h-1 rounded-full bg-secondary shrink-0"></span>
+                                <span>Pastikan ukuran file maksimal <strong class="font-mono text-primary">{{ $maxFileSize / 1024 }}MB</strong></span>
+                            </li>
+                            <li class="flex items-center gap-1.5">
+                                <span class="w-1 h-1 rounded-full bg-secondary shrink-0"></span>
+                                <span>Gunakan rasio pasfoto <strong class="font-mono text-primary">3:4</strong></span>
+                            </li>
+                        </ul>
+                        @error('fotoUpload') <x-input-error :messages="$errors->get('fotoUpload')" class="mt-1" /> @enderror
                     </div>
                 </div>
 
-                <!-- Upload Drag & Drop Trigger -->
-                <div class="sm:col-span-8 space-y-4">
-                    <div class="border-2 border-dashed border-outline bg-surface-bright p-6 rounded text-center transition flex flex-col items-center justify-center space-y-3 relative">
-                        <x-heroicon-o-cloud-arrow-up class="w-8 h-8 text-primary" />
-                        <div>
-                            <p class="text-xs font-bold text-primary">Pilih berkas pasfoto santri dari perangkat Anda</p>
-                            <p class="text-[11px] text-on-surface-variant/80 mt-0.5">Disarankan menggunakan fitur potong gambar agar hasil maksimal</p>
-                        </div>
-
-                        <x-button variant="primary" size="sm" type="button" @click="openModal()">
-                            <x-heroicon-o-scissors class="w-4 h-4" />
-                            <span>Pilih & Potong Foto</span>
-                        </x-button>
-                        
-                        <div wire:loading wire:target="fotoUpload" class="absolute inset-0 bg-white/80 rounded flex items-center justify-center">
-                            <svg class="animate-spin h-6 w-6 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-                        </div>
-                    </div>
-                    @error('fotoUpload') <x-input-error :messages="$errors->get('fotoUpload')" class="mt-1" /> @enderror
+                <!-- Right: Upload Button -->
+                <div class="shrink-0 self-start sm:self-auto">
+                    <x-button variant="outline" size="sm" type="button" @click="openModal()">
+                        <x-heroicon-o-arrow-up-tray class="w-4 h-4" />
+                        <span>{{ ($fotoUpload || $fotoLama) ? 'Ubah Foto' : 'Unggah Foto' }}</span>
+                    </x-button>
                 </div>
 
             </div>
@@ -121,8 +123,8 @@
                                 <div class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center mb-2.5">
                                     <x-heroicon-o-cloud-arrow-up class="w-6 h-6 text-secondary-dark" />
                                 </div>
-                                <p class="text-xs font-bold text-primary">Klik untuk pilih foto atau seret gambar ke sini</p>
-                                <p class="text-[11px] text-on-surface-variant/80 mt-1">PNG, JPG, atau WEBP (Maks 2MB)</p>
+                                <p class="text-sm font-bold text-primary">Klik untuk pilih foto atau seret gambar ke sini</p>
+                                <p class="text-xs text-on-surface-variant/80 mt-1">PNG, JPG, atau WEBP (Maks 2MB)</p>
                                 <input type="file" @change="selectFile" class="sr-only" accept="image/*">
                             </label>
                         </div>
@@ -141,10 +143,10 @@
                         </div>
 
                         <div class="mt-6 flex justify-end gap-2 pt-3 border-t border-outline">
-                            <x-button variant="outline" size="sm" type="button" @click="closeModal()">
+                            <x-button variant="outline"  type="button" @click="closeModal()">
                                 Batal
                             </x-button>
-                            <x-button variant="primary" size="sm" type="button" @click="cropImage" x-bind:disabled="!cropper || !imageUrl">
+                            <x-button variant="primary"  type="button" @click="cropImage" x-bind:disabled="!cropper || !imageUrl">
                                 Potong & Upload
                             </x-button>
                         </div>
@@ -154,7 +156,7 @@
         </div>
 
         <!-- Section 2: Data Diri Santri -->
-        <div class="bg-white border border-outline shadow-sm p-6 space-y-6 rounded-lg">
+        <div class="bg-white border border-outline p-6 space-y-6 rounded-lg">
             <div class="border-b border-outline pb-3">
                 <h3 class="text-base font-extrabold text-primary tracking-tight flex items-center gap-2">
                     <span class="w-2.5 h-2.5 bg-secondary rounded-full"></span>
@@ -174,7 +176,7 @@
 
                 <!-- NIS -->
                 <div>
-                    <x-input-label for="nis" value="NIS (Nomor Induk Santri)" />
+                    <x-input-label for="nis" value="NIS" />
                     <x-input type="text" id="nis" wire:model="form.nis" placeholder="202601001" class="font-mono" :error="$errors->has('form.nis')" />
                     <x-input-error :messages="$errors->get('form.nis')" class="mt-1" />
                 </div>
@@ -197,7 +199,7 @@
         </div>
 
         <!-- Section 3: Penempatan Akademik & Asrama -->
-        <div class="bg-white border border-outline shadow-sm p-6 space-y-6 rounded-lg">
+        <div class="bg-white border border-outline p-6 space-y-6 rounded-lg">
             <div class="border-b border-outline pb-3">
                 <h3 class="text-base font-extrabold text-primary tracking-tight flex items-center gap-2">
                     <span class="w-2.5 h-2.5 bg-secondary rounded-full"></span>
@@ -248,7 +250,7 @@
         </div>
 
         <!-- Section 4: Informasi Wali & Kontak Darurat -->
-        <div class="bg-white border border-outline shadow-sm p-6 space-y-6 rounded-lg">
+        <div class="bg-white border border-outline p-6 space-y-6 rounded-lg">
             <div class="border-b border-outline pb-3">
                 <h3 class="text-base font-extrabold text-primary tracking-tight flex items-center gap-2">
                     <span class="w-2.5 h-2.5 bg-secondary rounded-full"></span>
@@ -284,7 +286,7 @@
         </div>
 
         <!-- Bottom Action Buttons -->
-        <div class="p-4 bg-white border border-outline flex items-center justify-between shadow-sm rounded-lg">
+        <div class="p-4 bg-white border border-outline flex items-center justify-between rounded-lg">
             <x-button variant="outline" size="md" :href="route('santri.index')" wire:navigate>
                 Batal
             </x-button>

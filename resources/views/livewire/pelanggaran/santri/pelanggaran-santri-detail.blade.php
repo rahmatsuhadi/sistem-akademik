@@ -49,7 +49,7 @@
         <div class="lg:col-span-4 space-y-6">
             
             <!-- Profil Santri Card -->
-            <div class="bg-white border border-outline rounded-lg p-6 text-center shadow-sm space-y-4">
+            <div class="bg-white border border-outline rounded-lg p-6 text-center space-y-4">
                 <div class="border-b border-outline pb-2 text-left">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-secondary-dark font-mono">Santri Bersangkutan</h3>
                 </div>
@@ -97,27 +97,27 @@
             </div>
 
             <!-- Ringkasan Waktu & Pencatat Card -->
-            <div class="bg-white border border-outline rounded-lg p-5 shadow-sm space-y-3.5 text-xs">
+            <div class="bg-white border border-outline rounded-lg p-5 space-y-3.5 text-xs">
                 <div class="border-b border-outline pb-2">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-secondary-dark font-mono">Informasi Riwayat</h3>
                 </div>
 
                 <div class="flex items-center justify-between">
-                    <span class="text-on-surface-variant/70 font-medium">Tanggal Pelanggaran</span>
+                    <span class="text-stone-500 font-semibold">Tanggal Pelanggaran</span>
                     <span class="font-bold text-primary">
                         {{ is_object($pelanggaran->tanggal) ? $pelanggaran->tanggal->translatedFormat('d F Y') : \Carbon\Carbon::parse($pelanggaran->tanggal)->translatedFormat('d F Y') }}
                     </span>
                 </div>
 
                 <div class="flex items-center justify-between">
-                    <span class="text-on-surface-variant/70 font-medium">Dicatat Pada</span>
+                    <span class="text-stone-500 font-semibold">Dicatat Pada</span>
                     <span class="font-mono text-on-surface">
                         {{ $pelanggaran->created_at->translatedFormat('d M Y, H:i') }}
                     </span>
                 </div>
 
                 <div class="pt-2 border-t border-outline flex items-center justify-between">
-                    <span class="text-on-surface-variant/70 font-medium">Dicatat Oleh</span>
+                    <span class="text-stone-500 font-semibold">Dicatat Oleh</span>
                     <span class="font-bold text-primary">
                         {{ $pelanggaran->creator->name ?? 'Sistem / Tidak Diketahui' }}
                     </span>
@@ -125,7 +125,7 @@
 
                 @if ($pelanggaran->updater && $pelanggaran->updated_by !== $pelanggaran->created_by)
                     <div class="pt-2 border-t border-outline flex items-center justify-between">
-                        <span class="text-on-surface-variant/70 font-medium">Diubah Oleh</span>
+                        <span class="text-stone-500 font-semibold">Diubah Oleh</span>
                         <span class="font-bold text-primary">
                             {{ $pelanggaran->updater->name }}
                         </span>
@@ -139,7 +139,7 @@
         <div class="lg:col-span-8 space-y-6">
             
             <!-- Card Data Pelanggaran -->
-            <div class="bg-white border border-outline rounded-lg p-6 shadow-sm space-y-5">
+            <div class="bg-white border border-outline rounded-lg p-6 space-y-5">
                 <div class="border-b border-outline pb-3 flex items-center justify-between">
                     <div>
                         <h3 class="text-base font-extrabold text-primary tracking-tight flex items-center gap-2">
@@ -158,7 +158,7 @@
 
                     <div>
                         <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-secondary-dark">Keterangan / Tindak Lanjut</span>
-                        <div class="mt-1.5 p-4 rounded-lg bg-surface-bright border border-outline text-xs text-primary leading-relaxed whitespace-pre-line">
+                        <div class="mt-1.5 p-4 rounded-lg bg-surface-bright border border-outline text-sm text-primary leading-relaxed whitespace-pre-line">
                             {{ $pelanggaran->keterangan ?: 'Tidak ada keterangan tambahan.' }}
                         </div>
                     </div>
@@ -166,7 +166,7 @@
             </div>
 
             <!-- Card Foto Bukti Dokumen -->
-            <div class="bg-white border border-outline rounded-lg p-6 shadow-sm space-y-4">
+            <div class="bg-white border border-outline rounded-lg p-6 space-y-4">
                 <div class="border-b border-outline pb-3 flex items-center justify-between">
                     <div>
                         <h3 class="text-base font-extrabold text-primary tracking-tight flex items-center gap-2">

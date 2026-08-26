@@ -44,13 +44,13 @@
         
         <!-- Left Column: Card Profil Avatar & Quick Summary -->
         <div class="lg:col-span-1 space-y-6">
-            <div class="bg-white border border-outline shadow-sm p-6 rounded-lg text-center space-y-4">
+            <div class="bg-white border border-outline p-6 rounded-lg text-center space-y-4">
                 
                 <!-- Foto Avatar -->
                 <div class="relative inline-block mx-auto">
                     @if (!empty($santri->foto))
                         <img src="{{ asset('storage/' . $santri->foto) }}" alt="Foto {{ $santri->nama }}"
-                             class="w-36 h-44 rounded-lg object-cover shadow-sm border-2 border-secondary/40 mx-auto">
+                             class="w-36 h-44 rounded-lg object-cover border-2 border-secondary/40 mx-auto">
                     @else
                         <div class="w-36 h-44 rounded-lg bg-surface-bright border-2 border-dashed border-outline/80 flex flex-col items-center justify-center mx-auto text-primary p-4 space-y-2">
                             <div class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-lg">
@@ -77,8 +77,6 @@
                     </span>
                 </div>
 
-
-
             </div>
         </div>
 
@@ -86,7 +84,7 @@
         <div class="lg:col-span-2 space-y-6">
             
             <!-- Biodata & Data Lengkap Santri -->
-            <div class="bg-white border border-outline shadow-sm p-6 space-y-6 rounded-lg">
+            <div class="bg-white border border-outline p-6 space-y-6 rounded-lg">
                 <div class="border-b border-outline pb-3">
                     <h3 class="text-base font-extrabold text-primary tracking-tight flex items-center gap-2">
                         <span class="w-2.5 h-2.5 bg-secondary rounded-full"></span>
@@ -95,47 +93,47 @@
                     <p class="text-xs text-on-surface-variant/80 mt-0.5">Biodata pribadi, akademik, dan data wali santri</p>
                 </div>
 
-                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-xs">
+                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 text-sm">
                     <div>
-                        <dt class="font-bold text-on-surface-variant/70 uppercase tracking-wider text-[10px]">NIS (Nomor Induk Santri)</dt>
-                        <dd class="mt-1 font-mono font-bold text-primary text-sm">{{ $santri->nis ?? '-' }}</dd>
+                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">NIS (Nomor Induk Santri)</dt>
+                        <dd class="mt-1 font-mono font-bold text-primary text-base">{{ $santri->nis ?? '-' }}</dd>
                     </div>
 
                     <div>
-                        <dt class="font-bold text-on-surface-variant/70 uppercase tracking-wider text-[10px]">Nama Lengkap Santri</dt>
-                        <dd class="mt-1 font-extrabold text-primary text-sm">{{ $santri->nama }}</dd>
+                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">Nama Lengkap Santri</dt>
+                        <dd class="mt-1 font-extrabold text-primary text-base">{{ $santri->nama }}</dd>
                     </div>
 
                     <div>
-                        <dt class="font-bold text-on-surface-variant/70 uppercase tracking-wider text-[10px]">Tempat, Tanggal Lahir</dt>
-                        <dd class="mt-1 font-bold text-on-surface">
+                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">Tempat, Tanggal Lahir</dt>
+                        <dd class="mt-1 font-bold text-on-surface text-sm">
                             {{ $santri->tempat_lahir ? $santri->tempat_lahir . ', ' : '' }}{{ \App\Helpers\DateHelper::formatDate($santri->tanggal_lahir) }}
                         </dd>
                     </div>
 
                     <div>
-                        <dt class="font-bold text-on-surface-variant/70 uppercase tracking-wider text-[10px]">Estimasi Umur</dt>
-                        <dd class="mt-1 font-bold text-on-surface">{{ $santri->umur ?? '-' }} Tahun</dd>
+                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">Estimasi Umur</dt>
+                        <dd class="mt-1 font-bold text-on-surface text-sm">{{ $santri->umur ?? '-' }} Tahun</dd>
                     </div>
 
                     <div>
-                        <dt class="font-bold text-on-surface-variant/70 uppercase tracking-wider text-[10px]">Kelas KMI / Kelas Umum</dt>
-                        <dd class="mt-1 font-bold text-primary">KMI {{ $santri->kelas?->nama ?? '-' }} &bull; {{ $santri->kelas_umum }}</dd>
+                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">Kelas KMI / Kelas Umum</dt>
+                        <dd class="mt-1 font-bold text-primary text-sm">KMI {{ $santri->kelas?->nama ?? '-' }} &bull; {{ $santri->kelas_umum }}</dd>
                     </div>
 
                     <div>
-                        <dt class="font-bold text-on-surface-variant/70 uppercase tracking-wider text-[10px]">Satuan Pendidikan</dt>
-                        <dd class="mt-1 font-bold text-primary">{{ $santri->satuan_pendidikan }}</dd>
+                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">Satuan Pendidikan</dt>
+                        <dd class="mt-1 font-bold text-primary text-sm">{{ $santri->satuan_pendidikan }}</dd>
                     </div>
 
                     <div>
-                        <dt class="font-bold text-on-surface-variant/70 uppercase tracking-wider text-[10px]">Nama Orang Tua / Wali</dt>
-                        <dd class="mt-1 font-bold text-on-surface">{{ $santri->nama_orang_tua ?? '-' }}</dd>
+                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">Nama Orang Tua / Wali</dt>
+                        <dd class="mt-1 font-bold text-on-surface text-sm">{{ $santri->nama_orang_tua ?? '-' }}</dd>
                     </div>
 
                     <div>
-                        <dt class="font-bold text-on-surface-variant/70 uppercase tracking-wider text-[10px]">Nomor Telepon / WA Wali</dt>
-                        <dd class="mt-1 font-mono font-bold text-on-surface">
+                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">Nomor Telepon / WA Wali</dt>
+                        <dd class="mt-1 font-mono font-bold text-on-surface text-sm">
                             @if ($santri->nomor_telepon)
                                 <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $santri->nomor_telepon) }}" target="_blank" class="hover:underline text-secondary-dark inline-flex items-center gap-1">
                                     <span>{{ $santri->nomor_telepon }}</span>
@@ -147,15 +145,15 @@
                         </dd>
                     </div>
 
-                    <div class="sm:col-span-2 pt-2 border-t border-outline/50">
-                        <dt class="font-bold text-on-surface-variant/70 uppercase tracking-wider text-[10px]">Alamat Domisili Rumah</dt>
-                        <dd class="mt-1 font-medium text-on-surface leading-relaxed whitespace-pre-line">{{ $santri->alamat ?? '-' }}</dd>
+                    <div class="sm:col-span-2 pt-3 border-t border-outline/50">
+                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">Alamat Domisili Rumah</dt>
+                        <dd class="mt-1 font-medium text-on-surface text-sm leading-relaxed whitespace-pre-line">{{ $santri->alamat ?? '-' }}</dd>
                     </div>
                 </dl>
             </div>
 
             <!-- Section 2: Riwayat Prestasi -->
-            <div class="bg-white border border-outline shadow-sm p-6 space-y-4 rounded-lg">
+            <div class="bg-white border border-outline p-6 space-y-4 rounded-lg">
                 <div class="border-b border-outline pb-3 flex items-center justify-between flex-wrap gap-2">
                     <div>
                         <h3 class="text-base font-extrabold text-primary tracking-tight flex items-center gap-2">
@@ -206,7 +204,7 @@
             </div>
 
             <!-- Section 3: Riwayat Pelanggaran -->
-            <div class="bg-white border border-outline shadow-sm p-6 space-y-4 rounded-lg">
+            <div class="bg-white border border-outline p-6 space-y-4 rounded-lg">
                 <div class="border-b border-outline pb-3 flex items-center justify-between flex-wrap gap-2">
                     <div>
                         <h3 class="text-base font-extrabold text-primary tracking-tight flex items-center gap-2">

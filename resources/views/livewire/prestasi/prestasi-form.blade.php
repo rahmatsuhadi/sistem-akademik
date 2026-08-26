@@ -36,7 +36,7 @@
     <form wire:submit="save" class="space-y-8">
         
         <!-- Section: Informasi Prestasi -->
-        <div class="bg-white border border-outline shadow-sm p-6 space-y-6 rounded-lg">
+        <div class="bg-white border border-outline p-6 space-y-6 rounded-lg">
             <div class="border-b border-outline pb-3">
                 <h3 class="text-base font-extrabold text-primary tracking-tight flex items-center gap-2">
                     <span class="w-2.5 h-2.5 bg-secondary rounded-full"></span>
