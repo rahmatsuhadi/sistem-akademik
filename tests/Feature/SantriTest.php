@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Livewire\Santri\SantriForm;
 use App\Livewire\Santri\SantriTable;
+use App\Models\Kelas;
 use App\Models\Santri;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -18,10 +19,13 @@ class SantriTest extends TestCase
 
     protected User $user;
 
+    protected Kelas $kelas;
+
     protected function setUp(): void
     {
         parent::setUp();
         $this->user = User::factory()->create(['role' => 'admin']);
+        $this->kelas = Kelas::create(['nama' => '1']);
     }
 
     public function test_santri_table_can_render_data_from_database(): void
@@ -32,7 +36,7 @@ class SantriTest extends TestCase
             'tempat_lahir' => 'Jakarta',
             'tanggal_lahir' => '2010-05-20',
             'alamat' => 'Jl. Test No 123',
-            'kelas_kmi' => '1',
+            'kelas_id' => $this->kelas->id,
             'kelas_umum' => '7',
             'satuan_pendidikan' => 'SPM Wustho',
         ]);
@@ -52,7 +56,7 @@ class SantriTest extends TestCase
             'tempat_lahir' => 'Bandung',
             'tanggal_lahir' => '2009-01-01',
             'alamat' => 'Bandung',
-            'kelas_kmi' => '2',
+            'kelas_id' => $this->kelas->id,
             'kelas_umum' => '8',
             'satuan_pendidikan' => 'SPM Wustho',
         ]);
@@ -63,7 +67,7 @@ class SantriTest extends TestCase
             'tempat_lahir' => 'Surabaya',
             'tanggal_lahir' => '2009-02-02',
             'alamat' => 'Surabaya',
-            'kelas_kmi' => '3',
+            'kelas_id' => $this->kelas->id,
             'kelas_umum' => '9',
             'satuan_pendidikan' => 'PKBM Armada',
         ]);
@@ -89,7 +93,7 @@ class SantriTest extends TestCase
             ->set('form.tempat_lahir', 'Bogor')
             ->set('form.tanggal_lahir', '2011-03-15')
             ->set('form.alamat', 'Jl. Pajajaran No 5')
-            ->set('form.kelas_kmi', '1')
+            ->set('form.kelas_id', $this->kelas->id)
             ->set('form.kelas_umum', '7')
             ->set('form.satuan_pendidikan', 'SPM Wustho')
             ->set('fotoUpload', $file)
@@ -111,7 +115,7 @@ class SantriTest extends TestCase
             'tempat_lahir' => 'Semarang',
             'tanggal_lahir' => '2010-10-10',
             'alamat' => 'Jl. Pemuda',
-            'kelas_kmi' => '1',
+            'kelas_id' => $this->kelas->id,
             'kelas_umum' => '7',
             'satuan_pendidikan' => 'SPM Wustho',
         ]);
@@ -138,7 +142,7 @@ class SantriTest extends TestCase
             'tempat_lahir' => 'Solo',
             'tanggal_lahir' => '2010-10-10',
             'alamat' => 'Solo',
-            'kelas_kmi' => '1',
+            'kelas_id' => $this->kelas->id,
             'kelas_umum' => '7',
             'satuan_pendidikan' => 'SPM Wustho',
         ]);
