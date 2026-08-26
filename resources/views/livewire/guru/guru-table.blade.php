@@ -49,7 +49,7 @@
                     <button 
                         type="button" 
                         wire:click="resetFilters" 
-                        class="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-bold text-red-700 hover:text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg transition cursor-pointer shrink-0"
+                        class="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-bold text-red-700 hover:text-red-800 cursor-pointer"
                     >
                         <x-heroicon-o-x-mark class="w-3.5 h-3.5" />
                         <span>Reset Filter</span>
@@ -89,14 +89,14 @@
     <!-- Administrative Table Ledger (Manuscript Hairline Table) -->
     <div class="bg-white border border-outline rounded-sm overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full text-left border-collapse text-sm">
                 <thead>
-                    <tr class="bg-primary text-on-primary uppercase tracking-widest text-[10px] border-b border-secondary/40">
-                        <th class="py-5 px-4 text-xs font-bold">Profil Guru</th>
-                        <th class="py-5 px-4 text-xs font-bold hidden md:table-cell">Bagian</th>
-                        <th class="py-5 px-4 text-xs font-bold">Status Kepegawaian</th>
-                        <th class="py-5 px-4 text-xs font-bold hidden lg:table-cell">Pendidikan & Kontak</th>
-                        <th class="py-5 px-4 text-xs font-bold text-right">Aksi</th>
+                    <tr class="bg-primary text-on-primary uppercase tracking-wider text-xs border-b border-secondary/40">
+                        <th class="py-3.5 px-4 font-bold">Profil Guru</th>
+                        <th class="py-3.5 px-4 font-bold hidden md:table-cell">Bagian</th>
+                        <th class="py-3.5 px-4 font-bold">Status Kepegawaian</th>
+                        <th class="py-3.5 px-4 font-bold hidden lg:table-cell">Pendidikan & Kontak</th>
+                        <th class="py-3.5 px-4 font-bold text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-outline">
@@ -130,22 +130,21 @@
 
                             <!-- Bagian -->
                             <td class="py-3.5 px-4 hidden md:table-cell">
-                                <span class="px-2.5 py-1 text-xs font-bold text-primary bg-primary/10 border border-primary/20 rounded">
+                                <span class="font-semibold text-sm text-on-surface">
                                     {{ $guru['bagian'] }}
                                 </span>
                             </td>
 
                             <!-- Status Kepegawaian -->
                             <td class="py-3.5 px-4">
-                                <span class="  text-sm ">
+                                <span class="font-semibold text-sm text-on-surface">
                                     {{ $guru['status_kepegawaian'] }}
                                 </span>
                             </td>
 
                             <!-- Pendidikan & Kontak -->
                             <td class="py-3.5 px-4 hidden lg:table-cell">
-                                <p class="font-bold text-on-surface">{{ $guru['pendidikan'] ?? '-' }}</p>
-                                <p class="text-on-surface-variant/70 text-[11px] font-mono">{{ $guru['kontak'] ?? '-' }}</p>
+                                <p class="font-semibold text-sm text-on-surface">{{ $guru['pendidikan'] ?? '-' }}</p>
                             </td>
 
                             <!-- Actions -->
@@ -230,15 +229,15 @@
             <h3 class="text-base font-extrabold tracking-tight">Hapus Data Guru</h3>
         </div>
 
-        <p class="text-xs text-on-surface-variant leading-relaxed">
+        <p class="text-sm text-on-surface-variant leading-relaxed">
             Apakah kamu yakin ingin menghapus data guru <span class="font-bold text-primary" x-text="selectedName"></span>? Data ini akan dihapus permanen dari sistem.
         </p>
 
         <div class="mt-6 flex justify-end gap-2">
-            <x-button variant="outline" size="sm" type="button" x-on:click="openDelete = false">
+            <x-button variant="outline" type="button" x-on:click="openDelete = false">
                 Batal
             </x-button>
-            <x-button variant="danger" size="sm" type="button" x-on:click="$wire.delete(selectedId); openDelete = false">
+            <x-button variant="danger" type="button" x-on:click="$wire.delete(selectedId); openDelete = false">
                 Hapus Permanen
             </x-button>
         </div>

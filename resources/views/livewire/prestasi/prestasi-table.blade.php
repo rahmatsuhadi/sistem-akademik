@@ -49,7 +49,7 @@
                     <button 
                         type="button" 
                         wire:click="resetFilters" 
-                        class="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-bold text-red-700 hover:text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg transition cursor-pointer shrink-0"
+                        class="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-bold text-red-700 hover:text-red-800 cursor-pointer"
                     >
                         <x-heroicon-o-x-mark class="w-3.5 h-3.5" />
                         <span>Reset Filter</span>
@@ -77,14 +77,14 @@
     <!-- Administrative Table Ledger (Manuscript Hairline Table) -->
     <div class="bg-white border border-outline rounded-sm overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full text-left border-collapse text-sm">
                 <thead>
-                    <tr class="bg-primary text-on-primary uppercase tracking-widest text-[10px] border-b border-secondary/40">
-                        <th class="py-5 px-4 text-xs font-bold">Judul Prestasi</th>
-                        <th class="py-5 px-4 text-xs font-bold">Tanggal</th>
-                        <th class="py-5 px-4 text-xs font-bold">Nama Santri</th>
-                        <th class="py-5 px-4 text-xs font-bold hidden sm:table-cell">Kelas KMI</th>
-                        <th class="py-5 px-4 text-xs font-bold text-right">Aksi</th>
+                    <tr class="bg-primary text-on-primary uppercase tracking-wider text-xs border-b border-secondary/40">
+                        <th class="py-3.5 px-4 font-bold">Judul Prestasi</th>
+                        <th class="py-3.5 px-4 font-bold">Tanggal</th>
+                        <th class="py-3.5 px-4 font-bold">Nama Santri</th>
+                        <th class="py-3.5 px-4 font-bold hidden sm:table-cell">Kelas KMI</th>
+                        <th class="py-3.5 px-4 font-bold text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-outline">
@@ -96,7 +96,7 @@
                             <!-- Prestasi -->
                             <td class="py-3.5 px-4">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-8 h-8 rounded bg-secondary/10 border border-secondary/30 text-secondary-dark flex items-center justify-center shrink-0">
+                                    <div class="w-8 h-8 text-secondary-dark flex items-center justify-center shrink-0">
                                         <x-heroicon-o-trophy class="w-4 h-4" />
                                     </div>
                                     <div>
@@ -104,39 +104,39 @@
                                             {{ $item->prestasi }}
                                         </a>
                                         @if ($item->keterangan)
-                                            <p class="text-on-surface-variant/70 text-[11px] line-clamp-1 max-w-xs">{{ $item->keterangan }}</p>
+                                            <p class="text-on-surface-variant/70 text-xs line-clamp-1 max-w-xs">{{ $item->keterangan }}</p>
                                         @endif
                                     </div>
                                 </div>
                             </td>
 
                             <!-- Tanggal -->
-                            <td class="py-3.5 px-4 whitespace-nowrap font-bold text-on-surface">
+                            <td class="py-3.5 px-4 whitespace-nowrap font-semibold text-sm text-on-surface">
                                 {{ is_object($item->tanggal) ? $item->tanggal->translatedFormat('d M Y') : \Carbon\Carbon::parse($item->tanggal)->translatedFormat('d M Y') }}
                             </td>
 
                             <!-- Santri -->
                             <td class="py-3.5 px-4">
                                 @if ($item->santri)
-                                    <a href="{{ route('santri.show', $item->santri->id) }}" wire:navigate class="font-bold text-primary hover:underline">
+                                    <a href="{{ route('santri.show', $item->santri->id) }}" wire:navigate class="font-bold text-sm text-primary hover:underline">
                                         {{ $item->santri->nama }}
                                     </a>
                                     @if ($item->santri->nis)
-                                        <p class="text-on-surface-variant/70 text-[11px] font-mono">NIS: {{ $item->santri->nis }}</p>
+                                        <p class="text-on-surface-variant/70 text-xs font-mono">NIS: {{ $item->santri->nis }}</p>
                                     @endif
                                 @else
-                                    <span class="text-on-surface-variant/60 italic">Santri tidak ditemukan</span>
+                                    <span class="text-on-surface-variant/60 text-xs italic">Santri tidak ditemukan</span>
                                 @endif
                             </td>
 
                             <!-- Kelas KMI -->
                             <td class="py-3.5 px-4 hidden sm:table-cell">
                                 @if ($item->santri)
-                                    <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary border border-primary/20">
+                                    <span class="font-semibold text-sm text-on-surface">
                                         KMI {{ $item->santri->kelas?->nama ?? '-' }}
                                     </span>
                                 @else
-                                    <span class="text-on-surface-variant/60">-</span>
+                                    <span class="text-on-surface-variant/60 text-xs">-</span>
                                 @endif
                             </td>
 
@@ -225,15 +225,15 @@
             <h3 class="text-base font-extrabold tracking-tight">Hapus Data Prestasi</h3>
         </div>
 
-        <p class="text-xs text-on-surface-variant leading-relaxed">
+        <p class="text-sm text-on-surface-variant leading-relaxed">
             Apakah kamu yakin ingin menghapus data prestasi <span class="font-bold text-primary" x-text="selectedName"></span>? Data ini akan dihapus permanen dari sistem.
         </p>
 
         <div class="mt-6 flex justify-end gap-2">
-            <x-button variant="outline" size="sm" type="button" x-on:click="openDelete = false">
+            <x-button variant="outline"  type="button" x-on:click="openDelete = false">
                 Batal
             </x-button>
-            <x-button variant="danger" size="sm" type="button" x-on:click="$wire.delete(selectedId); openDelete = false">
+            <x-button variant="danger"  type="button" x-on:click="$wire.delete(selectedId); openDelete = false">
                 Hapus Permanen
             </x-button>
         </div>

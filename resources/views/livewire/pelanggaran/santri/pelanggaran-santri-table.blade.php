@@ -49,7 +49,7 @@
                     <button 
                         type="button" 
                         wire:click="resetFilters" 
-                        class="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-bold text-red-700 hover:text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg transition cursor-pointer shrink-0"
+                        class="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-bold text-red-700 hover:text-red-800 cursor-pointer"
                     >
                         <x-heroicon-o-x-mark class="w-3.5 h-3.5" />
                         <span>Reset Filter</span>
@@ -77,15 +77,15 @@
     <!-- Administrative Table Ledger (Manuscript Hairline Table) -->
     <div class="bg-white border border-outline rounded-sm overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full text-left border-collapse text-sm">
                 <thead>
-                    <tr class="bg-primary text-on-primary uppercase tracking-widest text-[10px] border-b border-secondary/40">
-                        <th class="py-5 px-4 text-xs font-bold">Pelanggaran</th>
-                        <th class="py-5 px-4 text-xs font-bold">Tanggal</th>
-                        <th class="py-5 px-4 text-xs font-bold">Santri</th>
-                        <th class="py-5 px-4 text-xs font-bold hidden md:table-cell">Dicatat</th>
-                        <th class="py-5 px-4 text-xs font-bold text-center">Foto</th>
-                        <th class="py-5 px-4 text-xs font-bold text-right">Aksi</th>
+                    <tr class="bg-primary text-on-primary uppercase tracking-wider text-xs border-b border-secondary/40">
+                        <th class="py-3.5 px-4 font-bold">Pelanggaran</th>
+                        <th class="py-3.5 px-4 font-bold">Tanggal</th>
+                        <th class="py-3.5 px-4 font-bold">Santri</th>
+                        <th class="py-3.5 px-4 font-bold hidden md:table-cell">Dicatat</th>
+                        <th class="py-3.5 px-4 font-bold text-center">Foto</th>
+                        <th class="py-3.5 px-4 font-bold text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-outline">
@@ -97,7 +97,7 @@
                             <!-- Pelanggaran -->
                             <td class="py-3.5 px-4">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-8 h-8 rounded bg-red-100 text-red-700 flex items-center justify-center shrink-0">
+                                    <div class="w-8 h-8 text-red-600 flex items-center justify-center shrink-0">
                                         <x-heroicon-o-exclamation-triangle class="w-4 h-4" />
                                     </div>
                                     <div>
@@ -109,25 +109,25 @@
                             </td>
 
                             <!-- Tanggal -->
-                            <td class="py-3.5 px-4 whitespace-nowrap font-bold text-on-surface">
+                            <td class="py-3.5 px-4 whitespace-nowrap font-semibold text-sm text-on-surface">
                                 {{ is_object($item->tanggal) ? $item->tanggal->translatedFormat('d M Y') : \Carbon\Carbon::parse($item->tanggal)->translatedFormat('d M Y') }}
                             </td>
 
                             <!-- Santri & Kelas -->
                             <td class="py-3.5 px-4">
                                 @if ($item->santri)
-                                    <a href="{{ route('santri.show', $item->santri->id) }}" wire:navigate class="font-bold text-primary hover:underline">
+                                    <a href="{{ route('santri.show', $item->santri->id) }}" wire:navigate class="font-bold text-sm text-primary hover:underline">
                                         {{ $item->santri->nama }}
                                     </a>
-                                    <p class="text-on-surface-variant/70 text-[11px]">KMI {{ $item->santri->kelas?->nama ?? '-' }} &bull; {{ $item->santri->kelas_umum ?? '-' }}</p>
+                                    <p class="text-on-surface-variant/70 text-xs">KMI {{ $item->santri->kelas?->nama ?? '-' }} &bull; {{ $item->santri->kelas_umum ?? '-' }}</p>
                                 @else
-                                    <span class="text-on-surface-variant/60 italic">Santri tidak ditemukan</span>
+                                    <span class="text-on-surface-variant/60 text-xs italic">Santri tidak ditemukan</span>
                                 @endif
                             </td>
 
                             <!-- Dicatat Oleh -->
                             <td class="py-3.5 px-4 hidden md:table-cell">
-                                <span class="font-medium text-on-surface">{{ $item->creator->name ?? '-' }}</span>
+                                <span class="font-semibold text-sm text-on-surface">{{ $item->creator->name ?? '-' }}</span>
                             </td>
 
                             <!-- Foto Bukti -->
@@ -136,10 +136,10 @@
                                     <a href="{{ route('pelanggaran-santri.dokumen', $item->id) }}" target="_blank"
                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-secondary/10 border border-secondary/30 text-secondary-dark hover:bg-secondary/20 transition">
                                         <x-heroicon-o-photo class="w-3.5 h-3.5" />
-                                        <span>Cek</span>
+                                        <span>Lihat Foto</span>
                                     </a>
                                 @else
-                                    <span class="text-on-surface-variant/60">-</span>
+                                    <span class="text-on-surface-variant/60 text-xs">-</span>
                                 @endif
                             </td>
 

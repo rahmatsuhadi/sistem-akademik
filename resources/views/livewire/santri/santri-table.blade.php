@@ -49,7 +49,7 @@
                     <button 
                         type="button" 
                         wire:click="resetFilters" 
-                        class="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-bold text-red-700 hover:text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg transition cursor-pointer shrink-0"
+                        class="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-bold text-red-700 hover:text-red-800 cursor-pointer"
                     >
                         <x-heroicon-o-x-mark class="w-3.5 h-3.5" />
                         <span>Reset Filter</span>
@@ -100,14 +100,14 @@
     <!-- Pure Administrative Table Ledger (Manuscript Hairline Table) -->
     <div class="bg-white border border-outline rounded-sm overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full text-left border-collapse text-sm">
                 <thead>
-                    <tr class="bg-primary text-on-primary uppercase tracking-widest text-[10px] border-b border-secondary/40">
-                        <th class="py-5 px-4 text-xs font-bold">Profil Santri & NIS</th>
-                        <th class="py-5 px-4 text-xs font-bold hidden md:table-cell">Tempat, Tgl Lahir</th>
-                        <th class="py-5 px-4 text-xs font-bold">Kelas & Satuan</th>
-                        <th class="py-5 px-4 text-xs font-bold">Status</th>
-                        <th class="py-5 px-4 text-xs font-bold text-right">Aksi</th>
+                    <tr class="bg-primary text-on-primary uppercase tracking-wider text-xs border-b border-secondary/40">
+                        <th class="py-3.5 px-4 font-bold">Profil Santri & NIS</th>
+                        <th class="py-3.5 px-4 font-bold hidden md:table-cell">Tempat, Tgl Lahir</th>
+                        <th class="py-3.5 px-4 font-bold">Kelas & Satuan</th>
+                        <th class="py-3.5 px-4 font-bold">Status</th>
+                        <th class="py-3.5 px-4 font-bold text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-outline">
@@ -138,19 +138,19 @@
                             </td>
 
                             <!-- Tempat, Tgl Lahir -->
-                            <td class="py-3.5 px-4 hidden md:table-cell">
+                            <td class="py-3.5 px-4 hidden md:table-cell text-sm font-semibold text-on-surface">
                                 <b class="font-bold text-on-surface">{{ $santri['tempat_lahir'] }}</b>, {{ is_object($santri['tanggal_lahir']) ? $santri['tanggal_lahir']->format('d M Y') : $santri['tanggal_lahir'] }}
                             </td>
 
                             <!-- Kelas & Satuan -->
                             <td class="py-3.5 px-4">
-                                <p class="font-bold text-on-surface">KMI {{ $santri['kelas']['nama'] ?? '-' }} - {{ $santri['kelas_umum'] }}</p>
-                                <p class="text-on-surface-variant/70 text-[11px]">{{ $santri['satuan_pendidikan'] }}</p>
+                                <p class="font-semibold text-sm text-on-surface">KMI {{ $santri['kelas']['nama'] ?? '-' }} - {{ $santri['kelas_umum'] }}</p>
+                                <p class="text-on-surface-variant/70 text-xs">{{ $santri['satuan_pendidikan'] }}</p>
                             </td>
 
                             <!-- Status -->
                             <td class="py-3.5 px-4">
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-200">
+                                <span class="font-semibold text-xs text-emerald-700">
                                     Aktif
                                 </span>
                             </td>

@@ -96,7 +96,7 @@
                 <button 
                     type="button" 
                     wire:click="resetFilters" 
-                    class="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-bold text-red-700 hover:text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg transition cursor-pointer shrink-0"
+                    class="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-bold text-red-700 hover:text-red-800 cursor-pointer"
                 >
                     <x-heroicon-o-x-mark class="w-3.5 h-3.5" />
                     <span>Reset Filter</span>
@@ -108,14 +108,14 @@
     <!-- Administrative Table Ledger (Manuscript Hairline Table) -->
     <div class="bg-white border border-outline rounded-sm overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full text-left border-collapse text-sm">
                 <thead>
-                    <tr class="bg-primary text-on-primary uppercase tracking-widest text-[10px] border-b border-secondary/40">
-                        <th class="py-5 px-4 text-xs font-bold">Nama Kelas</th>
-                        <th class="py-5 px-4 text-xs font-bold">Wali Kelas</th>
-                        <th class="py-5 px-4 text-xs font-bold text-center">Jumlah Santri</th>
-                        <th class="py-5 px-4 text-xs font-bold text-center">Jadwal KBM</th>
-                        <th class="py-5 px-4 text-xs font-bold text-right">Aksi</th>
+                    <tr class="bg-primary text-on-primary uppercase tracking-wider text-xs border-b border-secondary/40">
+                        <th class="py-3.5 px-4 font-bold">Nama Kelas</th>
+                        <th class="py-3.5 px-4 font-bold">Wali Kelas</th>
+                        <th class="py-3.5 px-4 font-bold text-center">Jumlah Santri</th>
+                        <th class="py-3.5 px-4 font-bold text-center">Jadwal KBM</th>
+                        <th class="py-3.5 px-4 font-bold text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-outline">
@@ -126,10 +126,7 @@
                             
                             <!-- Nama Kelas -->
                             <td class="py-3.5 px-4 whitespace-nowrap">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-8 h-8 rounded bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shrink-0 font-black text-xs">
-                                        {{ $item->nama }}
-                                    </div>
+                                <div class="flex items-center gap-3">                                    
                                     <span class="font-bold text-primary text-sm">
                                         Kelas {{ $item->nama }}
                                     </span>
@@ -144,18 +141,18 @@
                                             {{ strtoupper(substr($item->waliKelas->nama, 0, 1)) }}
                                         </div>
                                         <div>
-                                            <span class="font-bold text-primary text-xs">
+                                            <span class="font-bold text-primary text-sm">
                                                 {{ $item->waliKelas->nama }}
                                             </span>
                                             @if ($item->waliKelas->nip)
-                                                <p class="text-[11px] font-mono text-secondary-dark">
+                                                <p class="text-xs font-mono text-secondary-dark">
                                                     NIP: {{ $item->waliKelas->nip }}
                                                 </p>
                                             @endif
                                         </div>
                                     </div>
                                 @else
-                                    <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-secondary/10 text-secondary-dark border border-secondary/30">
+                                    <span class="text-on-surface-variant text-sm italic">
                                         Belum Ditentukan
                                     </span>
                                 @endif
@@ -163,18 +160,14 @@
 
                             <!-- Jumlah Santri -->
                             <td class="py-3.5 px-4 whitespace-nowrap text-center">
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 text-primary border border-primary/20">
-                                    <x-heroicon-o-user-group class="w-3.5 h-3.5 text-secondary-dark" />
-                                    <span>{{ $item->santris_count }} Santri</span>
+                                <span class="font-semibold text-sm text-on-surface">
+                                    {{ $item->santris_count }} Santri
                                 </span>
                             </td>
 
                             <!-- Jadwal KBM -->
                             <td class="py-3.5 px-4 whitespace-nowrap text-center">
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-surface-dim text-primary border border-outline">
-                                    <x-heroicon-o-calendar-days class="w-3.5 h-3.5 text-secondary-dark" />
-                                    <span>{{ $item->jadwal_kelases_count }} Jadwal</span>
-                                </span>
+                                <span class="font-semibold text-sm text-on-surface">{{ $item->jadwal_kelases_count }} Jadwal</span>
                             </td>
 
                             <!-- Actions -->
@@ -305,15 +298,15 @@
             <h3 class="text-base font-extrabold tracking-tight">Hapus Data Kelas</h3>
         </div>
 
-        <p class="text-xs text-on-surface-variant leading-relaxed">
+        <p class="text-sm text-on-surface-variant leading-relaxed">
             Apakah kamu yakin ingin menghapus kelas <span class="font-bold text-primary" x-text="deleteName"></span>? Pastikan tidak ada santri yang terdaftar aktif di kelas ini.
         </p>
 
         <div class="mt-6 flex justify-end gap-2">
-            <x-button variant="outline" size="sm" type="button" x-on:click="openDelete = false">
+            <x-button variant="outline" type="button" x-on:click="openDelete = false">
                 Batal
             </x-button>
-            <x-button variant="danger" size="sm" type="button" x-on:click="$wire.delete(deleteId); openDelete = false">
+            <x-button variant="danger" type="button" x-on:click="$wire.delete(deleteId); openDelete = false">
                 Hapus Permanen
             </x-button>
         </div>
