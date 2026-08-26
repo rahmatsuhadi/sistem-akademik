@@ -1,0 +1,20 @@
+@media (min-width: 1024px) {
+    html.sidebar-collapsed .sidebar-root {
+        width: 4.5rem !important;
+    }
+
+    html.sidebar-collapsed .sidebar-text,
+    html.sidebar-collapsed .sidebar-toggle-desktop {
+        display: none !important;
+    }
+
+    html.sidebar-collapsed .sidebar-expand-btn {
+        display: flex !important;
+    }
+
+    html.sidebar-collapsed .sidebar-link-center {
+        justify-content: center !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}

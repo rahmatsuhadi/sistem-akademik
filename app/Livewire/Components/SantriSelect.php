@@ -36,7 +36,7 @@ class SantriSelect extends Component
     {
         if (! empty($this->value)) {
             $this->selectedSantri = Santri::query()
-                ->select('id', 'nama', 'nis', 'kelas_kmi')
+                ->with('kelas')
                 ->find($this->value)
                 ?->toArray();
         } else {
@@ -48,7 +48,7 @@ class SantriSelect extends Component
     {
         $keyword = trim($keyword);
         $query = Santri::query()
-            ->select('id', 'nama', 'nis', 'kelas_kmi')
+            ->with('kelas')
             ->orderBy('nama')
             ->limit(15);
 
@@ -65,7 +65,7 @@ class SantriSelect extends Component
     public function render()
     {
         $initialOptions = Santri::query()
-            ->select('id', 'nama', 'nis', 'kelas_kmi')
+            ->with('kelas')
             ->orderBy('nama')
             ->limit(15)
             ->get()

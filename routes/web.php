@@ -2,10 +2,10 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\UserController;
 use App\Livewire\Guru\GuruForm;
 use App\Livewire\Guru\GuruTable;
-use App\Livewire\Jadwal\JadwalIndex;
+use App\Livewire\Kelas\KelasForm;
+use App\Livewire\Kelas\KelasTable;
 use App\Livewire\Presensi\PresensiForm;
 use App\Livewire\Presensi\PresensiIndex;
 use App\Livewire\Presensi\PresensiRekap;
@@ -27,9 +27,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // === Admin-only routes ===
     Route::middleware('admin')->group(function () {
-        // Kelola User & Role
-        Route::get('/users', \App\Livewire\Users\UserTable::class)->name('users.index');
-        Route::resource('users', UserController::class)->except(['index', 'show']);
 
         // Manajemen Santri
         Route::get('/santri', SantriTable::class)->name('santri.index');
@@ -41,6 +38,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/guru', GuruTable::class)->name('guru.index');
         Route::get('/guru/create', GuruForm::class)->name('guru.create');
         Route::get('/guru/{id}/edit', GuruForm::class)->name('guru.edit');
+
+        // Master Data Kelas
+        Route::get('/kelas', KelasTable::class)->name('kelas.index');
 
         // Manajemen Prestasi Santri
         Route::get('/prestasi', \App\Livewire\Prestasi\PrestasiTable::class)->name('prestasi.index');
@@ -63,8 +63,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/pelanggaran-guru/{id}/dokumen', [\App\Http\Controllers\PelanggaranDokumenController::class, 'showGuru'])->name('pelanggaran-guru.dokumen');
         Route::get('/pelanggaran-guru/{id}/edit', \App\Livewire\Pelanggaran\Guru\PelanggaranGuruForm::class)->name('pelanggaran-guru.edit');
 
-        // Manajemen Jadwal Pelajaran (Admin)
-        Route::get('/jadwal', JadwalIndex::class)->name('jadwal.index');
 
         // Rekap Presensi (Admin only)
         Route::get('/presensi/rekap', PresensiRekap::class)->name('presensi.rekap');

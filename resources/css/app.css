@@ -1,75 +1,58 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/forms";
 
-
 @theme {
     /* Font Family */
-    /* --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; */
-
     --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-arabic: "Amiri", serif;
 
-    /* Surface & Containers */
-    --color-surface: #f7f9fb;
-    --color-surface-dim: #d8dadc;
-    --color-surface-bright: #f7f9fb;
+    /* Surface & Paper Containers (Neutral) */
+    --color-surface: #F5F2EC;
+    --color-surface-dim: #EBE5DA;
+    --color-surface-bright: #FAF8F5;
     --color-surface-container-lowest: #ffffff;
-    --color-surface-container-low: #f2f4f6;
-    --color-surface-container: #eceef0;
-    --color-surface-container-high: #e6e8ea;
-    --color-surface-container-highest: #e0e3e5;
-    --color-surface-variant: #e0e3e5;
-    --color-surface-tint: #1b6b51;
-    --color-on-surface: #1d1e1f;
-    --color-on-surface-variant: #323232;
-    --color-inverse-surface: #2d3133;
-    --color-inverse-on-surface: #eff1f3;
+    --color-surface-container-low: #FAF8F5;
+    --color-surface-container: #F5F2EC;
+    --color-surface-container-high: #EBE5DA;
+    --color-surface-container-highest: #DDD4C5;
+    --color-on-surface: #1C2826;
+    --color-on-surface-variant: #2C2723;
 
-    /* Primary */
-    --color-primary: #004532;
-    --color-on-primary: #ffffff;
-    --color-primary-container: #065f46;
-    --color-on-primary-container: #8bd6b7;
-    --color-inverse-primary: #8bd6b6;
-    --color-primary-fixed: #a6f2d1;
-    --color-primary-fixed-dim: #8bd6b6;
-    --color-on-primary-fixed: #002116;
-    --color-on-primary-fixed-variant: #00513b;
+    /* Primary (Dark Emerald Manuscript) */
+    --color-primary: #0F382C;
+    --color-on-primary: #FAF8F5;
+    --color-primary-container: #0B2B22;
+    --color-on-primary-container: #DFA359;
+    --color-primary-dark: #071D17;
 
-    /* Secondary */
-    --color-secondary: #904d00;
-    --color-on-secondary: #ffffff;
-    --color-secondary-container: #fe932c;
-    --color-on-secondary-container: #663500;
-    --color-secondary-fixed: #ffdcc3;
-    --color-secondary-fixed-dim: #ffb77d;
-    --color-on-secondary-fixed: #2f1500;
-    --color-on-secondary-fixed-variant: #6e3900;
+    /* Secondary (Brass / Gold Manuscript) */
+    --color-secondary: #C58B43;
+    --color-on-secondary: #071D17;
+    --color-secondary-container: #DFA359;
+    --color-on-secondary-container: #0F382C;
+    --color-secondary-dark: #A36F30;
 
-    /* Tertiary */
-    --color-tertiary: #665f3d;
-    --color-on-tertiary: #ffffff;
-    --color-tertiary-container: #b4ab84;
-    --color-on-tertiary-container: #453f20;
-    --color-tertiary-fixed: #ede3b8;
-    --color-tertiary-fixed-dim: #d1c79d;
-    --color-on-tertiary-fixed: #201c02;
-    --color-on-tertiary-fixed-variant: #4d4727;
-
-    /* Outline & Error */
-    --color-outline: #6f7973;
-    --color-outline-variant: #bec9c2;
+    /* Outline & Status */
+    --color-outline: #DDD4C5;
+    --color-outline-variant: #EBE5DA;
     --color-error: #ba1a1a;
     --color-on-error: #ffffff;
     --color-error-container: #ffdad6;
     --color-on-error-container: #93000a;
 
-    /* Background */
-    --color-background: #f7f9fb;
-    --color-on-background: #191c1e;
-
-    /* Custom Palette & Attendance */
-    --color-emerald-900: #064E3B;
-    --color-emerald-50: #ECFDF5;
+    /* Semantic Aliases for Backward Compatibility */
+    --color-emerald-850: #0F382C;
+    --color-emerald-900: #0B2B22;
+    --color-emerald-950: #071D17;
+    --color-brass-400: #DFA359;
+    --color-brass-500: #C58B43;
+    --color-brass-600: #A36F30;
+    --color-paper-50: #FAF8F5;
+    --color-paper-100: #F5F2EC;
+    --color-paper-200: #EBE5DA;
+    --color-paper-300: #DDD4C5;
+    --color-paper-800: #2C2723;
+    /* Attendance */
     --color-sand-dark: #B45309;
     --color-attendance-h: #10B981;
     --color-attendance-a: #EF4444;
@@ -78,8 +61,31 @@
     --color-attendance-t: #6366F1;
 }
 
+/* Custom Manuscript Background Pattern & Scrollbar */
+.bg-manuscript-pattern {
+    background-color: #0F382C;
+    background-image: radial-gradient(#C58B43 0.65px, transparent 0.65px);
+    background-size: 24px 24px;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #EBE5DA;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #C58B43;
+    border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #A36F30;
+}
+
 [x-cloak] {
     display: none !important;
 }
+
 
 

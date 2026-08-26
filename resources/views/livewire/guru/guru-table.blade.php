@@ -1,257 +1,247 @@
-<div x-data="{ openDelete: false, selectedId: null, selectedName: '' }">
-    <div
-        class="bg-surface-container-lowest rounded-md border border-outline-variant/10 shadow-xs px-5 sm:px-6 py-5 sm:py-6 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-sm bg-primary-fixed/25 text-primary flex items-center justify-center shrink-0">
-                <x-heroicon-o-academic-cap class="w-6 h-6" />
-            </div>
-            <div>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-on-surface tracking-tight mt-1.5">Data Guru</h2>
-                <p class="text-sm text-on-surface-variant font-medium mt-0.5">Kelola identitas, bagian, dan status
-                    kepegawaian guru.</p>
-            </div>
-        </div>
-        <a href="{{ route('guru.create') }}">
-            <x-button><x-heroicon-o-plus class="w-4 h-4" />
-                Tambah Guru
-            </x-button>
-        </a>
-    </div>
+<div x-data="{ openDelete: false, selectedId: null, selectedName: '' }" class="space-y-6">
 
+    <!-- Flash Message Notification -->
     @if (session()->has('success'))
-        <div class="mb-5 flex items-center gap-3 p-4 bg-primary-fixed/20 border border-primary-fixed-dim/50 rounded-md">
-            <div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0">
-                <x-heroicon-o-check class="w-6 h-6" />
+        <div class="flex items-center gap-3 p-4 bg-primary-container/10 border border-primary/30 text-on-surface rounded-lg">
+            <div class="w-7 h-7 rounded-full bg-primary text-on-primary-container flex items-center justify-center shrink-0 shadow-xs">
+                <x-heroicon-o-check class="w-4 h-4" />
             </div>
-            <p class="text-sm font-semibold text-on-primary-fixed-variant">{{ session('success') }}</p>
+            <p class="text-xs font-bold">{{ session('success') }}</p>
         </div>
     @endif
 
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
-        <div
-            class="bg-surface-container-lowest p-4 rounded-md border border-outline-variant/10 shadow-xs flex items-center gap-3">
-            <div
-                class="w-10 h-10 rounded-md bg-surface-container flex items-center justify-center text-primary shrink-0">
-                <x-heroicon-o-users class="w-5 h-5" />
-            </div>
+    <!-- Header & Action Controls -->
+    <div class="space-y-4">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b-2 border-primary">
             <div>
-                <div class="text-2xl font-extrabold text-on-surface leading-none">{{ count($gurus) }}</div>
-                <div class="text-xs font-semibold text-on-surface-variant mt-1">Total guru</div>
+                <h3 class="text-xl sm:text-2xl font-black text-primary tracking-tight">Data Guru</h3>
+                <p class="text-xs text-on-surface-variant/80 mt-1">Kelola identitas, bagian, dan status kepegawaian guru</p>
             </div>
-        </div>
-        <div
-            class="bg-surface-container-lowest p-4 rounded-md border border-outline-variant/10 shadow-xs flex items-center gap-3">
-            <div
-                class="w-10 h-10 rounded-md bg-primary-fixed/40 flex items-center justify-center text-primary shrink-0">
-                <x-heroicon-o-shield-check class="w-5 h-5" />
-            </div>
-            <div>
-                <div class="text-2xl font-extrabold text-primary leading-none">
-                    {{ $gurus->where('status_kepegawaian', 'Tetap')->count() }}</div>
-                <div class="text-xs font-semibold text-on-surface-variant mt-1">Status tetap</div>
-            </div>
-        </div>
-        <div
-            class="bg-surface-container-lowest p-4 rounded-md border border-outline-variant/10 shadow-xs flex items-center gap-3">
-            <div
-                class="w-10 h-10 rounded-md bg-secondary-fixed/40 flex items-center justify-center text-secondary shrink-0">
-                <x-heroicon-o-building-office-2 class="w-5 h-5" />
-            </div>
-            <div>
-                <div class="text-2xl font-extrabold text-on-surface leading-none">{{ count($bagianOptions) }}</div>
-                <div class="text-xs font-semibold text-on-surface-variant mt-1">Bagian</div>
-            </div>
-        </div>
-        <div
-            class="bg-surface-container-lowest p-4 rounded-md border border-outline-variant/10 shadow-xs flex items-center gap-3">
-            <div
-                class="w-10 h-10 rounded-md bg-tertiary-fixed/40 flex items-center justify-center text-tertiary shrink-0">
-                <x-heroicon-o-clipboard-document-check class="w-5 h-5" />
-            </div>
-            <div>
-                <div class="text-2xl font-extrabold text-tertiary leading-none">
-                    {{ $gurus->where('status_kepegawaian', 'Kontrak')->count() }}</div>
-                <div class="text-xs font-semibold text-on-surface-variant mt-1">Status kontrak</div>
-            </div>
-        </div>
-    </div>
 
-    <div class="bg-surface-container-lowest rounded-sm border border-outline-variant/10 shadow-xs p-4 sm:p-5 mb-5">
-        <div class="flex flex-col lg:flex-row lg:items-center gap-3">
-            <div class="relative flex-1 min-w-55">
-                <div class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-outline">
-                    <x-heroicon-o-magnifying-glass class="w-4 h-4" />
+            <!-- Action Bar Buttons -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <x-button href="{{ route('guru.create') }}" wire:navigate>
+                    <x-heroicon-o-plus class="w-4 h-4" />
+                    <span>Tambah Guru Baru</span>
+                </x-button>
+            </div>
+        </div>
+
+        <!-- Filter Toolbar (Emerald Manuscript Style) -->
+        <div class="bg-surface-bright border border-outline/70 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
+            
+            <!-- Top Section: Search Bar & Reset -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div class="relative flex-1">
+                    <div class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-secondary-dark">
+                        <x-heroicon-o-magnifying-glass class="w-4 h-4" />
+                    </div>
+                    <input 
+                        type="text" 
+                        wire:model.live.debounce.300ms="search" 
+                        placeholder="Cari guru berdasarkan nama atau NIP..." 
+                        class="w-full pl-10 pr-4 py-3 bg-white border border-outline/80 rounded-lg text-sm font-medium text-primary placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none shadow-2xs"
+                    />
                 </div>
-                <input type="text" wire:model.live.debounce.300ms="search" placeholder="Cari nama guru..."
-                    class="w-full pl-10 pr-4 py-2.5 rounded-lg text-sm font-medium border border-outline-variant/60 bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary-container/30 outline-none transition-all">
+
+                @if($search || $bagian || $statusKepegawaian)
+                    <button 
+                        type="button" 
+                        wire:click="resetFilters" 
+                        class="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-bold text-red-700 hover:text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg transition cursor-pointer shrink-0"
+                    >
+                        <x-heroicon-o-x-mark class="w-3.5 h-3.5" />
+                        <span>Reset Filter</span>
+                    </button>
+                @endif
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:w-auto">
-                <x-select wire:model.live="bagian">
-                    <option value="">Semua Bagian</option>
-                    @foreach ($bagianOptions as $b)
-                        <option value="{{ $b }}">{{ $b }}</option>
-                    @endforeach
-                </x-select>
+            <!-- Bottom Section: Dropdown Filters Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-outline/40">
+                <!-- Filter Bagian -->
+                <div class="space-y-1">
+                    <label class="block text-[11px] font-extrabold uppercase tracking-wider text-secondary-dark">Bagian</label>
+                    <x-select wire:model.live="bagian">
+                        <option value="">Semua Bagian</option>
+                        @foreach ($bagianOptions as $opt)
+                            <option value="{{ $opt }}">{{ $opt }}</option>
+                        @endforeach
+                    </x-select>
+                </div>
 
-                <x-select wire:model.live="statusKepegawaian">
-                    <option value="">Status Kepegawaian</option>
-                    @foreach ($statusOptions as $s)
-                        <option value="{{ $s }}">{{ $s }}</option>
-                    @endforeach
-                </x-select>
+                <!-- Filter Status Kepegawaian -->
+                <div class="space-y-1">
+                    <label class="block text-[11px] font-extrabold uppercase tracking-wider text-secondary-dark">Status Kepegawaian</label>
+                    <x-select wire:model.live="statusKepegawaian">
+                        <option value="">Semua Status</option>
+                        @foreach ($statusOptions as $opt)
+                            <option value="{{ $opt }}">{{ $opt }}</option>
+                        @endforeach
+                    </x-select>
+                </div>
             </div>
 
-            @if ($search || $bagian || $statusKepegawaian)
-                <button wire:click="resetFilters"
-                    class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant bg-surface-container hover:bg-surface-container-high transition">
-                    <x-heroicon-o-x-mark class="w-4 h-4" />
-                    Reset
-                </button>
-            @endif
         </div>
+
     </div>
 
-    <div class="bg-surface-container-lowest rounded-sm border border-outline-variant/10 shadow-xs overflow-hidden">
+    <!-- Administrative Table Ledger (Manuscript Hairline Table) -->
+    <div class="bg-white border border-outline rounded-sm overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-outline-variant/20">
-                <thead class="bg-surface-container/60">
-                    <tr>
-                        <th
-                            class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant">
-                            Guru</th>
-                        <th
-                            class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant hidden md:table-cell">
-                            Bagian</th>
-                        <th
-                            class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant">
-                            Status</th>
-                        <th
-                            class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant hidden lg:table-cell">
-                            Pendidikan / Kontak</th>
-                        <th
-                            class="px-5 py-3.5 text-right text-xs font-extrabold text-on-surface-variant">
-                            Aksi</th>
+            <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                    <tr class="bg-primary text-on-primary uppercase tracking-widest text-[10px] border-b border-secondary/40">
+                        <th class="py-5 px-4 text-xs font-bold">Profil Guru</th>
+                        <th class="py-5 px-4 text-xs font-bold hidden md:table-cell">Bagian</th>
+                        <th class="py-5 px-4 text-xs font-bold">Status Kepegawaian</th>
+                        <th class="py-5 px-4 text-xs font-bold hidden lg:table-cell">Pendidikan & Kontak</th>
+                        <th class="py-5 px-4 text-xs font-bold text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-outline-variant/15 bg-surface-container-lowest">
-                    @forelse ($gurus as $guru)
-                        <tr wire:key="guru-row-{{ $guru['id'] }}" class="hover:bg-surface-container-low/60 transition-colors group">
-                            <td class="px-5 py-4 whitespace-nowrap">
+                <tbody class="divide-y divide-outline">
+                    
+                    @forelse ($gurus as $index => $guru)
+                        <tr wire:key="guru-row-{{ $guru['id'] }}" 
+                            class="hover:bg-surface/90 transition {{ $index % 2 === 0 ? 'bg-white' : 'bg-surface-bright' }}">
+                            
+                            <!-- Profil Guru & NIP -->
+                            <td class="py-3.5 px-4">
                                 <div class="flex items-center gap-3">
                                     @if(!empty($guru['foto']))
-                                        <img src="{{ asset('storage/' . $guru['foto']) }}" class="w-8 sm:w-12 h-8 sm:h-12 rounded-full object-cover" alt="Foto {{ $guru['nama'] }}">
+                                        <img src="{{ asset('storage/' . $guru['foto']) }}" class="w-8 h-8 rounded bg-primary-container border border-secondary object-cover" alt="Foto {{ $guru['nama'] }}">
                                     @else
-                                        <x-avatar :name="$guru['nama']" />
+                                        <div class="w-8 h-8 rounded bg-primary-container border border-secondary flex items-center justify-center font-bold text-on-primary-container text-xs shrink-0 shadow-xs">
+                                            <span>{{ strtoupper(substr($guru['nama'], 0, 1)) }}</span>
+                                        </div>
                                     @endif
                                     <div>
-                                        <div class="text-sm font-extrabold text-on-surface">{{ $guru['nama'] }}</div>
-                                        @if (!empty($guru['nip']))
-                                            <div class="text-xs font-semibold text-secondary">NIP: {{ $guru['nip'] }}</div>
+                                        <a href="{{ route('guru.edit', $guru['id']) }}" wire:navigate class="font-bold text-primary text-sm hover:text-secondary-dark transition">
+                                            {{ $guru['nama'] }}
+                                        </a>
+                                        @if(!empty($guru['nip']))
+                                        <p class="text-on-surface-variant/70 font-mono text-xs leading-tight">
+                                            {{ 'NIP: ' . $guru['nip'] }}
+                                        </p>
                                         @endif
-                                        <div class="text-xs font-medium text-outline">{{ $guru['tempat_lahir'] }}</div>
                                     </div>
                                 </div>
                             </td>
-                            <td class="px-5 py-4 whitespace-nowrap hidden md:table-cell">
-                                <span
-                                    class="inline-flex items-center px-2.5 py-1 rounded-sm text-xs font-bold bg-slate-100 text-slate-700">
+
+                            <!-- Bagian -->
+                            <td class="py-3.5 px-4 hidden md:table-cell">
+                                <span class="px-2.5 py-1 text-xs font-bold text-primary bg-primary/10 border border-primary/20 rounded">
                                     {{ $guru['bagian'] }}
                                 </span>
                             </td>
-                            <td class="px-5 py-4 whitespace-nowrap">
-                                @php
-                                    $badge =
-                                        [
-                                            'Tetap' => 'bg-green-200 text-green-700',
-                                            'Kontrak' => 'bg-yellow-200 text-yellow-700',
-                                            'Pengabdian' => 'bg-blue-200 text-blue-700',
-                                        ][$guru['status_kepegawaian']] ?? 'bg-gray-100 text-gray-700';
-                                @endphp
-                                <span
-                                    class="inline-flex items-center px-2.5 py-1 rounded-sm text-xs font-bold {{ $badge }}">
+
+                            <!-- Status Kepegawaian -->
+                            <td class="py-3.5 px-4">
+                                <span class="  text-sm ">
                                     {{ $guru['status_kepegawaian'] }}
                                 </span>
                             </td>
-                            <td class="px-5 py-4 whitespace-nowrap hidden lg:table-cell">
-                                <div class="text-sm font-semibold text-on-surface">{{ $guru['pendidikan'] }}</div>
-                                <div class="text-xs font-medium text-outline">{{ $guru['kontak'] }}</div>
+
+                            <!-- Pendidikan & Kontak -->
+                            <td class="py-3.5 px-4 hidden lg:table-cell">
+                                <p class="font-bold text-on-surface">{{ $guru['pendidikan'] ?? '-' }}</p>
+                                <p class="text-on-surface-variant/70 text-[11px] font-mono">{{ $guru['kontak'] ?? '-' }}</p>
                             </td>
-                            <td class="px-5 py-4 whitespace-nowrap text-right">
-                                <div
-                                    class="flex items-center justify-end gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
-                                    <a href="{{ route('guru.edit', $guru['id']) }}">
-                                        <x-button variant="ghost" title="Edit" aria-label="Edit {{ $guru['nama'] }}">
-                                            <x-heroicon-o-pencil-square class="w-4 h-4" />
-                                        </x-button>
-                                    </a>
-                                    <x-button variant="ghost" 
-                                    x-on:click="openDelete = true; selectedId = {{ $guru['id'] }}; selectedName = '{{ addslashes($guru['nama']) }}'"
-                                    title="Hapus" aria-label="Hapus {{ $guru['nama'] }}">
-                                        <x-heroicon-o-trash class="w-4 h-4" />
+
+                            <!-- Actions -->
+                            <td class="py-3.5 px-4 text-right">
+                                <div class="flex items-center justify-end gap-1.5" x-data="{ menuOpen: false, top: 0, left: 0 }" @click.outside="menuOpen = false">
+                                    <!-- Action Edit -->
+                                    <x-button size="sm" variant="outline" class="py-1" title="Edit Data" href="{{ route('guru.edit', $guru['id']) }}" wire:navigate>
+                                        Edit
                                     </x-button>
 
+                                    <!-- Dropdown Menu Icon -->
+                                    <div class="relative">
+                                        <button @click="
+                                                    menuOpen = !menuOpen;
+                                                    if (menuOpen) {
+                                                        let rect = $el.getBoundingClientRect();
+                                                        top = rect.bottom + 4;
+                                                        left = rect.right - 128;
+                                                        if (top + 100 > window.innerHeight) {
+                                                            top = rect.top - 84;
+                                                        }
+                                                    }
+                                                " 
+                                                type="button" 
+                                                class="p-1.5 rounded hover:bg-surface-dim text-on-surface-variant border border-outline transition cursor-pointer shadow-2xs"
+                                                title="Opsi Lanjutan">
+                                            <x-heroicon-o-ellipsis-vertical class="w-4 h-4" />
+                                        </button>
+
+                                        <!-- Dropdown Menu List (Teleported to Body) -->
+                                        <template x-teleport="body">
+                                            <div x-show="menuOpen" 
+                                                 :style="`top: ${top}px; left: ${left}px;`"
+                                                 x-transition:enter="transition ease-out duration-100"
+                                                 x-transition:enter-start="opacity-0 scale-95"
+                                                 x-transition:enter-end="opacity-100 scale-100"
+                                                 x-transition:leave="transition ease-in duration-75"
+                                                 x-transition:leave-start="opacity-100 scale-100"
+                                                 x-transition:leave-end="opacity-0 scale-95"
+                                                 class="fixed w-32 bg-surface-bright border border-outline rounded-sm shadow-xl py-1 z-50 text-left"
+                                                 x-cloak>
+                                                
+                                                <button type="button" 
+                                                        x-on:click="menuOpen = false; openDelete = true; selectedId = {{ $guru['id'] }}; selectedName = '{{ addslashes($guru['nama']) }}'" 
+                                                        class="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-red-700 hover:bg-red-200 transition cursor-pointer text-left">
+                                                    <x-heroicon-o-trash class="w-3.5 h-3.5 text-red-600" />
+                                                    <span>Hapus</span>
+                                                </button>
+                                            </div>
+                                        </template>
+                                    </div>
                                 </div>
                             </td>
+
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-5 py-16 text-center">
-                                <div class="flex flex-col items-center gap-3">
-                                    <div
-                                        class="w-14 h-14 rounded-lg bg-surface-container flex items-center justify-center text-outline">
-                                        <x-heroicon-o-academic-cap class="w-6 h-6" />
-                                    </div>
-                                    <div>
-                                        <p class="text-base font-extrabold text-on-surface">Data tidak ditemukan</p>
-                                        <p class="text-sm font-medium text-outline mt-1">Tambahkan guru baru atau
-                                            sesuaikan filter.</p>
-                                    </div>
+                            <td colspan="5" class="py-12 text-center text-on-surface-variant/70">
+                                <div class="flex flex-col items-center gap-2">
+                                    <x-heroicon-o-academic-cap class="w-8 h-8 text-stone-400" />
+                                    <p class="font-bold text-sm text-on-surface">Data Guru Tidak Ditemukan</p>
+                                    <p class="text-xs text-on-surface-variant/70">Silakan tambahkan data baru atau reset filter pencarian.</p>
                                 </div>
                             </td>
                         </tr>
                     @endforelse
+
                 </tbody>
             </table>
         </div>
 
-        <div class="px-5 py-3 border-t border-outline-variant/15">
-            {{ $gurus->links() }}
+        <!-- Pagination Bar -->
+        <div class="px-4 py-3 bg-surface border-t border-outline">
+            {{ $gurus->onEachSide(1)->links() }}
         </div>
     </div>
 
-    <template x-teleport="body">
-        <div x-show="openDelete" x-cloak x-on:keydown.escape.window="openDelete = false"
-            class="fixed inset-0 z-50 flex items-center justify-center p-4">
-
-            <div x-show="openDelete"
-                x-transition:enter="ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
-                x-transition:leave="ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
-                class="absolute inset-0 bg-on-surface/40" x-on:click="openDelete = false"></div>
-
-            <div x-show="openDelete"
-                x-transition:enter="ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-                x-transition:leave="ease-in duration-150" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
-                class="relative w-full max-w-sm bg-surface-container-lowest rounded-xl shadow-xl p-5">
-
-                <h3 class="text-base font-extrabold text-on-surface tracking-tight">Hapus data guru</h3>
-                <p class="mt-2 text-sm text-on-surface-variant leading-relaxed">
-                    <span class="font-bold text-on-surface" x-text="selectedName"></span>
-                    akan dihapus permanen. Aksi ini tidak bisa dibatalkan.
-                </p>
-
-                <div class="mt-5 flex justify-end gap-2">
-                    <x-button variant="ghost" x-on:click="openDelete = false">Batal</x-button>
-                    <x-button variant="danger"
-                        x-on:click="$wire.delete(selectedId); openDelete = false"
-                        wire:loading.attr="disabled">
-                        Hapus
-                    </x-button>
-                </div>
-            </div>
+    <!-- Modal Konfirmasi Hapus -->
+    <x-modal x-model="openDelete" maxWidth="md">
+        <div class="flex items-center gap-3 text-red-700 mb-2">
+            <x-heroicon-o-exclamation-triangle class="w-6 h-6 shrink-0" />
+            <h3 class="text-base font-extrabold tracking-tight">Hapus Data Guru</h3>
         </div>
-    </template>
 
+        <p class="text-xs text-on-surface-variant leading-relaxed">
+            Apakah kamu yakin ingin menghapus data guru <span class="font-bold text-primary" x-text="selectedName"></span>? Data ini akan dihapus permanen dari sistem.
+        </p>
 
+        <div class="mt-6 flex justify-end gap-2">
+            <x-button variant="outline" size="sm" type="button" x-on:click="openDelete = false">
+                Batal
+            </x-button>
+            <x-button variant="danger" size="sm" type="button" x-on:click="$wire.delete(selectedId); openDelete = false">
+                Hapus Permanen
+            </x-button>
+        </div>
+    </x-modal>
 
 </div>

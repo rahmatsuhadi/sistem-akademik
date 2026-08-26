@@ -35,9 +35,12 @@ class SantriService
      */
     public function all(array $filters = [], int $perPage = 10): LengthAwarePaginator
     {
+        $kelasId = !empty($filters['kelas_id']) ? (int) $filters['kelas_id'] : null;
+
         return Santri::query()
+            ->with('kelas')
             ->search($filters['search'] ?? null)
-            ->filterKelasKmi($filters['kelas_kmi'] ?? null)
+            ->filterKelasKmi($kelasId)
             ->filterKelasUmum($filters['kelas_umum'] ?? null)
             ->filterSatuanPendidikan($filters['satuan_pendidikan'] ?? null)
             ->latest()
@@ -49,7 +52,7 @@ class SantriService
      */
     public function find(int $id): ?Santri
     {
-        return Santri::find($id);
+        return Santri::with('kelas')->find($id);
     }
 
     /**

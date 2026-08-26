@@ -25,9 +25,9 @@ class PelanggaranSantriTable extends Component
 
     protected $listeners = ['pelanggaranSaved' => '$refresh'];
 
-    public function mount(SantriService $santriService): void
+    public function mount(SantriService $santriService, \App\Services\KelasService $kelasService): void
     {
-        $this->kelasKmiOptions = $santriService::kelasKmi();
+        $this->kelasKmiOptions = $kelasService->listForSelect();
     }
 
     public function updated(string $property): void
@@ -54,7 +54,7 @@ class PelanggaranSantriTable extends Component
     {
         $pelanggarans = $service->all([
             'search' => $this->search,
-            'kelas_kmi' => $this->kelasKmi,
+            'kelas_id' => $this->kelasKmi,
         ], $this->perPage);
 
         return view('livewire.pelanggaran.santri.pelanggaran-santri-table', [

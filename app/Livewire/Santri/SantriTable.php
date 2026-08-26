@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Santri;
 
+use App\Services\KelasService;
 use App\Services\SantriService;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -36,9 +37,9 @@ class SantriTable extends Component
 
     protected $listeners = ['santriSaved' => '$refresh'];
 
-    public function mount(SantriService $service): void
+    public function mount(SantriService $service, KelasService $kelasService): void
     {
-        $this->kelasKmiOptions = $service::kelasKmi();
+        $this->kelasKmiOptions = $kelasService->listForSelect();
         $this->kelasUmumOptions = $service::kelasUmum();
         $this->satuanOptions = $service::satuanPendidikan();
     }
@@ -69,7 +70,7 @@ class SantriTable extends Component
     {
         $data = $service->all([
             'search' => $this->search,
-            'kelas_kmi' => $this->kelasKmi,
+            'kelas_id' => $this->kelasKmi,
             'kelas_umum' => $this->kelasUmum,
             'satuan_pendidikan' => $this->satuanPendidikan,
         ], $this->perPage);

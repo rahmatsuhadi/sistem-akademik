@@ -33,7 +33,7 @@ class PresensiForm extends Component
         $jadwal = $service->getJadwal($jadwalId);
         abort_unless($jadwal, 404, 'Jadwal tidak ditemukan.');
 
-        $this->kelasJadwal = $jadwal->kelases->pluck('kelas_kmi')->toArray();
+        $this->kelasJadwal = $jadwal->kelases->map(fn($jk) => $jk->kelas?->nama)->filter()->toArray();
 
         // Default santri status 'H'
         $santris = $service->getSantriForJadwal($jadwalId);

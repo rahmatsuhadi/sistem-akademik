@@ -1,206 +1,242 @@
-<div x-data="{ openDelete: false, selectedId: null, selectedName: '' }">
-    {{-- Header --}}
-    <div class="bg-surface-container-lowest rounded-md border border-outline-variant/10 shadow-xs px-5 sm:px-6 py-5 sm:py-6 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-sm bg-primary-fixed/25 text-primary flex items-center justify-center shrink-0">
-                <x-heroicon-o-trophy class="w-6 h-6" />
-            </div>
-            <div>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-on-surface tracking-tight mt-1.5">Data Prestasi Santri</h2>
-                <p class="text-sm text-on-surface-variant font-medium mt-0.5">Kelola rekam jejak capaian dan kejuaraan santri.</p>
-            </div>
-        </div>
-        <a href="{{ route('prestasi.create') }}" wire:navigate>
-            <x-button>
-                <x-heroicon-o-plus class="w-4 h-4" />
-                Tambah Prestasi
-            </x-button>
-        </a>
-    </div>
+<div x-data="{ openDelete: false, selectedId: null, selectedName: '' }" class="space-y-6">
 
+    <!-- Flash Message Notification -->
     @if (session()->has('success'))
-        <div class="mb-5 flex items-center gap-3 p-4 bg-primary-fixed/20 border border-primary-fixed-dim/50 rounded-md">
-            <div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0">
-                <x-heroicon-o-check class="w-6 h-6" />
+        <div class="flex items-center gap-3 p-4 bg-primary-container/10 border border-primary/30 text-on-surface rounded-lg">
+            <div class="w-7 h-7 rounded-full bg-primary text-on-primary-container flex items-center justify-center shrink-0 shadow-xs">
+                <x-heroicon-o-check class="w-4 h-4" />
             </div>
-            <p class="text-sm font-semibold text-on-primary-fixed-variant">{{ session('success') }}</p>
+            <p class="text-xs font-bold">{{ session('success') }}</p>
         </div>
     @endif
 
-    {{-- Filter Bar --}}
-    <div class="bg-surface-container-lowest rounded-sm border border-outline-variant/10 shadow-xs p-4 sm:p-5 mb-5">
-        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-            <div class="relative flex-1 min-w-55">
-                <div class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-outline">
-                    <x-heroicon-o-magnifying-glass class="w-4 h-4" />
-                </div>
-                <input type="text" wire:model.live.debounce.300ms="search" placeholder="Cari prestasi, keterangan, atau nama santri..."
-                    class="w-full pl-10 pr-4 py-2.5 rounded-lg text-sm font-medium border border-outline-variant/60 bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary-container/30 outline-none transition-all">
+    <!-- Header & Action Controls -->
+    <div class="space-y-4">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b-2 border-primary">
+            <div>
+                <h3 class="text-xl sm:text-2xl font-black text-primary tracking-tight">Data Prestasi Santri</h3>
+                <p class="text-xs text-on-surface-variant/80 mt-1">Kelola rekam jejak capaian dan kejuaraan santri</p>
             </div>
 
-            <div class="w-full sm:w-48">
-                <x-select wire:model.live="kelasKmi">
-                    <option value="">Semua Kelas KMI</option>
-                    @foreach ($kelasKmiOptions as $k)
-                        <option value="{{ $k }}">KMI {{ $k }}</option>
-                    @endforeach
-                </x-select>
+            <!-- Action Bar Buttons -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <x-button href="{{ route('prestasi.create') }}" wire:navigate>
+                    <x-heroicon-o-plus class="w-4 h-4" />
+                    <span>Tambah Prestasi</span>
+                </x-button>
             </div>
-
-            @if ($search || $kelasKmi)
-                <button wire:click="resetFilters"
-                    class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant bg-surface-container hover:bg-surface-container-high transition">
-                    <x-heroicon-o-x-mark class="w-4 h-4" />
-                    Reset
-                </button>
-            @endif
         </div>
+
+        <!-- Filter Toolbar (Emerald Manuscript Style) -->
+        <div class="bg-surface-bright border border-outline/70 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
+            
+            <!-- Top Section: Search Bar & Reset -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div class="relative flex-1">
+                    <div class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-secondary-dark">
+                        <x-heroicon-o-magnifying-glass class="w-4 h-4" />
+                    </div>
+                    <input 
+                        type="text" 
+                        wire:model.live.debounce.300ms="search" 
+                        placeholder="Cari prestasi, keterangan, atau nama santri..." 
+                        class="w-full pl-10 pr-4 py-3 bg-white border border-outline/80 rounded-lg text-sm font-medium text-primary placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none shadow-2xs"
+                    />
+                </div>
+
+                @if($search || $kelasKmi)
+                    <button 
+                        type="button" 
+                        wire:click="resetFilters" 
+                        class="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-bold text-red-700 hover:text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg transition cursor-pointer shrink-0"
+                    >
+                        <x-heroicon-o-x-mark class="w-3.5 h-3.5" />
+                        <span>Reset Filter</span>
+                    </button>
+                @endif
+            </div>
+
+            <!-- Bottom Section: Dropdown Filters Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 border-t border-outline/40">
+                <div class="space-y-1">
+                    <label class="block text-[11px] font-extrabold uppercase tracking-wider text-secondary-dark">Kelas KMI</label>
+                    <x-select wire:model.live="kelasKmi">
+                        <option value="">Semua Kelas KMI</option>
+                        @foreach ($kelasKmiOptions as $k)
+                            <option value="{{ $k }}">KMI {{ $k }}</option>
+                        @endforeach
+                    </x-select>
+                </div>
+            </div>
+
+        </div>
+
     </div>
 
-    {{-- Table --}}
-    <div class="bg-surface-container-lowest rounded-sm border border-outline-variant/10 shadow-xs overflow-hidden">
+    <!-- Administrative Table Ledger (Manuscript Hairline Table) -->
+    <div class="bg-white border border-outline rounded-sm overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-outline-variant/20">
-                <thead class="bg-surface-container/60">
-                    <tr>
-                        <th class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant">
-                            Prestasi
-                        </th>
-                        <th class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant">
-                            Tanggal
-                        </th>
-                        <th class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant">
-                            Nama Santri
-                        </th>
-                        <th class="px-5 py-3.5 text-left text-xs font-extrabold text-on-surface-variant hidden sm:table-cell">
-                            Kelas KMI
-                        </th>
-                        <th class="px-5 py-3.5 text-right text-xs font-extrabold text-on-surface-variant">
-                            Aksi
-                        </th>
+            <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                    <tr class="bg-primary text-on-primary uppercase tracking-widest text-[10px] border-b border-secondary/40">
+                        <th class="py-5 px-4 text-xs font-bold">Judul Prestasi</th>
+                        <th class="py-5 px-4 text-xs font-bold">Tanggal</th>
+                        <th class="py-5 px-4 text-xs font-bold">Nama Santri</th>
+                        <th class="py-5 px-4 text-xs font-bold hidden sm:table-cell">Kelas KMI</th>
+                        <th class="py-5 px-4 text-xs font-bold text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-outline-variant/15 bg-surface-container-lowest">
-                    @forelse ($prestasis as $item)
-                        <tr wire:key="prestasi-row-{{ $item->id }}" class="hover:bg-surface-container-low/60 transition-colors group">
-                            <td class="px-5 py-4">
-                                <div class="flex items-center gap-3">                                   
-                                        <div class="w-10 h-10 rounded-md bg-primary-fixed/20 text-primary flex items-center justify-center shrink-0">
-                                            <x-heroicon-o-trophy class="w-5 h-5" />
-                                        </div>
+                <tbody class="divide-y divide-outline">
+                    
+                    @forelse ($prestasis as $index => $item)
+                        <tr wire:key="prestasi-row-{{ $item->id }}" 
+                            class="hover:bg-surface/90 transition {{ $index % 2 === 0 ? 'bg-white' : 'bg-surface-bright' }}">
+                            
+                            <!-- Prestasi -->
+                            <td class="py-3.5 px-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded bg-secondary/10 border border-secondary/30 text-secondary-dark flex items-center justify-center shrink-0">
+                                        <x-heroicon-o-trophy class="w-4 h-4" />
+                                    </div>
                                     <div>
-                                        <a href="{{ route('prestasi.show', $item->id) }}" wire:navigate class="text-sm font-extrabold text-on-surface hover:text-primary transition line-clamp-1">
+                                        <a href="{{ route('prestasi.show', $item->id) }}" wire:navigate class="font-bold text-primary text-sm hover:text-secondary-dark transition line-clamp-1">
                                             {{ $item->prestasi }}
                                         </a>
                                         @if ($item->keterangan)
-                                            <div class="text-xs font-medium text-outline line-clamp-1 max-w-xs">{{ $item->keterangan }}</div>
+                                            <p class="text-on-surface-variant/70 text-[11px] line-clamp-1 max-w-xs">{{ $item->keterangan }}</p>
                                         @endif
                                     </div>
                                 </div>
                             </td>
-                            <td class="px-5 py-4 whitespace-nowrap">
-                                <div class="text-sm font-semibold text-on-surface">
-                                    {{ is_object($item->tanggal) ? $item->tanggal->translatedFormat('d M Y') : \Carbon\Carbon::parse($item->tanggal)->translatedFormat('d M Y') }}
-                                </div>
+
+                            <!-- Tanggal -->
+                            <td class="py-3.5 px-4 whitespace-nowrap font-bold text-on-surface">
+                                {{ is_object($item->tanggal) ? $item->tanggal->translatedFormat('d M Y') : \Carbon\Carbon::parse($item->tanggal)->translatedFormat('d M Y') }}
                             </td>
-                            <td class="px-5 py-4 whitespace-nowrap">
+
+                            <!-- Santri -->
+                            <td class="py-3.5 px-4">
                                 @if ($item->santri)
-                                    <div class="flex items-center gap-2.5">                                        
-                                        <div>
-                                            <a href="{{ route('santri.show', $item->santri->id) }}" wire:navigate class="text-sm font-bold text-on-surface hover:text-primary transition">
-                                                {{ $item->santri->nama }}
-                                            </a>
-                                            @if ($item->santri->nis)
-                                                <span class="block text-[11px] font-semibold text-outline">NIS: {{ $item->santri->nis }}</span>
-                                            @endif
-                                        </div>
-                                    </div>
+                                    <a href="{{ route('santri.show', $item->santri->id) }}" wire:navigate class="font-bold text-primary hover:underline">
+                                        {{ $item->santri->nama }}
+                                    </a>
+                                    @if ($item->santri->nis)
+                                        <p class="text-on-surface-variant/70 text-[11px] font-mono">NIS: {{ $item->santri->nis }}</p>
+                                    @endif
                                 @else
-                                    <span class="text-xs font-semibold text-outline italic">Santri tidak ditemukan</span>
+                                    <span class="text-on-surface-variant/60 italic">Santri tidak ditemukan</span>
                                 @endif
                             </td>
-                            <td class="px-5 py-4 whitespace-nowrap hidden sm:table-cell">
+
+                            <!-- Kelas KMI -->
+                            <td class="py-3.5 px-4 hidden sm:table-cell">
                                 @if ($item->santri)
-                                    <span class="inline-flex items-center px-2.5 py-1 text-xs font-bold ">
-                                        KMI {{ $item->santri->kelas_kmi }}
+                                    <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary border border-primary/20">
+                                        KMI {{ $item->santri->kelas?->nama ?? '-' }}
                                     </span>
                                 @else
-                                    <span class="text-xs text-outline">-</span>
+                                    <span class="text-on-surface-variant/60">-</span>
                                 @endif
                             </td>
-                            <td class="px-5 py-4 whitespace-nowrap text-right">
-                                <div class="flex items-center justify-end gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
-                                    <a href="{{ route('prestasi.show', $item->id) }}" wire:navigate>
-                                        <x-button variant="ghost" title="Detail" aria-label="Detail {{ $item->prestasi }}">
-                                            <x-heroicon-o-eye class="w-4 h-4" />
-                                        </x-button>
-                                    </a>
-                                    <a href="{{ route('prestasi.edit', $item->id) }}" wire:navigate>
-                                        <x-button variant="ghost" title="Edit" aria-label="Edit {{ $item->prestasi }}">
-                                            <x-heroicon-o-pencil-square class="w-4 h-4" />
-                                        </x-button>
-                                    </a>
-                                    <x-button variant="ghost"
-                                        x-on:click="openDelete = true; selectedId = {{ $item->id }}; selectedName = '{{ addslashes($item->prestasi) }}'"
-                                        title="Hapus" aria-label="Hapus {{ $item->prestasi }}">
-                                        <x-heroicon-o-trash class="w-4 h-4" />
-                                    </x-button>
+
+                            <!-- Actions -->
+                            <td class="py-3.5 px-4 text-right">
+                                <div class="flex items-center justify-end gap-1.5" x-data="{ menuOpen: false, top: 0, left: 0 }" @click.outside="menuOpen = false">
+                                    <!-- Detail -->
+                                    <x-button size="sm" variant="outline" class="py-1" title="Detail" href="{{ route('prestasi.show', $item->id) }}" wire:navigate>Detail</x-button>
+
+                                    <!-- Dropdown Menu Icon -->
+                                    <div class="relative">
+                                        <button @click="
+                                                    menuOpen = !menuOpen;
+                                                    if (menuOpen) {
+                                                        let rect = $el.getBoundingClientRect();
+                                                        top = rect.bottom + 4;
+                                                        left = rect.right - 128;
+                                                        if (top + 100 > window.innerHeight) {
+                                                            top = rect.top - 84;
+                                                        }
+                                                    }
+                                                " 
+                                                type="button" 
+                                                class="p-1.5 rounded hover:bg-surface-dim text-on-surface-variant border border-outline transition cursor-pointer shadow-2xs"
+                                                title="Opsi Lanjutan">
+                                            <x-heroicon-o-ellipsis-vertical class="w-4 h-4" />
+                                        </button>
+
+                                        <!-- Dropdown Menu List (Teleported to Body) -->
+                                        <template x-teleport="body">
+                                            <div x-show="menuOpen" 
+                                                 :style="`top: ${top}px; left: ${left}px;`"
+                                                 x-transition:enter="transition ease-out duration-100"
+                                                 x-transition:enter-start="opacity-0 scale-95"
+                                                 x-transition:enter-end="opacity-100 scale-100"
+                                                 x-transition:leave="transition ease-in duration-75"
+                                                 x-transition:leave-start="opacity-100 scale-100"
+                                                 x-transition:leave-end="opacity-0 scale-95"
+                                                 class="fixed w-32 bg-surface-bright border border-outline rounded-sm shadow-xl py-1 z-50 text-left"
+                                                 x-cloak>
+                                                
+                                                <a href="{{ route('prestasi.edit', $item->id) }}" wire:navigate 
+                                                   class="flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-primary hover:bg-surface-dim transition">
+                                                    <x-heroicon-o-pencil-square class="w-3.5 h-3.5 text-secondary-dark" />
+                                                    <span>Edit</span>
+                                                </a>
+                                                <button type="button" 
+                                                        x-on:click="menuOpen = false; openDelete = true; selectedId = {{ $item->id }}; selectedName = '{{ addslashes($item->prestasi) }}'" 
+                                                        class="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-red-700 hover:bg-red-200 transition cursor-pointer text-left">
+                                                    <x-heroicon-o-trash class="w-3.5 h-3.5 text-red-600" />
+                                                    <span>Hapus</span>
+                                                </button>
+                                            </div>
+                                        </template>
+                                    </div>
                                 </div>
                             </td>
+
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-5 py-16 text-center">
-                                <div class="flex flex-col items-center gap-3">
-                                    <div class="w-14 h-14 rounded-lg bg-surface-container flex items-center justify-center text-outline">
-                                        <x-heroicon-o-trophy class="w-6 h-6" />
-                                    </div>
-                                    <div>
-                                        <p class="text-base font-extrabold text-on-surface">Belum ada data prestasi</p>
-                                        <p class="text-sm font-medium text-outline mt-1">Tambahkan prestasi santri baru atau sesuaikan filter pencarian.</p>
-                                    </div>
+                            <td colspan="5" class="py-12 text-center text-on-surface-variant/70">
+                                <div class="flex flex-col items-center gap-2">
+                                    <x-heroicon-o-trophy class="w-8 h-8 text-secondary/40" />
+                                    <p class="font-bold text-sm text-on-surface">Data Prestasi Tidak Ditemukan</p>
+                                    <p class="text-xs text-on-surface-variant/70">Silakan tambahkan data prestasi baru atau reset filter pencarian.</p>
                                 </div>
                             </td>
                         </tr>
                     @endforelse
+
                 </tbody>
             </table>
         </div>
 
-        <div class="px-5 py-4 border-t border-outline-variant/15">
+        <!-- Pagination Bar -->
+        <div class="px-4 py-3 bg-surface border-t border-outline">
             {{ $prestasis->onEachSide(1)->links() }}
         </div>
     </div>
 
-    {{-- Delete Modal Alert --}}
-    <template x-teleport="body">
-        <div x-show="openDelete" x-cloak x-on:keydown.escape.window="openDelete = false"
-            class="fixed inset-0 z-50 flex items-center justify-center p-4">
-
-            <div x-show="openDelete"
-                x-transition:enter="ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
-                x-transition:leave="ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
-                class="absolute inset-0 bg-on-surface/40" x-on:click="openDelete = false"></div>
-
-            <div x-show="openDelete"
-                x-transition:enter="ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-                x-transition:leave="ease-in duration-150" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
-                class="relative w-full max-w-sm bg-surface-container-lowest rounded-xl shadow-xl p-5">
-
-                <h3 class="text-base font-extrabold text-on-surface tracking-tight">Hapus data prestasi</h3>
-                <p class="mt-2 text-sm text-on-surface-variant leading-relaxed">
-                    Data prestasi <span class="font-bold text-on-surface" x-text="selectedName"></span> akan dihapus permanen beserta lampiran dokumennya. Aksi ini tidak bisa dibatalkan.
-                </p>
-
-                <div class="mt-5 flex justify-end gap-2">
-                    <x-button variant="ghost" x-on:click="openDelete = false">Batal</x-button>
-                    <x-button variant="danger"
-                        x-on:click="$wire.delete(selectedId); openDelete = false"
-                        wire:loading.attr="disabled">
-                        Hapus
-                    </x-button>
-                </div>
-            </div>
+    <!-- Modal Konfirmasi Hapus -->
+    <x-modal x-model="openDelete" maxWidth="md">
+        <div class="flex items-center gap-3 text-red-700 mb-2">
+            <x-heroicon-o-exclamation-triangle class="w-6 h-6 shrink-0" />
+            <h3 class="text-base font-extrabold tracking-tight">Hapus Data Prestasi</h3>
         </div>
-    </template>
+
+        <p class="text-xs text-on-surface-variant leading-relaxed">
+            Apakah kamu yakin ingin menghapus data prestasi <span class="font-bold text-primary" x-text="selectedName"></span>? Data ini akan dihapus permanen dari sistem.
+        </p>
+
+        <div class="mt-6 flex justify-end gap-2">
+            <x-button variant="outline" size="sm" type="button" x-on:click="openDelete = false">
+                Batal
+            </x-button>
+            <x-button variant="danger" size="sm" type="button" x-on:click="$wire.delete(selectedId); openDelete = false">
+                Hapus Permanen
+            </x-button>
+        </div>
+    </x-modal>
+
 </div>

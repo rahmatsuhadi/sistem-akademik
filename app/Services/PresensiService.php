@@ -13,24 +13,21 @@ class PresensiService
 {
     /**
      * Ambil daftar santri untuk satu slot jadwal.
-     * Kelas jadwal memakai format '1B', '2B', dst., sedangkan santri memakai
-     * '1'..'6' (kelas_kmi). Kita ambil karakter pertama untuk memetakannya.
      */
     public function getSantriForJadwal(int $jadwalId): Collection
     {
         $jadwal = Jadwal::with('kelases')->find($jadwalId);
         abort_unless($jadwal, 404, 'Jadwal tidak ditemukan.');
 
-        $kelasKmi = $jadwal->kelases
-            ->pluck('kelas_kmi')
-            ->map(fn (string $kelas) => mb_substr(trim($kelas), 0, 1))
+        $kelasIds = $jadwal->kelases
+            ->pluck('kelas_id')
             ->filter()
             ->unique()
             ->values()
             ->toArray();
 
         return Santri::query()
-            ->whereIn('kelas_kmi', $kelasKmi)
+            ->whereIn('kelas_id', $kelasIds)
             ->orderBy('nama')
             ->get();
     }
@@ -40,18 +37,18 @@ class PresensiService
      */
     public function getJadwal(int $jadwalId): ?Jadwal
     {
-        return Jadwal::with(['guru', 'kelases'])->find($jadwalId);
+        return Jadwal::with(['guru', 'kbm', 'kelases.kelas'])->find($jadwalId);
     }
 
     /**
      * Daftar slot jadwal (untuk halaman pemilihan presensi).
      */
-    public function getJadwalOptions(?string $hari = null, ?string $kelas = null, ?string $search = null): Collection
+    public function getJadwalOptions(?string $hari = null, $kelasId = null, ?string $search = null): Collection
     {
-        return Jadwal::with(['guru', 'kelases'])
+        return Jadwal::with(['guru', 'kbm', 'kelases.kelas'])
             ->when($hari, fn ($q) => $q->where('hari', $hari))
-            ->when($kelas, function ($q) use ($kelas) {
-                $q->whereHas('kelases', fn ($sub) => $sub->where('kelas_kmi', $kelas));
+            ->when($kelasId, function ($q) use ($kelasId) {
+                $q->whereHas('kelases', fn ($sub) => $sub->where('kelas_id', $kelasId));
             })
             ->when($search, function ($q) use ($search) {
                 $q->where(function ($sub) use ($search) {
@@ -60,7 +57,7 @@ class PresensiService
                 });
             })
             ->orderByRaw("FIELD(hari, 'Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu')")
-            ->orderBy('jam_mulai')
+            ->orderBy('kbm_id')
             ->get();
     }
 

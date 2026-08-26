@@ -90,10 +90,10 @@ class Presensi extends Model
         return $query->when($mulai, fn (Builder $q) => $q->where('tanggal', $mulai));
     }
 
-    public function scopeForKelas(Builder $query, ?string $kelas): Builder
+    public function scopeForKelas(Builder $query, $kelasId): Builder
     {
-        return $query->when($kelas, function (Builder $q, string $k) {
-            $q->whereHas('jadwal.kelases', fn (Builder $sub) => $sub->where('kelas_kmi', $k));
+        return $query->when($kelasId, function (Builder $q, $kId) {
+            $q->whereHas('jadwal.kelases', fn (Builder $sub) => $sub->where('kelas_id', $kId));
         });
     }
 

@@ -33,9 +33,9 @@ class PrestasiSantriService
                         });
                 });
             })
-            ->when(! empty($filters['kelas_kmi']), function ($query) use ($filters) {
+            ->when(! empty($filters['kelas_id']), function ($query) use ($filters) {
                 $query->whereHas('santri', function ($sq) use ($filters) {
-                    $sq->where('kelas_kmi', $filters['kelas_kmi']);
+                    $sq->where('kelas_id', $filters['kelas_id']);
                 });
             })
             ->latest('tanggal')

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Santri;
 
+use App\Services\KelasService;
 use App\Services\SantriService;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\Rule;
@@ -34,7 +35,7 @@ class SantriForm extends Component
         'alamat' => '',
         'nama_orang_tua' => '',
         'nomor_telepon' => '',
-        'kelas_kmi' => '',
+        'kelas_id' => '',
         'kelas_umum' => '',
         'satuan_pendidikan' => '',
     ];
@@ -45,11 +46,11 @@ class SantriForm extends Component
 
     public array $satuanOptions = [];
 
-    public function mount(SantriService $service, ?int $id = null): void
+    public function mount(SantriService $service, KelasService $kelasService, ?int $id = null): void
     {
         $this->santriId = $id;
         $this->isEdit = $id !== null;
-        $this->kelasKmiOptions = $service::kelasKmi();
+        $this->kelasKmiOptions = $kelasService->listForSelect();
         $this->kelasUmumOptions = $service::kelasUmum();
         $this->satuanOptions = $service::satuanPendidikan();
 
@@ -79,7 +80,7 @@ class SantriForm extends Component
             'form.alamat' => ['required', 'string'],
             'form.nama_orang_tua' => ['nullable', 'string', 'max:255'],
             'form.nomor_telepon' => ['nullable', 'string', 'max:50'],
-            'form.kelas_kmi' => ['required', 'in:1,2,3,4,5,6'],
+            'form.kelas_id' => ['required', 'exists:kelas,id'],
             'form.kelas_umum' => ['required', 'in:7,8,9,10,11,12,Kuliah'],
             'form.satuan_pendidikan' => ['required', 'string'],
             'fotoUpload' => ['nullable', 'image', 'mimes:' . implode(',', $this->allowedExtensions), 'max:' . $this->maxFileSize],
@@ -98,8 +99,8 @@ class SantriForm extends Component
             'form.tanggal_lahir.required' => 'Tanggal lahir wajib diisi.',
             'form.tanggal_lahir.date' => 'Format tanggal lahir tidak valid.',
             'form.alamat.required' => 'Alamat wajib diisi.',
-            'form.kelas_kmi.required' => 'Kelas KMI wajib dipilih.',
-            'form.kelas_kmi.in' => 'Pilihan kelas KMI tidak valid.',
+            'form.kelas_id.required' => 'Kelas KMI wajib dipilih.',
+            'form.kelas_id.exists' => 'Pilihan kelas KMI tidak valid.',
             'form.kelas_umum.required' => 'Kelas umum wajib dipilih.',
             'form.kelas_umum.in' => 'Pilihan kelas umum tidak valid.',
             'form.satuan_pendidikan.required' => 'Satuan pendidikan wajib dipilih.',
@@ -114,7 +115,7 @@ class SantriForm extends Component
         $this->validate();
 
         $data = array_intersect_key($this->form, array_flip([
-            'nis', 'nama', 'tempat_lahir', 'tanggal_lahir', 'alamat', 'nama_orang_tua', 'nomor_telepon', 'kelas_kmi', 'kelas_umum', 'satuan_pendidikan',
+            'nis', 'nama', 'tempat_lahir', 'tanggal_lahir', 'alamat', 'nama_orang_tua', 'nomor_telepon', 'kelas_id', 'kelas_umum', 'satuan_pendidikan',
         ]));
 
         if (array_key_exists('nis', $data) && trim((string) $data['nis']) === '') {

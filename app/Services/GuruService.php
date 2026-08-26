@@ -3,7 +3,9 @@
 namespace App\Services;
 
 use App\Models\Guru;
+use App\Models\User;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class GuruService
@@ -39,6 +41,7 @@ class GuruService
     public function all(array $filters = [])
     {
         return Guru::query()
+            ->with('user')
             ->when(!empty($filters['search']), function ($query) use ($filters) {
                 $query->where(function($q) use ($filters) {
                     $q->where('nama', 'like', '%' . $filters['search'] . '%')
@@ -53,7 +56,7 @@ class GuruService
 
     public function find(int $id): ?Guru
     {
-        return Guru::find($id);
+        return Guru::with('user')->find($id);
     }
 
     /**
@@ -66,36 +69,121 @@ class GuruService
 
     public function create(array $data, $foto = null): Guru
     {
-        if ($foto) {
-            $filename = Str::slug($data['nama']) . '-' . time();
-            $data['foto'] = $this->fileUploadService->upload($foto, 'gurus', null, $filename);
+        if (array_key_exists('nip', $data) && trim((string) $data['nip']) === '') {
+            $data['nip'] = null;
         }
 
-        return Guru::create($data);
+        if (!empty($data['nip']) && Guru::where('nip', $data['nip'])->exists()) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'form.nip' => 'NIP sudah terdaftar.',
+            ]);
+        }
+
+        $email = null;
+        if (empty($data['user_id'])) {
+            $email = !empty($data['email']) ? trim($data['email']) : null;
+            if (!$email) {
+                $baseEmail = !empty($data['nip']) ? $data['nip'] : Str::slug($data['nama']);
+                $email = $baseEmail . '@siakad.id';
+            }
+
+            if (User::where('email', $email)->exists()) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'form.email' => 'Email sudah terdaftar.',
+                ]);
+            }
+        }
+
+        return DB::transaction(function () use ($data, $foto, $email) {
+            if (empty($data['user_id'])) {
+                $password = !empty($data['password'])
+                    ? $data['password']
+                    : (!empty($data['tanggal_lahir']) ? \Illuminate\Support\Carbon::parse($data['tanggal_lahir'])->format('dmY') : '2wsx1qaz');
+
+                $user = User::create([
+                    'name' => $data['nama'],
+                    'email' => $email,
+                    'password' => $password,
+                    'role' => User::ROLE_GURU,
+                    'email_verified_at' => now(),
+                ]);
+
+                $data['user_id'] = $user->id;
+            }
+
+            if ($foto) {
+                $filename = Str::slug($data['nama']) . '-' . time();
+                $data['foto'] = $this->fileUploadService->upload($foto, 'gurus', null, $filename);
+            }
+
+            unset($data['email']);
+            unset($data['password']);
+
+            return Guru::create($data);
+        });
     }
 
     public function update(int $id, array $data, $foto = null): Guru
     {
         $guru = Guru::findOrFail($id);
 
-        if ($foto) {
-            $filename = Str::slug($data['nama']) . '-' . time();
-            $data['foto'] = $this->fileUploadService->upload($foto, 'gurus', $guru->foto, $filename);
+        if (array_key_exists('nip', $data) && trim((string) $data['nip']) === '') {
+            $data['nip'] = null;
         }
 
-        $guru->update($data);
+        if (!empty($data['nip']) && $data['nip'] !== $guru->nip && Guru::where('nip', $data['nip'])->exists()) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'form.nip' => 'NIP sudah terdaftar.',
+            ]);
+        }
 
-        return $guru;
+        $email = !empty($data['email']) ? trim($data['email']) : null;
+        if ($email && $guru->user && $email !== $guru->user->email && User::where('email', $email)->exists()) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'form.email' => 'Email sudah terdaftar.',
+            ]);
+        }
+
+        return DB::transaction(function () use ($guru, $data, $foto, $email) {
+            if ($foto) {
+                $filename = Str::slug($data['nama']) . '-' . time();
+                $data['foto'] = $this->fileUploadService->upload($foto, 'gurus', $guru->foto, $filename);
+            }
+
+            $guru->update($data);
+
+            if ($guru->user) {
+                $userUpdates = [];
+                if (!empty($data['nama'])) {
+                    $userUpdates['name'] = $data['nama'];
+                }
+                if ($email && $email !== $guru->user->email) {
+                    $userUpdates['email'] = $email;
+                }
+                if (!empty($userUpdates)) {
+                    $guru->user->update($userUpdates);
+                }
+            }
+
+            return $guru;
+        });
     }
 
     public function delete(int $id): void
     {
-        $guru = Guru::findOrFail($id);
-        
-        if ($guru->foto) {
-            $this->fileUploadService->delete($guru->foto);
-        }
-        
-        $guru->delete();
+        DB::transaction(function () use ($id) {
+            $guru = Guru::findOrFail($id);
+
+            if ($guru->foto) {
+                $this->fileUploadService->delete($guru->foto);
+            }
+
+            $user = $guru->user;
+            $guru->delete();
+
+            if ($user) {
+                $user->delete();
+            }
+        });
     }
 }

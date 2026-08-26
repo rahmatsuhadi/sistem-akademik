@@ -16,9 +16,7 @@ class Jadwal extends Model
 
     protected $fillable = [
         'hari',
-        'kbm_ke',
-        'jam_mulai',
-        'jam_selesai',
+        'kbm_id',
         'mata_pelajaran',
         'buku',
         'guru_id',
@@ -30,6 +28,11 @@ class Jadwal extends Model
         return $this->belongsTo(Guru::class);
     }
 
+    public function kbm(): BelongsTo
+    {
+        return $this->belongsTo(Kbm::class, 'kbm_id');
+    }
+
     public function kelases(): HasMany
     {
         return $this->hasMany(JadwalKelas::class, 'jadwal_id');
@@ -38,10 +41,10 @@ class Jadwal extends Model
     public function getNamaKelasFormattedAttribute(): string
     {
         if ($this->relationLoaded('kelases')) {
-            return $this->kelases->pluck('kelas_kmi')->implode('-');
+            return $this->kelases->map(fn($jk) => $jk->kelas?->nama)->filter()->implode('-');
         }
 
-        return $this->kelases()->pluck('kelas_kmi')->implode('-');
+        return $this->kelases()->with('kelas')->get()->map(fn($jk) => $jk->kelas?->nama)->filter()->implode('-');
     }
 
     public function getPengajarFormattedAttribute(): string
@@ -54,21 +57,24 @@ class Jadwal extends Model
         return $query->when($hari, fn (Builder $q) => $q->where('hari', $hari));
     }
 
-    public function scopeKbmKe(Builder $query, ?string $kbmKe): Builder
+    public function scopeForKbm(Builder $query, int|string|null $kbmId): Builder
     {
-        return $query->when($kbmKe, fn (Builder $q) => $q->where('kbm_ke', $kbmKe));
+        $id = !empty($kbmId) ? (int) $kbmId : null;
+        return $query->when($id, fn (Builder $q) => $q->where('kbm_id', $id));
     }
 
-    public function scopeForKelas(Builder $query, ?string $kelas): Builder
+    public function scopeForKelas(Builder $query, int|string|null $kelasId): Builder
     {
-        return $query->when($kelas, function (Builder $q, string $k) {
-            $q->whereHas('kelases', fn (Builder $sub) => $sub->where('kelas_kmi', $k));
+        $id = !empty($kelasId) ? (int) $kelasId : null;
+        return $query->when($id, function (Builder $q) use ($id) {
+            $q->whereHas('kelases', fn (Builder $sub) => $sub->where('kelas_id', $id));
         });
     }
 
-    public function scopeForGuru(Builder $query, ?int $guruId): Builder
+    public function scopeForGuru(Builder $query, int|string|null $guruId): Builder
     {
-        return $query->when($guruId, fn (Builder $q) => $q->where('guru_id', $guruId));
+        $id = !empty($guruId) ? (int) $guruId : null;
+        return $query->when($id, fn (Builder $q) => $q->where('guru_id', $id));
     }
 
     public function scopeSearch(Builder $query, ?string $term): Builder
@@ -78,6 +84,7 @@ class Jadwal extends Model
                 $sub->where('mata_pelajaran', 'like', "%{$search}%")
                     ->orWhere('buku', 'like', "%{$search}%")
                     ->orWhere('pengajar_label', 'like', "%{$search}%")
+                    ->orWhereHas('kbm', fn (Builder $k) => $k->where('nama', 'like', "%{$search}%"))
                     ->orWhereHas('guru', fn (Builder $g) => $g->where('nama', 'like', "%{$search}%"));
             });
         });

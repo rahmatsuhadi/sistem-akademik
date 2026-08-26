@@ -14,11 +14,16 @@ class JadwalKelas extends Model
 
     protected $fillable = [
         'jadwal_id',
-        'kelas_kmi',
+        'kelas_id',
     ];
 
     public function jadwal(): BelongsTo
     {
         return $this->belongsTo(Jadwal::class);
+    }
+
+    public function kelas(): BelongsTo
+    {
+        return $this->belongsTo(Kelas::class, 'kelas_id');
     }
 }

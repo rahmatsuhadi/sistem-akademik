@@ -25,9 +25,9 @@ class PrestasiTable extends Component
 
     protected $listeners = ['prestasiSaved' => '$refresh'];
 
-    public function mount(SantriService $santriService): void
+    public function mount(SantriService $santriService, \App\Services\KelasService $kelasService): void
     {
-        $this->kelasKmiOptions = $santriService::kelasKmi();
+        $this->kelasKmiOptions = $kelasService->listForSelect();
     }
 
     public function updated(string $property): void
@@ -54,7 +54,7 @@ class PrestasiTable extends Component
     {
         $prestasis = $service->all([
             'search' => $this->search,
-            'kelas_kmi' => $this->kelasKmi,
+            'kelas_id' => $this->kelasKmi,
         ], $this->perPage);
 
         return view('livewire.prestasi.prestasi-table', [

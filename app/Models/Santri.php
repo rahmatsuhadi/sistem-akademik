@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use App\Helpers\DateHelper;
@@ -24,7 +25,7 @@ class Santri extends Model
         'nama_orang_tua',
         'nomor_telepon',
         'foto',
-        'kelas_kmi',
+        'kelas_id',
         'kelas_umum',
         'satuan_pendidikan',
     ];
@@ -34,6 +35,11 @@ class Santri extends Model
         return [
             'tanggal_lahir' => 'date',
         ];
+    }
+
+    public function kelas(): BelongsTo
+    {
+        return $this->belongsTo(Kelas::class, 'kelas_id');
     }
 
     public function scopeSearch(Builder $query, ?string $search): Builder
@@ -47,9 +53,10 @@ class Santri extends Model
         });
     }
 
-    public function scopeFilterKelasKmi(Builder $query, ?string $kelasKmi): Builder
+    public function scopeFilterKelasKmi(Builder $query, int|string|null $kelasId): Builder
     {
-        return $query->when($kelasKmi, fn (Builder $q) => $q->where('kelas_kmi', $kelasKmi));
+        $id = !empty($kelasId) ? (int) $kelasId : null;
+        return $query->when($id, fn (Builder $q) => $q->where('kelas_id', $id));
     }
 
     public function scopeFilterKelasUmum(Builder $query, ?string $kelasUmum): Builder
@@ -82,5 +89,4 @@ class Santri extends Model
             get: fn () => DateHelper::calculateAge($this->tanggal_lahir),
         );
     }
-
 }
