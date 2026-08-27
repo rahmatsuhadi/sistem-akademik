@@ -15,8 +15,8 @@
     @endphp
 
 <!-- Sidebar Container  -->
-<aside :class="mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-       class="sidebar-root fixed inset-y-0 left-0 z-50 lg:sticky top-0 bg-primary text-on-primary border-r border-secondary/30 flex flex-col h-screen  transition-transform duration-300 ease-in-out w-72 max-w-[85vw]">
+<aside :class="{ 'translate-x-0': mobileOpen }"
+       class="-translate-x-full lg:translate-x-0 sidebar-root fixed inset-y-0 left-0 z-50 lg:sticky top-0 bg-primary text-on-primary border-r border-secondary/30 flex flex-col h-screen transition-transform duration-300 ease-in-out w-72 max-w-[85vw]">
     
     <!-- Sidebar Header & Branding -->
     <div class="h-20 px-6 flex items-center justify-between border-b border-secondary/20 bg-primary-container/80 ">
@@ -25,7 +25,7 @@
             <x-application-logo/>
             <div class="flex flex-col min-w-0">
                 <h1 class="font-bold text-sm tracking-wider text-surface-bright uppercase truncate">
-                    {{ config('app.name', 'SIAKAD Pesantren') }}
+                    {{ config('app.name', 'Sistem Akademik') }}
                 </h1>
                 {{-- <p class="text-xs text-on-primary-container font-arabic tracking-wide truncate">
                     {{ config('app.school_name', 'معهد دار الحكمة الإسلامي') }}
