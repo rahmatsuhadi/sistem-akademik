@@ -175,6 +175,19 @@ class CatatFisik extends Component
                 ['santri_id', 'bulan', 'tahun'],
                 ['tinggi_badan', 'berat_badan', 'bmi', 'status_gizi', 'updated_at']
             );
+
+            auditLog(
+                $this->kelas,
+                \App\Enums\AuditAction::BULK_UPDATE,
+                "Mencatat/Update perkembangan fisik massal",
+                [
+                    'module' => 'perkembangan_fisik_bulk',
+                    'count' => count($records),
+                    'bulan' => $this->bulan,
+                    'tahun' => $this->tahun,
+                    'jumlah_santri_diupdate' => count($records)
+                ]
+            );
         }
 
         session()->flash('message', 'Data fisik santri berhasil disimpan!');
