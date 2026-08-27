@@ -1,56 +1,60 @@
 <x-guest-layout>
-    <!-- Session Status -->
+    <div class="mb-8 space-y-2">       
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">Sistem Informasi Pesantren</h2>
+        <p class="text-xs sm:text-sm text-on-surface-variant/80 leading-relaxed">
+            Masuk ke portal manajemen akademik & pengasuhan santri.
+        </p>
+    </div>
+
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}" class="space-y-4">
+    <form method="POST" action="{{ route('login') }}" class="space-y-5" x-data="{ showPassword: false }">
         @csrf
 
-        <!-- Email Address -->
         <div>
-            <label for="email" class="block text-sm font-semibold text-on-surface mb-1.5">
-                Alamat Email
-            </label>
+            <x-input-label for="email" value="Alamat Email / Username" class="text-xs font-bold uppercase tracking-wider text-primary mb-1.5 font-mono" />
             <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant/60">
-                    <x-heroicon-o-envelope class="w-4 h-4" />
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-secondary-dark">
+                    <x-heroicon-o-user class="w-4 h-4" />
                 </div>
                 <x-input 
                     id="email" 
-                    class="pl-9" 
                     type="email" 
                     name="email" 
                     :value="old('email')" 
-                    placeholder="ustadz@pesantren.ac.id" 
                     required 
                     autofocus 
-                    autocomplete="email" 
+                    autocomplete="username"
+                    placeholder="Masukkan Email atau Username"
+                    class="pl-10"
+                    :error="$errors->has('email')"
                 />
             </div>
             <x-input-error :messages="$errors->get('email')" class="mt-1.5" />
         </div>
 
-        <!-- Password -->
-        <div x-data="{ showPassword: false }">
-            <label for="password" class="block text-sm font-semibold text-on-surface mb-1.5">
-                Kata Sandi
-            </label>
+        <div>
+            <x-input-label for="password" value="Password" class="text-xs font-bold uppercase tracking-wider text-primary mb-1.5 font-mono" />
             <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant/60">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-secondary-dark">
                     <x-heroicon-o-lock-closed class="w-4 h-4" />
                 </div>
                 <x-input 
                     id="password" 
                     ::type="showPassword ? 'text' : 'password'"
-                    class="pl-9 pr-10" 
                     name="password" 
-                    placeholder="••••••••" 
                     required 
-                    autocomplete="current-password" 
+                    autocomplete="current-password"
+                    placeholder="••••••••"
+                    class="pl-10 pr-10"
+                    :error="$errors->has('password')"
                 />
+                
                 <button 
                     type="button" 
                     @click="showPassword = !showPassword" 
-                    class="absolute inset-y-0 right-0 pr-3 flex items-center text-on-surface-variant/60 hover:text-on-surface transition-colors focus:outline-none"
+                    class="absolute inset-y-0 right-0 pr-3 flex items-center text-secondary-dark hover:text-primary transition-colors focus:outline-none cursor-pointer"
+                    aria-label="Toggle password visibility"
                 >
                     <x-heroicon-o-eye x-show="!showPassword" class="w-4 h-4" />
                     <x-heroicon-o-eye-slash x-show="showPassword" x-cloak class="w-4 h-4" />
@@ -59,25 +63,25 @@
             <x-input-error :messages="$errors->get('password')" class="mt-1.5" />
         </div>
 
-        <!-- Remember Me -->
-        <div class="flex items-center pt-1">
-            <label for="remember_me" class="inline-flex items-center cursor-pointer select-none">
+        <div class="flex items-center justify-between text-xs pt-1">
+            <label class="flex items-center gap-2 cursor-pointer select-none text-on-surface-variant/80 hover:text-primary">
                 <input 
-                    id="remember_me" 
                     type="checkbox" 
-                    class="rounded border-outline-variant/80 text-primary focus:ring-primary/40 focus:ring-offset-0 w-4 h-4" 
-                    name="remember"
+                    name="remember" 
+                    class="w-4 h-4 rounded border-outline text-primary accent-primary focus:ring-secondary cursor-pointer"
                 >
-                <span class="ms-2 text-xs font-semibold text-on-surface-variant">Ingat Saya</span>
+                <span class="font-medium">Ingat Saya</span>
             </label>
+            @if (Route::has('password.request'))
+                <a href="{{ route('password.request') }}" class="font-bold text-secondary-dark hover:text-primary transition-colors">
+                    Lupa Password?
+                </a>
+            @endif
         </div>
 
-        <!-- Submit Button -->
-        <div class="pt-2">
-            <x-button variant="primary" size="lg" type="submit" class="w-full font-bold">
-                Masuk
-            </x-button>
-        </div>
+        <x-button variant="primary" size="lg" type="submit" class="w-full">
+            <span>Masuk ke Sistem</span>
+            <x-heroicon-o-arrow-right class="w-4 h-4 text-on-primary-container group-hover:translate-x-1 transition-transform" />
+        </x-button>
     </form>
 </x-guest-layout>
-

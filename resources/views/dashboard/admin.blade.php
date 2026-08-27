@@ -7,7 +7,7 @@
     <div class="space-y-8">
 
         <!-- (Manuscript Paper Bar) -->
-        <section class="border-y border-paper-300 py-4 bg-white/50 backdrop-blur-xs rounded-xl shadow-2xs">
+        <section class="border-y border-paper-300 py-4 bg-white/50 backdrop-blur-xs  shadow-2xs">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-paper-300/80">
               
                 <!-- Total Santri -->
