@@ -47,12 +47,30 @@ class JadwalService
     /**
      * Ambil seluruh jadwal by hari 
      */
-    public function getByHari(string $hari, ?int $kelasId = null): Collection
+    public function getByHari(string $hari, ?int $kelasId = null, ?string $search = null): Collection
     {
         return Jadwal::query()
             ->with(['guru', 'kbm', 'kelases.kelas'])
             ->hari($hari)
             ->forKelas($kelasId)
+            ->search($search)
+            ->get();
+    }
+
+    /**
+     * Ambil semua KBM beserta jadwalnya (jika ada) untuk hari & kelas tertentu.
+     */
+    public function getMatrixByHari(string $hari, ?int $kelasId = null, ?string $search = null): \Illuminate\Database\Eloquent\Collection
+    {
+        return \App\Models\Kbm::query()
+            ->search($search)
+            ->with(['jadwals' => function ($q) use ($hari, $kelasId, $search) {
+                $q->with(['guru', 'kelases.kelas'])
+                    ->hari($hari)
+                    ->forKelas($kelasId)
+                    ->search($search);
+            }])
+            ->orderBy('id')
             ->get();
     }
 
@@ -84,13 +102,16 @@ class JadwalService
         return DB::transaction(function () use ($data, $kelases) {
             $jadwal = Jadwal::create($data);
 
-            foreach ($kelases as $kelasId) {
-                if (!empty($kelasId)) {
-                    JadwalKelas::create([
-                        'jadwal_id' => $jadwal->id,
-                        'kelas_id' => (int) $kelasId,
-                    ]);
-                }
+            $cleanKelasIds = array_filter(array_map('intval', $kelases));
+            if (!empty($cleanKelasIds)) {
+                $now = now();
+                $insertData = array_map(fn ($kId) => [
+                    'jadwal_id' => $jadwal->id,
+                    'kelas_id' => $kId,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ], $cleanKelasIds);
+                JadwalKelas::insert($insertData);
             }
 
             return $jadwal->load(['guru', 'kbm', 'kelases.kelas']);
@@ -109,16 +130,56 @@ class JadwalService
 
             $jadwal->kelases()->delete();
 
-            foreach ($kelases as $kelasId) {
-                if (!empty($kelasId)) {
-                    JadwalKelas::create([
-                        'jadwal_id' => $jadwal->id,
-                        'kelas_id' => (int) $kelasId,
-                    ]);
-                }
+            $cleanKelasIds = array_filter(array_map('intval', $kelases));
+            if (!empty($cleanKelasIds)) {
+                $now = now();
+                $insertData = array_map(fn ($kId) => [
+                    'jadwal_id' => $jadwal->id,
+                    'kelas_id' => $kId,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ], $cleanKelasIds);
+                JadwalKelas::insert($insertData);
             }
 
             return $jadwal->load(['guru', 'kbm', 'kelases.kelas']);
+        });
+    }
+
+    /**
+     * Simpan jadwal dengan mekanisme overwrite jika sudah ada jadwal untuk (kelas_id, hari, kbm_id).
+     */
+    public function saveWithOverwrite(array $data, array $kelases): Jadwal
+    {
+        return DB::transaction(function () use ($data, $kelases) {
+            $hari = $data['hari'];
+            $kbmId = (int) $data['kbm_id'];
+            $cleanKelasIds = array_filter(array_map('intval', $kelases));
+
+            // Cari apakah ada jadwal eksisting untuk kombi (hari, kbm_id, kelas_id)
+            $existingJadwalIds = JadwalKelas::query()
+                ->whereIn('kelas_id', $cleanKelasIds)
+                ->whereHas('jadwal', function ($q) use ($hari, $kbmId) {
+                    $q->where('hari', $hari)->where('kbm_id', $kbmId);
+                })
+                ->pluck('jadwal_id')
+                ->unique();
+
+            if ($existingJadwalIds->isNotEmpty()) {
+                // Update jadwal eksisting pertama
+                $targetId = $existingJadwalIds->first();
+                $jadwal = $this->update($targetId, $data, $cleanKelasIds);
+
+                // Hapus jadwal lain yang juga bentrok jika ada
+                $otherIds = $existingJadwalIds->reject(fn ($id) => $id === $targetId);
+                foreach ($otherIds as $otherId) {
+                    $this->delete($otherId);
+                }
+
+                return $jadwal;
+            }
+
+            return $this->create($data, $cleanKelasIds);
         });
     }
 

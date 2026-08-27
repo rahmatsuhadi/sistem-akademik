@@ -39,8 +39,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/guru/create', GuruForm::class)->name('guru.create');
         Route::get('/guru/{id}/edit', GuruForm::class)->name('guru.edit');
 
-        // Master Data Kelas
+        // Master Data Kelas & Jadwal
         Route::get('/kelas', KelasTable::class)->name('kelas.index');
+        Route::get('/jadwal', \App\Livewire\Jadwal\JadwalTable::class)->name('jadwal.index');
 
         // Perkembangan Fisik Santri
         Route::get('/perkembangan-fisik', \App\Livewire\PerkembanganFisik\PerkembanganFisikIndex::class)->name('perkembangan-fisik.index');
@@ -68,6 +69,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/pelanggaran-guru/{id}/dokumen', [\App\Http\Controllers\PelanggaranDokumenController::class, 'showGuru'])->name('pelanggaran-guru.dokumen');
         Route::get('/pelanggaran-guru/{id}/edit', \App\Livewire\Pelanggaran\Guru\PelanggaranGuruForm::class)->name('pelanggaran-guru.edit');
 
+        // Audit Log
+        Route::get('/audit-log', \App\Livewire\AuditLog\AuditLogTable::class)->name('audit-log.index');
 
         // Rekap Presensi (Admin only)
         Route::get('/presensi/rekap', PresensiRekap::class)->name('presensi.rekap');
