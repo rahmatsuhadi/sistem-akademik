@@ -8,13 +8,20 @@ use Livewire\Component;
 
 class PrestasiDetail extends Component
 {
+    private PrestasiSantriService $prestasiService;
+
     public int $prestasiId;
     public ?PrestasiSantri $prestasi = null;
 
-    public function mount(PrestasiSantriService $service, int $id): void
+    public function boot(PrestasiSantriService $service): void
+    {
+        $this->prestasiService = $service;
+    }
+
+    public function mount(int $id): void
     {
         $this->prestasiId = $id;
-        $prestasi = $service->find($id);
+        $prestasi = $this->prestasiService->find($id);
 
         if (! $prestasi) {
             abort(404);

@@ -2,9 +2,9 @@
 
 namespace App\Livewire\Prestasi;
 
+use App\Livewire\Forms\PrestasiFormObject;
 use App\Models\Santri;
 use App\Services\PrestasiSantriService;
-use Illuminate\Support\Carbon;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -12,7 +12,9 @@ class PrestasiForm extends Component
 {
     use WithFileUploads;
 
-    public ?int $prestasiId = null;
+    public PrestasiFormObject $form;
+
+    private PrestasiSantriService $prestasiService;
 
     public bool $isEdit = false;
 
@@ -26,16 +28,13 @@ class PrestasiForm extends Component
 
     public ?int $redirectSantriId = null;
 
-    public array $form = [
-        'santri_id' => '',
-        'tanggal' => '',
-        'prestasi' => '',
-        'keterangan' => '',
-    ];
-
-    public function mount(PrestasiSantriService $service, ?int $id = null): void
+    public function boot(PrestasiSantriService $service): void
     {
-        $this->prestasiId = $id;
+        $this->prestasiService = $service;
+    }
+
+    public function mount(?int $id = null): void
+    {
         $this->isEdit = $id !== null;
 
         $santriIdParam = request()->query('santri_id');
@@ -44,48 +43,19 @@ class PrestasiForm extends Component
         }
 
         if ($id) {
-            $prestasi = $service->find($id);
+            $prestasi = $this->prestasiService->find($id);
             if (! $prestasi) {
                 abort(404);
             }
 
-            $data = $prestasi->toArray();
-            if (! empty($data['tanggal'])) {
-                $data['tanggal'] = Carbon::parse($data['tanggal'])->format('Y-m-d');
-            }
-
-            $this->form = array_merge($this->form, array_intersect_key($data, $this->form));
+            $this->form->setPrestasi($prestasi);
             $this->dokumenLama = $prestasi->dokumen_file;
         } else {
-            $this->form['tanggal'] = date('Y-m-d');
+            $this->form->tanggal = date('Y-m-d');
             if ($this->redirectSantriId) {
-                $this->form['santri_id'] = $this->redirectSantriId;
+                $this->form->santri_id = (string) $this->redirectSantriId;
             }
         }
-    }
-
-    public function rules(): array
-    {
-        return [
-            'form.santri_id' => ['required', 'exists:santri,id'],
-            'form.tanggal' => ['required', 'date'],
-            'form.prestasi' => ['required', 'string', 'max:255'],
-            'form.keterangan' => ['nullable', 'string'],
-            'dokumenUpload' => ['nullable', 'file', 'mimes:' . implode(',', $this->allowedExtensions), 'max:' . $this->maxFileSize],
-        ];
-    }
-
-    public function messages(): array
-    {
-        return [
-            'form.santri_id.required' => 'Santri wajib dipilih.',
-            'form.santri_id.exists' => 'Santri yang dipilih tidak valid.',
-            'form.tanggal.required' => 'Tanggal perolehan prestasi wajib diisi.',
-            'form.prestasi.required' => 'Nama/kategori prestasi wajib diisi.',
-            'dokumenUpload.file' => 'Dokumen lampiran harus berupa file yang valid.',
-            'dokumenUpload.mimes' => 'Format file yang didukung hanya: PDF, JPG, atau PNG.',
-            'dokumenUpload.max' => 'Ukuran dokumen maksimal 5MB.',
-        ];
     }
 
     public function removeDokumenUpload(): void
@@ -93,22 +63,19 @@ class PrestasiForm extends Component
         $this->dokumenUpload = null;
     }
 
-    public function save(PrestasiSantriService $service): void
+    public function save(): void
     {
-        $this->validate();
+        $this->form->validate();
 
-        $data = array_intersect_key($this->form, array_flip([
-            'santri_id', 'tanggal', 'prestasi', 'keterangan',
-        ]));
+        $data = $this->form->prepareData();
 
         if ($this->isEdit) {
-            $service->update($this->prestasiId, $data, $this->dokumenUpload);
+            $this->prestasiService->update($this->form->prestasiId, $data, $this->dokumenUpload);
             session()->flash('success', 'Data prestasi santri berhasil diperbarui.');
         } else {
-            $service->create($data, $this->dokumenUpload);
+            $this->prestasiService->create($data, $this->dokumenUpload);
             session()->flash('success', 'Prestasi santri baru berhasil dicatat.');
         }
-
 
         if ($this->redirectSantriId) {
             $this->redirectRoute('santri.show', ['id' => (int) $data['santri_id']], navigate: true);

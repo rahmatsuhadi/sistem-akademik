@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Santri;
 
+use App\Models\Santri;
 use App\Services\KelasService;
 use App\Services\SantriService;
 use Livewire\Attributes\Url;
@@ -11,6 +12,10 @@ use Livewire\WithPagination;
 class SantriTable extends Component
 {
     use WithPagination;
+
+    private SantriService $santriService;
+
+    private KelasService $kelasService;
 
     #[Url(history: true)]
     public string $search = '';
@@ -37,11 +42,17 @@ class SantriTable extends Component
 
     protected $listeners = ['santriSaved' => '$refresh'];
 
-    public function mount(SantriService $service, KelasService $kelasService): void
+    public function boot(SantriService $santriService, KelasService $kelasService): void
     {
-        $this->kelasKmiOptions = $kelasService->listForSelect();
-        $this->kelasUmumOptions = $service::kelasUmum();
-        $this->satuanOptions = $service::satuanPendidikan();
+        $this->santriService = $santriService;
+        $this->kelasService = $kelasService;
+    }
+
+    public function mount(): void
+    {
+        $this->kelasKmiOptions = $this->kelasService->listForSelect();
+        $this->kelasUmumOptions = SantriService::kelasUmum();
+        $this->satuanOptions = SantriService::satuanPendidikan();
     }
 
     public function updated(string $property): void
@@ -58,29 +69,29 @@ class SantriTable extends Component
         $this->resetPage();
     }
 
-    public function delete(SantriService $service, $id): void
+    public function delete($id): void
     {
-        $service->delete((int) $id);
+        $this->santriService->delete((int) $id);
         $this->selected = array_values(array_diff($this->selected, [(int) $id]));
         $this->dispatch('santriDeleted');
         session()->flash('success', 'Data santri berhasil dihapus.');
     }
 
-    public function render(SantriService $service)
+    public function render()
     {
-        $data = $service->all([
+        $data = $this->santriService->all([
             'search' => $this->search,
             'kelas_id' => $this->kelasKmi,
             'kelas_umum' => $this->kelasUmum,
             'satuan_pendidikan' => $this->satuanPendidikan,
         ], $this->perPage);
 
-        $totalSantri = \App\Models\Santri::count();
+        $totalSantri = Santri::count();
         $totalKelasKmi = count($this->kelasKmiOptions);
         $totalSatuan = count($this->satuanOptions);
         
         $santriLengkap = $totalSantri > 0 
-            ? \App\Models\Santri::whereNotNull('nis')
+            ? Santri::whereNotNull('nis')
                 ->whereNotNull('nama_orang_tua')
                 ->whereNotNull('nomor_telepon')
                 ->count() 

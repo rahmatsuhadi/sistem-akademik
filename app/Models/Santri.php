@@ -38,7 +38,7 @@ class Santri extends Model
         ];
     }
 
-    public function kelas(): BelongsTo
+public function kelas(): BelongsTo
     {
         return $this->belongsTo(Kelas::class, 'kelas_id');
     }

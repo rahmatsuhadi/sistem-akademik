@@ -2,7 +2,9 @@
 
 namespace App\Livewire\Jadwal;
 
+use App\Models\Guru;
 use App\Models\Jadwal;
+use App\Models\Kbm;
 use App\Models\Kelas;
 use App\Services\JadwalService;
 use Livewire\Attributes\Computed;
@@ -11,6 +13,8 @@ use Livewire\Component;
 
 class JadwalTable extends Component
 {
+    private JadwalService $jadwalService;
+
     #[Url]
     public ?int $selectedKelasId = null;
 
@@ -55,6 +59,11 @@ class JadwalTable extends Component
             'formKelasIds' => 'required|array|min:1',
             'formKelasIds.*' => 'exists:kelas,id',
         ];
+    }
+
+    public function boot(JadwalService $service): void
+    {
+        $this->jadwalService = $service;
     }
 
     public function mount(?int $kelasId = null): void
@@ -134,7 +143,7 @@ class JadwalTable extends Component
         $this->resetValidation();
     }
 
-    public function save(JadwalService $service): void
+    public function save(): void
     {
         $this->validate();
 
@@ -148,19 +157,19 @@ class JadwalTable extends Component
         ];
 
         if ($this->editingJadwalId) {
-            $service->update($this->editingJadwalId, $data, $this->formKelasIds);
+            $this->jadwalService->update($this->editingJadwalId, $data, $this->formKelasIds);
             session()->flash('message', 'Jadwal berhasil diperbarui.');
         } else {
-            $service->saveWithOverwrite($data, $this->formKelasIds);
+            $this->jadwalService->saveWithOverwrite($data, $this->formKelasIds);
             session()->flash('message', 'Jadwal berhasil disimpan.');
         }
 
         $this->showModal = false;
     }
 
-    public function deleteJadwal(int $jadwalId, JadwalService $service): void
+    public function deleteJadwal(int $jadwalId): void
     {
-        $service->delete($jadwalId);
+        $this->jadwalService->delete($jadwalId);
         session()->flash('message', 'Jadwal berhasil dihapus.');
     }
 
@@ -173,20 +182,20 @@ class JadwalTable extends Component
     #[Computed]
     public function gurus()
     {
-        return \App\Models\Guru::query()->orderBy('nama')->get();
+        return Guru::query()->orderBy('nama')->get();
     }
 
     #[Computed]
     public function allKbms()
     {
-        return \App\Models\Kbm::query()->orderBy('id')->get();
+        return Kbm::query()->orderBy('id')->get();
     }
 
-    public function render(JadwalService $service)
+    public function render()
     {
         $kbms = collect();
         if ($this->selectedKelasId) {
-            $kbms = $service->getMatrixByHari($this->activeHari, $this->selectedKelasId, $this->search);
+            $kbms = $this->jadwalService->getMatrixByHari($this->activeHari, $this->selectedKelasId, $this->search);
         }
 
         return view('livewire.jadwal.jadwal-table', [

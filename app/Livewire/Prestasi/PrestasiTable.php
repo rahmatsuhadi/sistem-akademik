@@ -2,8 +2,8 @@
 
 namespace App\Livewire\Prestasi;
 
+use App\Services\KelasService;
 use App\Services\PrestasiSantriService;
-use App\Services\SantriService;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -11,6 +11,10 @@ use Livewire\WithPagination;
 class PrestasiTable extends Component
 {
     use WithPagination;
+
+    private PrestasiSantriService $prestasiService;
+
+    private KelasService $kelasService;
 
     #[Url(history: true)]
     public string $search = '';
@@ -25,9 +29,15 @@ class PrestasiTable extends Component
 
     protected $listeners = ['prestasiSaved' => '$refresh'];
 
-    public function mount(SantriService $santriService, \App\Services\KelasService $kelasService): void
+    public function boot(PrestasiSantriService $prestasiService, KelasService $kelasService): void
     {
-        $this->kelasKmiOptions = $kelasService->listForSelect();
+        $this->prestasiService = $prestasiService;
+        $this->kelasService = $kelasService;
+    }
+
+    public function mount(): void
+    {
+        $this->kelasKmiOptions = $this->kelasService->listForSelect();
     }
 
     public function updated(string $property): void
@@ -43,16 +53,16 @@ class PrestasiTable extends Component
         $this->resetPage();
     }
 
-    public function delete(PrestasiSantriService $service, $id): void
+    public function delete($id): void
     {
-        $service->delete((int) $id);
+        $this->prestasiService->delete((int) $id);
         $this->dispatch('prestasiDeleted');
         session()->flash('success', 'Data prestasi berhasil dihapus.');
     }
 
-    public function render(PrestasiSantriService $service)
+    public function render()
     {
-        $prestasis = $service->all([
+        $prestasis = $this->prestasiService->all([
             'search' => $this->search,
             'kelas_id' => $this->kelasKmi,
         ], $this->perPage);

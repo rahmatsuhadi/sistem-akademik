@@ -9,15 +9,22 @@ use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
-class PerkembanganFisikIndex extends Component
+class PerkembanganFisikTable extends Component
 {
     use WithPagination;
+
+    private KelasService $kelasService;
 
     #[Url(history: true)]
     public string $search = '';
 
     #[Url(as: 'limit', history: true)]
     public int $perPage = 10;
+
+    public function boot(KelasService $service): void
+    {
+        $this->kelasService = $service;
+    }
 
     public function updatedSearch(): void
     {
@@ -30,16 +37,16 @@ class PerkembanganFisikIndex extends Component
         $this->resetPage();
     }
 
-    public function render(KelasService $kelasService)
+    public function render()
     {
-        $kelases = $kelasService->all([
+        $kelases = $this->kelasService->all([
             'search' => $this->search,
         ], $this->perPage);
 
         $totalKelas = Kelas::count();
         $totalSantri = Santri::whereNotNull('kelas_id')->count();
 
-        return view('livewire.perkembangan-fisik.perkembangan-fisik-index', [
+        return view('livewire.perkembangan-fisik.perkembangan-fisik-table', [
             'kelases' => $kelases,
             'totalKelas' => $totalKelas,
             'totalSantri' => $totalSantri,

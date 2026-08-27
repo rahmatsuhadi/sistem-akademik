@@ -2,9 +2,9 @@
 
 namespace App\Livewire\Pelanggaran\Santri;
 
+use App\Livewire\Forms\PelanggaranSantriFormObject;
 use App\Models\Santri;
 use App\Services\PelanggaranSantriService;
-use Illuminate\Support\Carbon;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -12,7 +12,9 @@ class PelanggaranSantriForm extends Component
 {
     use WithFileUploads;
 
-    public ?int $pelanggaranId = null;
+    public PelanggaranSantriFormObject $form;
+
+    private PelanggaranSantriService $pelanggaranSantriService;
 
     public bool $isEdit = false;
 
@@ -26,16 +28,13 @@ class PelanggaranSantriForm extends Component
 
     public ?int $redirectSantriId = null;
 
-    public array $form = [
-        'santri_id' => '',
-        'tanggal' => '',
-        'pelanggaran' => '',
-        'keterangan' => '',
-    ];
-
-    public function mount(PelanggaranSantriService $service, ?int $id = null): void
+    public function boot(PelanggaranSantriService $service): void
     {
-        $this->pelanggaranId = $id;
+        $this->pelanggaranSantriService = $service;
+    }
+
+    public function mount(?int $id = null): void
+    {
         $this->isEdit = $id !== null;
 
         $santriIdParam = request()->query('santri_id');
@@ -44,48 +43,19 @@ class PelanggaranSantriForm extends Component
         }
 
         if ($id) {
-            $pelanggaran = $service->find($id);
+            $pelanggaran = $this->pelanggaranSantriService->find($id);
             if (! $pelanggaran) {
                 abort(404);
             }
 
-            $data = $pelanggaran->toArray();
-            if (! empty($data['tanggal'])) {
-                $data['tanggal'] = Carbon::parse($data['tanggal'])->format('Y-m-d');
-            }
-
-            $this->form = array_merge($this->form, array_intersect_key($data, $this->form));
+            $this->form->setPelanggaran($pelanggaran);
             $this->dokumenLama = $pelanggaran->dokumen_file;
         } else {
-            $this->form['tanggal'] = date('Y-m-d');
+            $this->form->tanggal = date('Y-m-d');
             if ($this->redirectSantriId) {
-                $this->form['santri_id'] = $this->redirectSantriId;
+                $this->form->santri_id = (string) $this->redirectSantriId;
             }
         }
-    }
-
-    public function rules(): array
-    {
-        return [
-            'form.santri_id' => ['required', 'exists:santri,id'],
-            'form.tanggal' => ['required', 'date'],
-            'form.pelanggaran' => ['required', 'string', 'max:255'],
-            'form.keterangan' => ['nullable', 'string'],
-            'dokumenUpload' => ['nullable', 'image', 'mimes:' . implode(',', $this->allowedExtensions), 'max:' . $this->maxFileSize],
-        ];
-    }
-
-    public function messages(): array
-    {
-        return [
-            'form.santri_id.required' => 'Santri wajib dipilih.',
-            'form.santri_id.exists' => 'Santri yang dipilih tidak valid.',
-            'form.tanggal.required' => 'Tanggal pelanggaran wajib diisi.',
-            'form.pelanggaran.required' => 'Nama/jenis pelanggaran wajib diisi.',
-            'dokumenUpload.image' => 'File lampiran harus berupa gambar.',
-            'dokumenUpload.mimes' => 'Format file yang didukung hanya JPG atau PNG.',
-            'dokumenUpload.max' => 'Ukuran file gambar maksimal 5MB.',
-        ];
     }
 
     public function removeDokumenUpload(): void
@@ -93,19 +63,17 @@ class PelanggaranSantriForm extends Component
         $this->dokumenUpload = null;
     }
 
-    public function save(PelanggaranSantriService $service): void
+    public function save(): void
     {
-        $this->validate();
+        $this->form->validate();
 
-        $data = array_intersect_key($this->form, array_flip([
-            'santri_id', 'tanggal', 'pelanggaran', 'keterangan',
-        ]));
+        $data = $this->form->prepareData();
 
         if ($this->isEdit) {
-            $service->update($this->pelanggaranId, $data, $this->dokumenUpload);
+            $this->pelanggaranSantriService->update($this->form->pelanggaranId, $data, $this->dokumenUpload);
             session()->flash('success', 'Data pelanggaran santri berhasil diperbarui.');
         } else {
-            $service->create($data, $this->dokumenUpload);
+            $this->pelanggaranSantriService->create($data, $this->dokumenUpload);
             session()->flash('success', 'Data pelanggaran santri baru berhasil dicatat.');
         }
 

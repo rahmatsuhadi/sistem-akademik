@@ -29,7 +29,7 @@ class LihatFisik extends Component
 
     public function mount($kelas): void
     {
-         $this->kelas = $kelas;
+        $this->kelas = $kelas instanceof Kelas ? $kelas : Kelas::with('waliKelas')->findOrFail($kelas);
         $this->kelas->loadMissing('waliKelas');
 
         if (! $this->bulan) {

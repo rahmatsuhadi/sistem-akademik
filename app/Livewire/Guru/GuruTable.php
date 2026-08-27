@@ -10,6 +10,8 @@ class GuruTable extends Component
 {
     use WithPagination;
 
+    private GuruService $guruService;
+
     public string $search = '';
 
     public $bagian = '';
@@ -22,14 +24,19 @@ class GuruTable extends Component
 
     public ?int $deleteId = null;
 
-    public array $bagianOptions = ['KMI', 'Riayah', 'TU', 'IT', 'Sekretaris', 'Teknik', 'Unit Usaha', 'Multimedia'];
+    public array $bagianOptions = [];
 
-    public array $statusOptions = ['Pengabdian', 'Kontrak', 'Tetap'];
+    public array $statusOptions = [];
 
-    public function mount(GuruService $service): void
+    public function boot(GuruService $service): void
     {
-        $this->bagianOptions = $service::bagian();
-        $this->statusOptions = $service::statusKepegawaian();
+        $this->guruService = $service;
+    }
+
+    public function mount(): void
+    {
+        $this->bagianOptions = GuruService::bagian();
+        $this->statusOptions = GuruService::statusKepegawaian();
     }
 
     public function updated(string $property): void
@@ -62,16 +69,16 @@ class GuruTable extends Component
         $id = $id ?? $this->deleteId;
         abort_unless($id, 404);
 
-        app(GuruService::class)->delete($id);
+        $this->guruService->delete($id);
         $this->selected = array_values(array_diff($this->selected, [$id]));
         $this->confirmVisible = false;
         $this->deleteId = null;
         $this->dispatch('guruDeleted');
     }
 
-    public function render(GuruService $service)
+    public function render()
     {
-        $data = $service->all([
+        $data = $this->guruService->all([
             'search' => $this->search,
             'bagian' => $this->bagian,
             'status_kepegawaian' => $this->statusKepegawaian,

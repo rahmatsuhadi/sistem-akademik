@@ -3,9 +3,10 @@
 namespace App\Livewire\PerkembanganFisik;
 
 use App\Helpers\DateHelper;
+use App\Livewire\Forms\CatatFisikFormObject;
 use App\Models\Kelas;
-use App\Models\PerkembanganFisik;
 use App\Models\Santri;
+use App\Services\PerkembanganFisikService;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -14,16 +15,9 @@ class CatatFisik extends Component
 {
     use WithPagination;
 
-    // Validasi
-    public const MIN_TB = 30;
-    public const MAX_TB = 200;
-    public const MIN_BB = 1;
-    public const MAX_BB = 200;
-    public const MAX_BMI_CAP = 999.99;
+    public CatatFisikFormObject $form;
 
-    // Threshold Gizi
-    public const BMI_GIZI_KURANG_LIMIT = 18.5;
-    public const BMI_NORMAL_LIMIT = 25.0;
+    private PerkembanganFisikService $fisikService;
 
     public Kelas $kelas;
 
@@ -39,8 +33,10 @@ class CatatFisik extends Component
     #[Url(as: 'limit', history: true)]
     public int $perPage = 15;
 
-    public array $formData = [];
-
+    public function boot(PerkembanganFisikService $service): void
+    {
+        $this->fisikService = $service;
+    }
 
     public function mount($kelas): void
     {
@@ -60,14 +56,14 @@ class CatatFisik extends Component
     {
         $this->bulan = $bulan;
         $this->resetPage();
-        $this->formData = [];
+        $this->form->resetFormData();
     }
 
     public function setTahun(int $tahun): void
     {
         $this->tahun = max(2000, min(2100, $tahun));
         $this->resetPage();
-        $this->formData = [];
+        $this->form->resetFormData();
     }
 
     public function updatedTahun(): void
@@ -77,7 +73,7 @@ class CatatFisik extends Component
         }
 
         $this->resetPage();
-        $this->formData = [];
+        $this->form->resetFormData();
     }
 
     public function updatedSearch(): void
@@ -88,106 +84,15 @@ class CatatFisik extends Component
     public function loadFormDataFor($santris): void
     {
         $santriIds = $santris->pluck('id');
-
-        $fisikRecords = PerkembanganFisik::query()
-            ->whereIn('santri_id', $santriIds)
-            ->where('bulan', $this->bulan)
-            ->where('tahun', $this->tahun)
-            ->get()
-            ->keyBy('santri_id');
-
-        foreach ($santriIds as $santriId) {
-            if (! isset($this->formData[$santriId])) {
-                $record = $fisikRecords->get($santriId);
-                $this->formData[$santriId] = [
-                    'tinggi_badan' => $record?->tinggi_badan ?? '',
-                    'berat_badan' => $record?->berat_badan ?? '',
-                ];
-            }
-        }
+        $fisikRecords = $this->fisikService->getExistingRecords($santriIds, $this->bulan, $this->tahun);
+        $this->form->loadFormData($santriIds, $fisikRecords);
     }
 
     public function save(): void
     {
-        $rules = [
-            'formData.*.tinggi_badan' => 'nullable|numeric|min:' . self::MIN_TB . '|max:' . self::MAX_TB,
-            'formData.*.berat_badan' => 'nullable|numeric|min:' . self::MIN_BB . '|max:' . self::MAX_BB,
-        ];
+        $this->form->validate();
 
-        $messages = [
-            'formData.*.tinggi_badan.numeric' => 'Tinggi badan harus angka.',
-            'formData.*.tinggi_badan.min' => 'Min ' . self::MIN_TB . ' cm.',
-            'formData.*.tinggi_badan.max' => 'Maks ' . self::MAX_TB . ' cm.',
-            'formData.*.berat_badan.numeric' => 'Berat badan harus angka.',
-            'formData.*.berat_badan.min' => 'Min ' . self::MIN_BB . ' kg.',
-            'formData.*.berat_badan.max' => 'Maks ' . self::MAX_BB . ' kg.',
-        ];
-
-        $this->validate($rules, $messages);
-
-        $records = [];
-        $now = now();
-
-        foreach ($this->formData as $santriId => $data) {
-            $tb = filter_var($data['tinggi_badan'] ?? null, FILTER_VALIDATE_FLOAT);
-            $bb = filter_var($data['berat_badan'] ?? null, FILTER_VALIDATE_FLOAT);
-
-            if (($tb === false || $tb === null || $tb <= 0) && ($bb === false || $bb === null || $bb <= 0)) {
-                continue;
-            }
-
-            $bmi = null;
-            $statusGizi = null;
-
-            if ($tb > 0 && $bb > 0) {
-                $meter = $tb / 100;
-                $calculatedBmi = round($bb / ($meter * $meter), 1);
-                
-                // Cap BMI to avoid MySQL decimal(5,2) out of range error
-                $bmi = min($calculatedBmi, self::MAX_BMI_CAP);
-
-                if ($bmi < self::BMI_GIZI_KURANG_LIMIT) {
-                    $statusGizi = 'Gizi Kurang';
-                } elseif ($bmi <= self::BMI_NORMAL_LIMIT) {
-                    $statusGizi = 'Normal';
-                } else {
-                    $statusGizi = 'Gizi Lebih';
-                }
-            }
-
-            $records[] = [
-                'santri_id' => $santriId,
-                'bulan' => $this->bulan,
-                'tahun' => $this->tahun,
-                'tinggi_badan' => $tb ?: null,
-                'berat_badan' => $bb ?: null,
-                'bmi' => $bmi,
-                'status_gizi' => $statusGizi,
-                'created_at' => $now,
-                'updated_at' => $now,
-            ];
-        }
-
-        if (!empty($records)) {
-            PerkembanganFisik::upsert(
-                $records,
-                ['santri_id', 'bulan', 'tahun'],
-                ['tinggi_badan', 'berat_badan', 'bmi', 'status_gizi', 'updated_at']
-            );
-
-            auditLog(
-                $this->kelas,
-                \App\Enums\AuditAction::BULK_UPDATE,
-                "Mencatat/Update perkembangan fisik massal",
-                [
-                    'module' => 'perkembangan_fisik_bulk',
-                    'count' => count($records),
-                    'bulan' => $this->bulan,
-                    'tahun' => $this->tahun,
-                    'jumlah_santri_diupdate' => count($records)
-                ]
-            );
-        }
+        $this->fisikService->saveBulk($this->kelas, $this->bulan, $this->tahun, $this->form->formData);
 
         session()->flash('message', 'Data fisik santri berhasil disimpan!');
     }

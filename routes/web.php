@@ -44,7 +44,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/jadwal', \App\Livewire\Jadwal\JadwalTable::class)->name('jadwal.index');
 
         // Perkembangan Fisik Santri
-        Route::get('/perkembangan-fisik', \App\Livewire\PerkembanganFisik\PerkembanganFisikIndex::class)->name('perkembangan-fisik.index');
+        Route::get('/perkembangan-fisik', \App\Livewire\PerkembanganFisik\PerkembanganFisikTable::class)->name('perkembangan-fisik.index');
         Route::get('/perkembangan-fisik/{kelas}/lihat', \App\Livewire\PerkembanganFisik\LihatFisik::class)->name('perkembangan-fisik.lihat');
         Route::get('/perkembangan-fisik/{kelas}/catat', \App\Livewire\PerkembanganFisik\CatatFisik::class)->name('perkembangan-fisik.catat');
 

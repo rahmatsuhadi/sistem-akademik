@@ -14,6 +14,8 @@ class KelasTable extends Component
 {
     use WithPagination;
 
+    private KelasService $kelasService;
+
     #[Url(history: true)]
     public string $search = '';
 
@@ -26,6 +28,11 @@ class KelasTable extends Component
     public ?int $editingId = null;
     public string $nama = '';
     public ?int $wali_kelas_id = null;
+
+    public function boot(KelasService $service): void
+    {
+        $this->kelasService = $service;
+    }
 
     public function updated(string $property): void
     {
@@ -53,8 +60,7 @@ class KelasTable extends Component
     public function openEditModal(int $id): void
     {
         $this->resetValidation();
-        $service = app(KelasService::class);
-        $kelas = $service->find($id);
+        $kelas = $this->kelasService->find($id);
 
         if (! $kelas) {
             session()->flash('error', 'Data kelas tidak ditemukan.');
@@ -74,7 +80,7 @@ class KelasTable extends Component
         $this->resetValidation();
     }
 
-    public function save(KelasService $service): void
+    public function save(): void
     {
         $validated = $this->validate([
             'nama' => ['required', 'string', 'max:50', Rule::unique('kelas', 'nama')->ignore($this->editingId)],
@@ -86,10 +92,10 @@ class KelasTable extends Component
         ]);
 
         if ($this->isEdit && $this->editingId) {
-            $service->update($this->editingId, $validated);
+            $this->kelasService->update($this->editingId, $validated);
             session()->flash('success', "Data kelas '{$this->nama}' berhasil diperbarui.");
         } else {
-            $service->create($validated);
+            $this->kelasService->create($validated);
             session()->flash('success', "Kelas baru '{$this->nama}' berhasil ditambahkan.");
         }
 
@@ -98,8 +104,7 @@ class KelasTable extends Component
 
     public function delete(int $id): void
     {
-        $service = app(KelasService::class);
-        $kelas = $service->find($id);
+        $kelas = $this->kelasService->find($id);
         if (! $kelas) {
             session()->flash('error', 'Data kelas tidak ditemukan.');
             return;
@@ -111,13 +116,13 @@ class KelasTable extends Component
             return;
         }
 
-        $service->delete($id);
+        $this->kelasService->delete($id);
         session()->flash('success', "Kelas '{$kelas->nama}' berhasil dihapus.");
     }
 
-    public function render(KelasService $service)
+    public function render()
     {
-        $kelases = $service->all([
+        $kelases = $this->kelasService->all([
             'search' => $this->search,
         ], $this->perPage);
 

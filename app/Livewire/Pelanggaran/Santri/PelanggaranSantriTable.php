@@ -2,8 +2,8 @@
 
 namespace App\Livewire\Pelanggaran\Santri;
 
+use App\Services\KelasService;
 use App\Services\PelanggaranSantriService;
-use App\Services\SantriService;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -11,6 +11,10 @@ use Livewire\WithPagination;
 class PelanggaranSantriTable extends Component
 {
     use WithPagination;
+
+    private PelanggaranSantriService $pelanggaranSantriService;
+
+    private KelasService $kelasService;
 
     #[Url(history: true)]
     public string $search = '';
@@ -25,9 +29,15 @@ class PelanggaranSantriTable extends Component
 
     protected $listeners = ['pelanggaranSaved' => '$refresh'];
 
-    public function mount(SantriService $santriService, \App\Services\KelasService $kelasService): void
+    public function boot(PelanggaranSantriService $pelanggaranSantriService, KelasService $kelasService): void
     {
-        $this->kelasKmiOptions = $kelasService->listForSelect();
+        $this->pelanggaranSantriService = $pelanggaranSantriService;
+        $this->kelasService = $kelasService;
+    }
+
+    public function mount(): void
+    {
+        $this->kelasKmiOptions = $this->kelasService->listForSelect();
     }
 
     public function updated(string $property): void
@@ -43,16 +53,16 @@ class PelanggaranSantriTable extends Component
         $this->resetPage();
     }
 
-    public function delete(PelanggaranSantriService $service, $id): void
+    public function delete($id): void
     {
-        $service->delete((int) $id);
+        $this->pelanggaranSantriService->delete((int) $id);
         $this->dispatch('pelanggaranDeleted');
         session()->flash('success', 'Data pelanggaran santri berhasil dihapus.');
     }
 
-    public function render(PelanggaranSantriService $service)
+    public function render()
     {
-        $pelanggarans = $service->all([
+        $pelanggarans = $this->pelanggaranSantriService->all([
             'search' => $this->search,
             'kelas_id' => $this->kelasKmi,
         ], $this->perPage);

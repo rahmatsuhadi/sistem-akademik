@@ -11,6 +11,8 @@ class PelanggaranGuruTable extends Component
 {
     use WithPagination;
 
+    private PelanggaranGuruService $pelanggaranGuruService;
+
     public string $search = '';
 
     public string $bagian = '';
@@ -19,9 +21,14 @@ class PelanggaranGuruTable extends Component
 
     protected $listeners = ['pelanggaranSaved' => '$refresh'];
 
-    public function mount(GuruService $guruService): void
+    public function boot(PelanggaranGuruService $service): void
     {
-        $this->bagianOptions = $guruService::bagian();
+        $this->pelanggaranGuruService = $service;
+    }
+
+    public function mount(): void
+    {
+        $this->bagianOptions = GuruService::bagian();
     }
 
     public function updated(string $property): void
@@ -37,16 +44,16 @@ class PelanggaranGuruTable extends Component
         $this->resetPage();
     }
 
-    public function delete(PelanggaranGuruService $service, $id): void
+    public function delete($id): void
     {
-        $service->delete((int) $id);
+        $this->pelanggaranGuruService->delete((int) $id);
         $this->dispatch('pelanggaranDeleted');
         session()->flash('success', 'Data pelanggaran guru berhasil dihapus.');
     }
 
-    public function render(PelanggaranGuruService $service)
+    public function render()
     {
-        $pelanggarans = $service->all([
+        $pelanggarans = $this->pelanggaranGuruService->all([
             'search' => $this->search,
             'bagian' => $this->bagian,
         ]);

@@ -2,9 +2,9 @@
 
 namespace App\Livewire\Pelanggaran\Guru;
 
+use App\Livewire\Forms\PelanggaranGuruFormObject;
 use App\Models\Guru;
 use App\Services\PelanggaranGuruService;
-use Illuminate\Support\Carbon;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -12,7 +12,9 @@ class PelanggaranGuruForm extends Component
 {
     use WithFileUploads;
 
-    public ?int $pelanggaranId = null;
+    public PelanggaranGuruFormObject $form;
+
+    private PelanggaranGuruService $pelanggaranGuruService;
 
     public bool $isEdit = false;
 
@@ -26,16 +28,13 @@ class PelanggaranGuruForm extends Component
 
     public ?int $redirectGuruId = null;
 
-    public array $form = [
-        'guru_id' => '',
-        'tanggal' => '',
-        'pelanggaran' => '',
-        'keterangan' => '',
-    ];
-
-    public function mount(PelanggaranGuruService $service, ?int $id = null): void
+    public function boot(PelanggaranGuruService $service): void
     {
-        $this->pelanggaranId = $id;
+        $this->pelanggaranGuruService = $service;
+    }
+
+    public function mount(?int $id = null): void
+    {
         $this->isEdit = $id !== null;
 
         $guruIdParam = request()->query('guru_id');
@@ -44,48 +43,19 @@ class PelanggaranGuruForm extends Component
         }
 
         if ($id) {
-            $pelanggaran = $service->find($id);
+            $pelanggaran = $this->pelanggaranGuruService->find($id);
             if (! $pelanggaran) {
                 abort(404);
             }
 
-            $data = $pelanggaran->toArray();
-            if (! empty($data['tanggal'])) {
-                $data['tanggal'] = Carbon::parse($data['tanggal'])->format('Y-m-d');
-            }
-
-            $this->form = array_merge($this->form, array_intersect_key($data, $this->form));
+            $this->form->setPelanggaran($pelanggaran);
             $this->dokumenLama = $pelanggaran->dokumen_file;
         } else {
-            $this->form['tanggal'] = date('Y-m-d');
+            $this->form->tanggal = date('Y-m-d');
             if ($this->redirectGuruId) {
-                $this->form['guru_id'] = $this->redirectGuruId;
+                $this->form->guru_id = (string) $this->redirectGuruId;
             }
         }
-    }
-
-    public function rules(): array
-    {
-        return [
-            'form.guru_id' => ['required', 'exists:guru,id'],
-            'form.tanggal' => ['required', 'date'],
-            'form.pelanggaran' => ['required', 'string', 'max:255'],
-            'form.keterangan' => ['nullable', 'string'],
-            'dokumenUpload' => ['nullable', 'image', 'mimes:' . implode(',', $this->allowedExtensions), 'max:' . $this->maxFileSize],
-        ];
-    }
-
-    public function messages(): array
-    {
-        return [
-            'form.guru_id.required' => 'Guru/Ustadz wajib dipilih.',
-            'form.guru_id.exists' => 'Guru yang dipilih tidak valid.',
-            'form.tanggal.required' => 'Tanggal pelanggaran wajib diisi.',
-            'form.pelanggaran.required' => 'Nama/jenis pelanggaran wajib diisi.',
-            'dokumenUpload.image' => 'File lampiran harus berupa gambar.',
-            'dokumenUpload.mimes' => 'Format file yang didukung hanya JPG atau PNG.',
-            'dokumenUpload.max' => 'Ukuran file gambar maksimal 5MB.',
-        ];
     }
 
     public function removeDokumenUpload(): void
@@ -93,19 +63,17 @@ class PelanggaranGuruForm extends Component
         $this->dokumenUpload = null;
     }
 
-    public function save(PelanggaranGuruService $service): void
+    public function save(): void
     {
-        $this->validate();
+        $this->form->validate();
 
-        $data = array_intersect_key($this->form, array_flip([
-            'guru_id', 'tanggal', 'pelanggaran', 'keterangan',
-        ]));
+        $data = $this->form->prepareData();
 
         if ($this->isEdit) {
-            $service->update($this->pelanggaranId, $data, $this->dokumenUpload);
+            $this->pelanggaranGuruService->update($this->form->pelanggaranId, $data, $this->dokumenUpload);
             session()->flash('success', 'Data pelanggaran guru berhasil diperbarui.');
         } else {
-            $service->create($data, $this->dokumenUpload);
+            $this->pelanggaranGuruService->create($data, $this->dokumenUpload);
             session()->flash('success', 'Data pelanggaran guru baru berhasil dicatat.');
         }
 
