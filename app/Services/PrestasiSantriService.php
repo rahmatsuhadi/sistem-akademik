@@ -61,7 +61,22 @@ class PrestasiSantriService
             $data['dokumen_file'] = $this->fileUploadService->upload($dokumenFile, 'prestasi', null, $filename, 'local');
         }
 
-        return PrestasiSantri::create($data);
+        $prestasi = PrestasiSantri::create($data);
+        $prestasi->loadMissing('santri');
+
+        auditLog(
+            $prestasi,
+            \App\Enums\AuditAction::CREATE,
+            "Menambah data prestasi santri",
+            [
+                'module' => 'prestasi_create',
+                'santri_nama' => $prestasi->santri?->nama,
+                'prestasi' => $prestasi->prestasi,
+                'tanggal' => $prestasi->tanggal?->format('Y-m-d') ?? $prestasi->tanggal,
+            ]
+        );
+
+        return $prestasi;
     }
 
     /**
@@ -79,7 +94,24 @@ class PrestasiSantriService
             $data['dokumen_file'] = $this->fileUploadService->upload($dokumenFile, 'prestasi', $prestasi->dokumen_file, $filename, 'local');
         }
 
-        return $prestasi->update($data);
+        $updated = $prestasi->update($data);
+
+        if ($updated) {
+            $prestasi->loadMissing('santri');
+            auditLog(
+                $prestasi,
+                \App\Enums\AuditAction::UPDATE,
+                "Mengubah data prestasi santri",
+                [
+                    'module' => 'prestasi_update',
+                    'santri_nama' => $prestasi->santri?->nama,
+                    'prestasi' => $prestasi->prestasi,
+                    'tanggal' => $prestasi->tanggal?->format('Y-m-d') ?? $prestasi->tanggal,
+                ]
+            );
+        }
+
+        return $updated;
     }
 
     /**
@@ -98,6 +130,23 @@ class PrestasiSantriService
             }
         }
 
-        return (bool) $prestasi->delete();
+        $santriNama = $prestasi->santri?->nama;
+        $namaPrestasi = $prestasi->prestasi;
+        $deleted = (bool) $prestasi->delete();
+
+        if ($deleted) {
+            auditLog(
+                $prestasi,
+                \App\Enums\AuditAction::DELETE,
+                "Menghapus data prestasi santri",
+                [
+                    'module' => 'prestasi_delete',
+                    'santri_nama' => $santriNama,
+                    'prestasi' => $namaPrestasi,
+                ]
+            );
+        }
+
+        return $deleted;
     }
 }

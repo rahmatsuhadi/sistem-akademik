@@ -13,6 +13,12 @@
         $namaBulan = \App\Helpers\DateHelper::DAFTAR_BULAN[$bulanAngka] ?? $bulanAngka;
     @endphp
     <span>Mencatat perkembangan <strong>{{ $count }}</strong> anak pada bulan <strong>{{ $namaBulan }}</strong>, tahun <strong>{{ $tahun }}</strong></span>
+@elseif($module === 'prestasi_create')
+    <span>Menambahkan prestasi <strong>"{{ $properties['prestasi'] ?? '-' }}"</strong> untuk santri <strong>{{ $properties['santri_nama'] ?? '-' }}</strong></span>
+@elseif($module === 'prestasi_update')
+    <span>Mengubah data prestasi <strong>"{{ $properties['prestasi'] ?? '-' }}"</strong> milik santri <strong>{{ $properties['santri_nama'] ?? '-' }}</strong></span>
+@elseif($module === 'prestasi_delete')
+    <span>Menghapus prestasi <strong>"{{ $properties['prestasi'] ?? '-' }}"</strong> milik santri <strong>{{ $properties['santri_nama'] ?? '-' }}</strong></span>
 @else
     <span>{{ $log->description }}</span>
 @endif
