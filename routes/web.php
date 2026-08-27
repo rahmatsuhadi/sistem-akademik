@@ -42,6 +42,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Master Data Kelas
         Route::get('/kelas', KelasTable::class)->name('kelas.index');
 
+        // Perkembangan Fisik Santri
+        Route::get('/perkembangan-fisik', \App\Livewire\PerkembanganFisik\PerkembanganFisikIndex::class)->name('perkembangan-fisik.index');
+        Route::get('/perkembangan-fisik/{kelas}/lihat', \App\Livewire\PerkembanganFisik\LihatFisik::class)->name('perkembangan-fisik.lihat');
+        Route::get('/perkembangan-fisik/{kelas}/catat', \App\Livewire\PerkembanganFisik\CatatFisik::class)->name('perkembangan-fisik.catat');
+
         // Manajemen Prestasi Santri
         Route::get('/prestasi', \App\Livewire\Prestasi\PrestasiTable::class)->name('prestasi.index');
         Route::get('/prestasi/create', \App\Livewire\Prestasi\PrestasiForm::class)->name('prestasi.create');

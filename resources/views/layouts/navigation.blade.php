@@ -132,6 +132,13 @@
                         <x-heroicon-o-sparkles class="w-5 h-5  text-on-primary-container" />
                         <span>Prestasi Santri</span>
                     </a>
+
+                    <!-- Perkembangan Fisik Santri -->
+                    <a href="{{ route('perkembangan-fisik.index') }}" wire:navigate
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-sm font-medium transition-colors duration-150 {{ request()->routeIs('perkembangan-fisik.*') ? 'bg-secondary text-primary-dark font-semibold shadow-xs' : 'text-surface-dim hover:bg-primary-container/60 hover:text-white' }}">
+                        <x-heroicon-o-heart class="w-5 h-5  text-emerald-400" />
+                        <span>Perkembangan Fisik</span>
+                    </a>
                 @endif
 
                 @if (auth()->user()->isGuru())
