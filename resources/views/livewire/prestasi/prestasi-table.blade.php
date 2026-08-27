@@ -28,20 +28,20 @@
             </div>
         </div>
 
-        <!-- Filter Toolbar (Emerald Manuscript Style) -->
-        <div class="bg-surface-bright border border-outline/70 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
+        <!-- Filter Toolbar (Manuscript Card Style - High Contrast & Clean Accent) -->
+        <div class="bg-white border border-outline/70 border-l-4 border-l-primary rounded-r-xl rounded-l-sm p-4 sm:p-5 space-y-4">
             
             <!-- Top Section: Search Bar & Reset -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <div class="relative flex-1">
-                    <div class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-secondary-dark">
+                    <div class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-primary/70">
                         <x-heroicon-o-magnifying-glass class="w-4 h-4" />
                     </div>
                     <input 
                         type="text" 
                         wire:model.live.debounce.300ms="search" 
                         placeholder="Cari prestasi, keterangan, atau nama santri..." 
-                        class="w-full pl-10 pr-4 py-3 bg-white border border-outline/80 rounded-lg text-sm font-medium text-primary placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none shadow-2xs"
+                        class="w-full pl-10 pr-4 py-2.5 bg-surface-bright/50 border border-outline/80 rounded-lg text-sm font-medium text-primary placeholder:text-on-surface-variant/50 focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none"
                     />
                 </div>
 
@@ -49,7 +49,7 @@
                     <button 
                         type="button" 
                         wire:click="resetFilters" 
-                        class="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-bold text-red-700 hover:text-red-800 cursor-pointer"
+                        class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-bold text-red-700 hover:text-red-800 cursor-pointer"
                     >
                         <x-heroicon-o-x-mark class="w-3.5 h-3.5" />
                         <span>Reset Filter</span>
@@ -58,9 +58,9 @@
             </div>
 
             <!-- Bottom Section: Dropdown Filters Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 border-t border-outline/40">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-outline/40">
                 <div class="space-y-1">
-                    <label class="block text-[11px] font-extrabold uppercase tracking-wider text-secondary-dark">Kelas KMI</label>
+                    <label class="block text-[11px] font-extrabold uppercase tracking-wider text-primary">Kelas KMI</label>
                     <x-select wire:model.live="kelasKmi">
                         <option value="">Semua Kelas KMI</option>
                         @foreach ($kelasKmiOptions as $k)

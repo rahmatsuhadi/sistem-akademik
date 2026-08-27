@@ -43,7 +43,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         
         <!-- Total Kelas -->
-        <div class="bg-surface-bright border border-outline rounded-xl p-4 shadow-xs flex items-center justify-between">
+        <div class="bg-white border border-outline/70 rounded-xl p-4 flex items-center justify-between">
             <div>
                 <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-secondary-dark">Total Kelas</span>
                 <h4 class="text-2xl font-black text-primary mt-0.5 font-mono">{{ $totalKelas }}</h4>
@@ -54,7 +54,7 @@
         </div>
 
         <!-- Santri Terdistribusi -->
-        <div class="bg-surface-bright border border-outline rounded-xl p-4 shadow-xs flex items-center justify-between">
+        <div class="bg-white border border-outline/70 rounded-xl p-4 flex items-center justify-between">
             <div>
                 <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-secondary-dark">Santri Terdistribusi</span>
                 <h4 class="text-2xl font-black text-primary mt-0.5 font-mono">{{ $totalSantri }}</h4>
@@ -65,7 +65,7 @@
         </div>
 
         <!-- Kelas Berwali -->
-        <div class="bg-surface-bright border border-outline rounded-xl p-4 shadow-xs flex items-center justify-between">
+        <div class="bg-white border border-outline/70 rounded-xl p-4 flex items-center justify-between">
             <div>
                 <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-secondary-dark">Kelas Berwali</span>
                 <h4 class="text-2xl font-black text-primary mt-0.5 font-mono">{{ $kelasBerwali }} <span class="text-xs font-normal text-on-surface-variant/70">/ {{ $totalKelas }}</span></h4>
@@ -77,18 +77,18 @@
 
     </div>
 
-    <!-- Filter Toolbar -->
-    <div class="bg-surface-bright border border-outline/70 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
+    <!-- Filter Toolbar (Manuscript Card Style - High Contrast & Clean Accent) -->
+    <div class="bg-white border border-outline/70 border-l-4 border-l-primary rounded-r-xl rounded-l-sm p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <div class="relative flex-1">
-                <div class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-secondary-dark">
+                <div class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-primary/70">
                     <x-heroicon-o-magnifying-glass class="w-4 h-4" />
                 </div>
                 <input 
                     type="text" 
                     wire:model.live.debounce.300ms="search" 
                     placeholder="Cari nama kelas atau nama wali kelas..." 
-                    class="w-full pl-10 pr-4 py-3 bg-white border border-outline/80 rounded-lg text-sm font-medium text-primary placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none shadow-2xs"
+                    class="w-full pl-10 pr-4 py-2.5 bg-surface-bright/50 border border-outline/80 rounded-lg text-sm font-medium text-primary placeholder:text-on-surface-variant/50 focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none"
                 />
             </div>
 
@@ -96,7 +96,7 @@
                 <button 
                     type="button" 
                     wire:click="resetFilters" 
-                    class="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-bold text-red-700 hover:text-red-800 cursor-pointer"
+                    class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-bold text-red-700 hover:text-red-800 cursor-pointer"
                 >
                     <x-heroicon-o-x-mark class="w-3.5 h-3.5" />
                     <span>Reset Filter</span>

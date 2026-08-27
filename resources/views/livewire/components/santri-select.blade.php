@@ -64,16 +64,13 @@
     <div class="mt-1 relative">
         <template x-if="selectedSantri && !open">
             <div @click="open = true; $nextTick(() => $refs.searchInput?.focus())"
-                 class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg border border-outline bg-white cursor-pointer hover:border-primary transition group shadow-2xs">
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-8 h-8 rounded-full bg-primary/10 text-primary border border-primary/20 flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
-                        <span x-text="selectedSantri.nama ? selectedSantri.nama.substring(0, 1).toUpperCase() : 'S'"></span>
-                    </div>
+                 class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg border border-outline/70 bg-white cursor-pointer hover:border-primary transition group">
+                <div class="flex items-center gap-2 min-w-0">
                     <div class="truncate">
-                        <span class="text-sm font-extrabold text-primary" x-text="selectedSantri.nama"></span>
-                        <span class="text-xs text-secondary-dark font-mono ml-2 font-bold" x-show="selectedSantri.nis" x-text="'NIS: ' + selectedSantri.nis"></span>
+                        <span class="text-sm font-semibold text-primary" x-text="selectedSantri.nama"></span>
+                        <span class="text-xs text-secondary-dark font-mono font-medium ml-2" x-show="selectedSantri.nis" x-text="'NIS: ' + selectedSantri.nis"></span>
                     </div>
-                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary border border-primary/20 shrink-0"
+                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-primary/10 text-primary shrink-0"
                           x-show="selectedSantri.kelas" x-text="'KMI ' + (selectedSantri.kelas?.nama || selectedSantri.kelas)"></span>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0 ml-2">
@@ -97,7 +94,7 @@
                        @focus="open = true"
                        @keydown.escape="open = false"
                        placeholder="{{ $placeholder }}"
-                       class="w-full pl-10 pr-10 py-2.5 rounded-lg text-sm font-medium border border-outline bg-white text-primary placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none transition shadow-2xs">
+                       class="w-full pl-10 pr-10 py-2.5 rounded-lg text-sm font-medium border border-outline/70 bg-white text-primary placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition">
 
                 <div class="absolute inset-y-0 right-2.5 flex items-center gap-1">
                     <button x-show="search.length > 0" type="button" @click="search = ''" class="p-1 text-on-surface-variant/60 hover:text-primary">
@@ -120,7 +117,7 @@
          x-transition:leave-start="transform opacity-100 scale-100"
          x-transition:leave-end="transform opacity-0 scale-95"
          x-cloak
-         class="absolute z-50 mt-1.5 w-full max-h-60 overflow-y-auto bg-surface-bright border border-outline rounded-lg shadow-xl py-1 text-xs">
+         class="absolute z-50 mt-1.5 w-full max-h-60 overflow-y-auto bg-white border border-outline/70 rounded-lg shadow-md py-1 text-xs">
 
         <div x-show="isLoading" class="px-4 py-4 text-center text-xs text-on-surface-variant/70">
             <span class="inline-flex items-center gap-1.5 font-bold text-primary">
@@ -131,17 +128,14 @@
 
         <template x-for="item in options" :key="item.id">
             <div @click="select(item)"
-                 class="px-3.5 py-2.5 flex items-center justify-between cursor-pointer transition hover:bg-surface-dim"
-                 :class="String(selectedId) === String(item.id) ? 'bg-primary/10 text-primary font-bold border-l-2 border-primary' : 'text-primary'">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-7 h-7 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0 border border-primary/20" x-text="item.nama ? item.nama.substring(0, 1).toUpperCase() : 'S'"></div>
-                    <div class="truncate">
-                        <div class="font-extrabold text-sm truncate" x-text="item.nama"></div>
-                        <div class="text-xs font-mono text-secondary-dark" x-show="item.nis" x-text="'NIS: ' + item.nis"></div>
-                    </div>
+                 class="px-3.5 py-2.5 flex items-center justify-between cursor-pointer transition hover:bg-primary/5"
+                 :class="String(selectedId) === String(item.id) ? 'bg-primary/10 text-primary font-semibold border-l-2 border-primary' : 'text-primary'">
+                <div class="truncate min-w-0">
+                    <div class="font-semibold text-sm truncate" x-text="item.nama"></div>
+                    <div class="text-xs font-mono font-medium text-secondary-dark" x-show="item.nis" x-text="'NIS: ' + item.nis"></div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0 ml-2">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary border border-primary/20"
+                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary"
                           x-show="item.kelas" x-text="'KMI ' + (item.kelas?.nama || item.kelas)"></span>
                     <x-heroicon-o-check x-show="String(selectedId) === String(item.id)" class="w-4 h-4 text-primary" />
                 </div>
