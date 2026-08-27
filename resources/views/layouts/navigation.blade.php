@@ -96,11 +96,11 @@
                     </a>
 
                     <!-- Management Jadwal -->
-                    {{-- <a href="{{ route('jadwal.index') }}" wire:navigate
+                    <a href="{{ route('jadwal.index') }}" wire:navigate
                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-sm font-medium transition-colors duration-150 {{ request()->routeIs('jadwal.*') ? 'bg-secondary text-primary-dark font-semibold shadow-xs' : 'text-surface-dim hover:bg-primary-container/60 hover:text-white' }}">
                         <x-heroicon-o-calendar-days class="w-5 h-5 " />
                         <span>Management Jadwal</span>
-                    </a> --}}
+                    </a>
                 </div>
             </div>
         @endif
@@ -166,11 +166,18 @@
                         <span>Admin</span>
                     </a> --}}
 
-                    <!-- Log Audit / Rekap Presensi -->
-                    <a href="{{ route('presensi.rekap') }}" wire:navigate
-                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-sm font-medium transition-colors duration-150 {{ request()->routeIs('presensi.rekap') ? 'bg-secondary text-primary-dark font-semibold shadow-xs' : 'text-surface-dim hover:bg-primary-container/60 hover:text-white' }}">
+                    <!-- Log Audit Tracking -->
+                    <a href="{{ route('audit-log.index') }}" wire:navigate
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-sm font-medium transition-colors duration-150 {{ request()->routeIs('audit-log.*') ? 'bg-secondary text-primary-dark font-semibold shadow-xs' : 'text-surface-dim hover:bg-primary-container/60 hover:text-white' }}">
                         <x-heroicon-o-clipboard-document-list class="w-5 h-5 " />
                         <span>Log Audit Tracking Action</span>
+                    </a>
+
+                    <!-- Rekap Presensi -->
+                    <a href="{{ route('presensi.rekap') }}" wire:navigate
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-sm font-medium transition-colors duration-150 {{ request()->routeIs('presensi.rekap') ? 'bg-secondary text-primary-dark font-semibold shadow-xs' : 'text-surface-dim hover:bg-primary-container/60 hover:text-white' }}">
+                        <x-heroicon-o-chart-bar class="w-5 h-5 " />
+                        <span>Rekap Presensi</span>
                     </a>
                 </div>
             </div>

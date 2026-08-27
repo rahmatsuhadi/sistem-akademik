@@ -32,6 +32,16 @@ class JadwalTable extends Component
     public string $formPengajarLabel = '';
     public array $formKelasIds = [];
 
+    protected array $validationAttributes = [
+        'formHari' => 'Hari',
+        'formKbmId' => 'Slot jam KBM',
+        'formMataPelajaran' => 'Mata pelajaran',
+        'formBuku' => 'Buku / Kitab',
+        'formGuruId' => 'Pengajar',
+        'formPengajarLabel' => 'Label pengajar',
+        'formKelasIds' => 'Target kelas',
+    ];
+
     protected function rules(): array
     {
         return [
@@ -40,8 +50,8 @@ class JadwalTable extends Component
             'formMataPelajaran' => 'required|string|max:255',
             'formBuku' => 'nullable|string|max:255',
             'pengajarType' => 'required|in:guru,text',
-            'formGuruId' => 'nullable|exists:guru,id',
-            'formPengajarLabel' => 'nullable|string|max:255',
+            'formGuruId' => 'required_if:pengajarType,guru|nullable|exists:guru,id',
+            'formPengajarLabel' => 'required_if:pengajarType,text|nullable|string|max:255',
             'formKelasIds' => 'required|array|min:1',
             'formKelasIds.*' => 'exists:kelas,id',
         ];
