@@ -182,7 +182,7 @@ class KelasTest extends TestCase
         Livewire::test(KelasTable::class)
             ->call('delete', $kelas->id);
 
-        $this->assertDatabaseMissing('kelas', [
+        $this->assertSoftDeleted('kelas', [
             'id' => $kelas->id,
         ]);
     }

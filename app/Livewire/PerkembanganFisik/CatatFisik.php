@@ -83,7 +83,6 @@ class CatatFisik extends Component
     public function updatedSearch(): void
     {
         $this->resetPage();
-        $this->formData = [];
     }
 
     public function loadFormDataFor($santris): void

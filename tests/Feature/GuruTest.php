@@ -275,7 +275,7 @@ class GuruTest extends TestCase
         Livewire::test(GuruTable::class)
             ->call('delete', $guru->id);
 
-        $this->assertDatabaseMissing('guru', [
+        $this->assertSoftDeleted('guru', [
             'id' => $guru->id,
         ]);
 

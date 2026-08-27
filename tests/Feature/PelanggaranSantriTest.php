@@ -205,7 +205,7 @@ class PelanggaranSantriTest extends TestCase
         Livewire::test(PelanggaranSantriTable::class)
             ->call('delete', $pelanggaran->id);
 
-        $this->assertDatabaseMissing('pelanggaran_santri', [
+        $this->assertSoftDeleted('pelanggaran_santri', [
             'id' => $pelanggaran->id,
         ]);
 

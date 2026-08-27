@@ -152,7 +152,7 @@ class SantriTest extends TestCase
         Livewire::test(SantriTable::class)
             ->call('delete', $santri->id);
 
-        $this->assertDatabaseMissing('santri', [
+        $this->assertSoftDeleted('santri', [
             'id' => $santri->id,
         ]);
     }

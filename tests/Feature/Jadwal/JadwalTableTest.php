@@ -47,7 +47,7 @@ class JadwalTableTest extends TestCase
         $jadwal1 = Jadwal::create([
             'hari' => 'Senin',
             'kbm_id' => $kbm->id,
-            'mata_pelajaran' => 'Fiqih',
+            'mata_pelajaran' => 'IPA',
             'buku' => 'Safinatun Najah',
             'guru_id' => $guru->id,
         ]);
@@ -56,21 +56,21 @@ class JadwalTableTest extends TestCase
         $jadwal2 = Jadwal::create([
             'hari' => 'Selasa',
             'kbm_id' => $kbm->id,
-            'mata_pelajaran' => 'Nahwu',
+            'mata_pelajaran' => 'IPS',
             'buku' => 'Jurumiyah',
             'guru_id' => $guru->id,
         ]);
         JadwalKelas::create(['jadwal_id' => $jadwal2->id, 'kelas_id' => $kelas1->id]);
 
         Livewire::actingAs($user)
-            ->test(JadwalTable::class, ['kelasId' => $kelas1->id])
+            ->test(JadwalTable::class, ['selectedKelasId' => $kelas1->id])
             ->assertSet('selectedKelasId', $kelas1->id)
             ->assertSet('activeHari', 'Senin')
             ->assertSee('Kelas 7A')
-            ->assertSee('Fiqih')
+            ->assertSee('IPA')
             ->assertSee('Safinatun Najah')
             ->assertSee('Ustadz Ahmad')
-            ->assertDontSee('Nahwu');
+            ->assertDontSee('IPS');
     }
 
     public function test_can_switch_hari_tab()
@@ -82,7 +82,7 @@ class JadwalTableTest extends TestCase
         $jadwal1 = Jadwal::create([
             'hari' => 'Senin',
             'kbm_id' => $kbm->id,
-            'mata_pelajaran' => 'Fiqih',
+            'mata_pelajaran' => 'IPA',
             'guru_id' => null,
             'pengajar_label' => 'Ustadz Ali',
         ]);
@@ -98,12 +98,12 @@ class JadwalTableTest extends TestCase
         JadwalKelas::create(['jadwal_id' => $jadwal2->id, 'kelas_id' => $kelas->id]);
 
         Livewire::actingAs($user)
-            ->test(JadwalTable::class, ['kelasId' => $kelas->id])
-            ->assertSee('Fiqih')
+            ->test(JadwalTable::class, ['selectedKelasId' => $kelas->id])
+            ->assertSee('IPA')
             ->call('setHari', 'Selasa')
             ->assertSet('activeHari', 'Selasa')
             ->assertSee('Akidah')
-            ->assertDontSee('Fiqih');
+            ->assertDontSee('IPA');
     }
 
     public function test_can_filter_by_kelas_select()
@@ -113,19 +113,19 @@ class JadwalTableTest extends TestCase
         $kelas2 = Kelas::create(['nama' => 'Kelas 8A']);
         $kbm = Kbm::create(['nama' => 'Jam ke-1', 'jam_mulai' => '07:00:00', 'jam_selesai' => '07:40:00']);
 
-        $j1 = Jadwal::create(['hari' => 'Senin', 'kbm_id' => $kbm->id, 'mata_pelajaran' => 'Fiqih']);
+        $j1 = Jadwal::create(['hari' => 'Senin', 'kbm_id' => $kbm->id, 'mata_pelajaran' => 'IPA']);
         JadwalKelas::create(['jadwal_id' => $j1->id, 'kelas_id' => $kelas1->id]);
 
         $j2 = Jadwal::create(['hari' => 'Senin', 'kbm_id' => $kbm->id, 'mata_pelajaran' => 'Hadits']);
         JadwalKelas::create(['jadwal_id' => $j2->id, 'kelas_id' => $kelas2->id]);
 
         Livewire::actingAs($user)
-            ->test(JadwalTable::class, ['kelasId' => $kelas1->id])
-            ->assertSee('Fiqih')
+            ->test(JadwalTable::class, ['selectedKelasId' => $kelas1->id])
+            ->assertSee('IPA')
             ->assertDontSee('Hadits')
             ->set('selectedKelasId', $kelas2->id)
             ->assertSee('Hadits')
-            ->assertDontSee('Fiqih');
+            ->assertDontSee('IPA');
     }
 
     public function test_can_filter_by_search_input()
@@ -134,7 +134,7 @@ class JadwalTableTest extends TestCase
         $kelas = Kelas::create(['nama' => 'Kelas 7A']);
 
         Livewire::actingAs($user)
-            ->test(JadwalTable::class, ['kelasId' => $kelas->id])
+            ->test(JadwalTable::class, ['selectedKelasId' => $kelas->id])
             ->set('search', 'NonExistentSubject123')
             ->assertSet('search', 'NonExistentSubject123')
             ->call('resetFilters')
@@ -152,7 +152,7 @@ class JadwalTableTest extends TestCase
         JadwalKelas::create(['jadwal_id' => $jAwal->id, 'kelas_id' => $kelas->id]);
 
         Livewire::actingAs($user)
-            ->test(JadwalTable::class, ['kelasId' => $kelas->id])
+            ->test(JadwalTable::class, ['selectedKelasId' => $kelas->id])
             ->call('openCreateModal', $kbm->id)
             ->assertSet('showModal', true)
             ->set('formHari', 'Senin')
@@ -181,11 +181,11 @@ class JadwalTableTest extends TestCase
         $kelas = Kelas::create(['nama' => 'Kelas 7A']);
         $kbm = Kbm::create(['nama' => 'Jam ke-1', 'jam_mulai' => '07:00:00', 'jam_selesai' => '07:40:00']);
 
-        $jadwal = \App\Models\Jadwal::create(['hari' => 'Senin', 'kbm_id' => $kbm->id, 'mata_pelajaran' => 'Fiqih']);
+        $jadwal = \App\Models\Jadwal::create(['hari' => 'Senin', 'kbm_id' => $kbm->id, 'mata_pelajaran' => 'Fiqih', 'pengajar_label' => 'Ustadz Testing']);
         JadwalKelas::create(['jadwal_id' => $jadwal->id, 'kelas_id' => $kelas->id]);
 
         Livewire::actingAs($user)
-            ->test(JadwalTable::class, ['kelasId' => $kelas->id])
+            ->test(JadwalTable::class, ['selectedKelasId' => $kelas->id])
             ->call('openEditModal', $jadwal->id)
             ->assertSet('showModal', true)
             ->assertSet('formMataPelajaran', 'Fiqih')
