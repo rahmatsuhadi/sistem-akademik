@@ -61,7 +61,22 @@ class PelanggaranGuruService
             $data['dokumen_file'] = $this->fileUploadService->upload($dokumenFile, 'pelanggaran-guru', null, $filename, 'local');
         }
 
-        return PelanggaranGuru::create($data);
+        $pelanggaran = PelanggaranGuru::create($data);
+        $pelanggaran->loadMissing('guru');
+
+        auditLog(
+            $pelanggaran,
+            \App\Enums\AuditAction::CREATE,
+            "Menambah data pelanggaran guru",
+            [
+                'module' => 'pelanggaran_guru_create',
+                'guru_nama' => $pelanggaran->guru?->nama,
+                'pelanggaran' => $pelanggaran->pelanggaran,
+                'tanggal' => $pelanggaran->tanggal?->format('Y-m-d') ?? $pelanggaran->tanggal,
+            ]
+        );
+
+        return $pelanggaran;
     }
 
     /**
@@ -79,7 +94,24 @@ class PelanggaranGuruService
             $data['dokumen_file'] = $this->fileUploadService->upload($dokumenFile, 'pelanggaran-guru', $pelanggaran->dokumen_file, $filename, 'local');
         }
 
-        return $pelanggaran->update($data);
+        $updated = $pelanggaran->update($data);
+
+        if ($updated) {
+            $pelanggaran->loadMissing('guru');
+            auditLog(
+                $pelanggaran,
+                \App\Enums\AuditAction::UPDATE,
+                "Mengubah data pelanggaran guru",
+                [
+                    'module' => 'pelanggaran_guru_update',
+                    'guru_nama' => $pelanggaran->guru?->nama,
+                    'pelanggaran' => $pelanggaran->pelanggaran,
+                    'tanggal' => $pelanggaran->tanggal?->format('Y-m-d') ?? $pelanggaran->tanggal,
+                ]
+            );
+        }
+
+        return $updated;
     }
 
     /**
@@ -98,6 +130,23 @@ class PelanggaranGuruService
             }
         }
 
-        return (bool) $pelanggaran->delete();
+        $guruNama = $pelanggaran->guru?->nama;
+        $namaPelanggaran = $pelanggaran->pelanggaran;
+        $deleted = (bool) $pelanggaran->delete();
+
+        if ($deleted) {
+            auditLog(
+                $pelanggaran,
+                \App\Enums\AuditAction::DELETE,
+                "Menghapus data pelanggaran guru",
+                [
+                    'module' => 'pelanggaran_guru_delete',
+                    'guru_nama' => $guruNama,
+                    'pelanggaran' => $namaPelanggaran,
+                ]
+            );
+        }
+
+        return $deleted;
     }
 }

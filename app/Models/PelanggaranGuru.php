@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class PelanggaranGuru extends Model
 {
-    use HasFactory, SoftDeletes,Blameable;
+    use HasFactory, SoftDeletes, Blameable;
 
     protected $table = 'pelanggaran_guru';
 

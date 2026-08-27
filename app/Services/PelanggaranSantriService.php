@@ -61,7 +61,22 @@ class PelanggaranSantriService
             $data['dokumen_file'] = $this->fileUploadService->upload($dokumenFile, 'pelanggaran-santri', null, $filename, 'local');
         }
 
-        return PelanggaranSantri::create($data);
+        $pelanggaran = PelanggaranSantri::create($data);
+        $pelanggaran->loadMissing('santri');
+
+        auditLog(
+            $pelanggaran,
+            \App\Enums\AuditAction::CREATE,
+            "Menambah data pelanggaran santri",
+            [
+                'module' => 'pelanggaran_santri_create',
+                'santri_nama' => $pelanggaran->santri?->nama,
+                'pelanggaran' => $pelanggaran->pelanggaran,
+                'tanggal' => $pelanggaran->tanggal?->format('Y-m-d') ?? $pelanggaran->tanggal,
+            ]
+        );
+
+        return $pelanggaran;
     }
 
     /**
@@ -79,7 +94,24 @@ class PelanggaranSantriService
             $data['dokumen_file'] = $this->fileUploadService->upload($dokumenFile, 'pelanggaran-santri', $pelanggaran->dokumen_file, $filename, 'local');
         }
 
-        return $pelanggaran->update($data);
+        $updated = $pelanggaran->update($data);
+
+        if ($updated) {
+            $pelanggaran->loadMissing('santri');
+            auditLog(
+                $pelanggaran,
+                \App\Enums\AuditAction::UPDATE,
+                "Mengubah data pelanggaran santri",
+                [
+                    'module' => 'pelanggaran_santri_update',
+                    'santri_nama' => $pelanggaran->santri?->nama,
+                    'pelanggaran' => $pelanggaran->pelanggaran,
+                    'tanggal' => $pelanggaran->tanggal?->format('Y-m-d') ?? $pelanggaran->tanggal,
+                ]
+            );
+        }
+
+        return $updated;
     }
 
     /**
@@ -98,6 +130,23 @@ class PelanggaranSantriService
             }
         }
 
-        return (bool) $pelanggaran->delete();
+        $santriNama = $pelanggaran->santri?->nama;
+        $namaPelanggaran = $pelanggaran->pelanggaran;
+        $deleted = (bool) $pelanggaran->delete();
+
+        if ($deleted) {
+            auditLog(
+                $pelanggaran,
+                \App\Enums\AuditAction::DELETE,
+                "Menghapus data pelanggaran santri",
+                [
+                    'module' => 'pelanggaran_santri_delete',
+                    'santri_nama' => $santriNama,
+                    'pelanggaran' => $namaPelanggaran,
+                ]
+            );
+        }
+
+        return $deleted;
     }
 }
