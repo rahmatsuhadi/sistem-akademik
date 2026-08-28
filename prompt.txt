@@ -1,0 +1,22 @@
+Bantu saya membuat planing sebagai berikut,
+ tidak usah terllu detail, tapi high level
+
+
+saya ingin membuat fitur presensi
+
+untuk design guankan salah satu design web pada salah satu page @
+
+Sebelum itu 
+analasisi folder @migration dan @service dan @/resources/views/livewire/santri/santri-table.blade.php
+
+Ketentuan
+Sistem dapat diakses oleh admin dan juga guru sesuai mata pelajaran yang diampu serta wali kelas nya
+
+
+Halman yang akan dibuat
+
+1. list jadwab yang ada, berbentuk grid, dengna filter diatas, hari(default hari ini), filter kelas dropdown
+2. Halamn absen, dibagian atas ada keternagna, tetnang mapel, kelas, penjaar, nama buku materi(optional), dan jam berlanjungnya
+    filter seachc by nama santri, dan nis, 
+    untuk list siswa dibat dalam bentuk list, berisi data siswa dan nis, dan untuk bagian presesni ada button (H, S, I, A)(default nya H)
+    dgan buatton simpan data presesni, dibawah

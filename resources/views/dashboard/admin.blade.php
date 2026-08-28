@@ -104,7 +104,7 @@
                                     <div class="bg-emerald-850 h-full rounded-full" style="width: 100%"></div>
                                 </div>
                                 <span class="text-xs font-mono font-bold text-emerald-850 w-12 text-right">100%</span>
-                                <a href="{{ route('presensi.index') }}" wire:navigate class="text-xs text-brass-600 hover:text-brass-500 font-bold border-b border-brass-600">Lihat Log</a>
+                                <a href="#" wire:navigate class="text-xs text-brass-600 hover:text-brass-500 font-bold border-b border-brass-600">Lihat Log</a>
                             </div>
                         </div>
 
@@ -124,7 +124,7 @@
                                     <div class="bg-brass-500 h-full rounded-full" style="width: 93.3%"></div>
                                 </div>
                                 <span class="text-xs font-mono font-bold text-emerald-850 w-12 text-right">93.3%</span>
-                                <a href="{{ route('presensi.index') }}" wire:navigate class="text-xs text-brass-600 hover:text-brass-500 font-bold border-b border-brass-600">Lihat Log</a>
+                                <a href="#" wire:navigate class="text-xs text-brass-600 hover:text-brass-500 font-bold border-b border-brass-600">Lihat Log</a>
                             </div>
                         </div>
 
@@ -144,7 +144,7 @@
                                     <div class="bg-emerald-850 h-full rounded-full" style="width: 100%"></div>
                                 </div>
                                 <span class="text-xs font-mono font-bold text-emerald-850 w-12 text-right">100%</span>
-                                <a href="{{ route('presensi.index') }}" wire:navigate class="text-xs text-brass-600 hover:text-brass-500 font-bold border-b border-brass-600">Lihat Log</a>
+                                <a href="#" wire:navigate class="text-xs text-brass-600 hover:text-brass-500 font-bold border-b border-brass-600">Lihat Log</a>
                             </div>
                         </div>
 
@@ -164,7 +164,7 @@
                                     <div class="bg-blue-600 h-full rounded-full" style="width: 75%"></div>
                                 </div>
                                 <span class="text-xs font-mono font-bold text-blue-700 w-12 text-right">Proses</span>
-                                <a href="{{ route('presensi.index') }}" wire:navigate class="text-xs text-emerald-850 font-extrabold bg-brass-400 hover:bg-brass-500 px-3 py-1 rounded shadow-xs transition">Absen Now</a>
+                                <a href="#" wire:navigate class="text-xs text-emerald-850 font-extrabold bg-brass-400 hover:bg-brass-500 px-3 py-1 rounded shadow-xs transition">Absen Now</a>
                             </div>
                         </div>
 

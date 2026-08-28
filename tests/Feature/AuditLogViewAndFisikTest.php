@@ -3,10 +3,12 @@
 namespace Tests\Feature;
 
 use App\Enums\AuditAction;
+use App\Livewire\PerkembanganFisik\CatatFisik;
 use App\Models\Kelas;
 use App\Models\Santri;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 use Spatie\Activitylog\Models\Activity;
 use Tests\TestCase;
 
@@ -33,17 +35,17 @@ class AuditLogViewAndFisikTest extends TestCase
 
         $this->actingAs($user);
 
-        \Livewire\Livewire::test(\App\Livewire\PerkembanganFisik\CatatFisik::class, ['kelas' => $kelas])
+        Livewire::test(CatatFisik::class, ['kelas' => $kelas])
             ->set('bulan', 8)
             ->set('tahun', 2026)
-            ->set("formData.{$santri->id}.tinggi_badan", 150)
-            ->set("formData.{$santri->id}.berat_badan", 45)
+            ->set("form.formData.{$santri->id}.tinggi_badan", 150)
+            ->set("form.formData.{$santri->id}.berat_badan", 45)
             ->call('save');
 
         $this->assertDatabaseHas('activity_log', [
             'subject_type' => Kelas::class,
             'subject_id' => $kelas->id,
-            'event' => AuditAction::BULK_UPDATE->value,
+            'event' => AuditAction::BULK_CREATE->value,
         ]);
 
         $activity = Activity::latest()->first();

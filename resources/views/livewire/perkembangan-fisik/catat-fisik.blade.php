@@ -114,8 +114,8 @@
                 <tbody class="divide-y divide-outline">
                     @forelse ($santris as $index => $santri)
                         <tr wire:key="santri-catat-row-{{ $santri->id }}" x-data="{
-                            tb: $wire.entangle('formData.{{ $santri->id }}.tinggi_badan').live,
-                            bb: $wire.entangle('formData.{{ $santri->id }}.berat_badan').live,
+                            tb: $wire.entangle('form.formData.{{ $santri->id }}.tinggi_badan').live,
+                            bb: $wire.entangle('form.formData.{{ $santri->id }}.berat_badan').live,
                             get bmi() {
                                 const t = parseFloat(this.tb);
                                 const b = parseFloat(this.bb);
@@ -127,8 +127,8 @@
                                 const val = this.bmi;
                                 if (!val) return '-';
                                 const num = parseFloat(val);
-                                if (num < {{ \App\Livewire\PerkembanganFisik\CatatFisik::BMI_GIZI_KURANG_LIMIT }}) return 'Gizi Kurang';
-                                if (num <= {{ \App\Livewire\PerkembanganFisik\CatatFisik::BMI_NORMAL_LIMIT }}) return 'Normal';
+                                if (num < {{ \App\Services\PerkembanganFisikService::BMI_GIZI_KURANG_LIMIT }}) return 'Gizi Kurang';
+                                if (num <= {{ \App\Services\PerkembanganFisikService::BMI_NORMAL_LIMIT }}) return 'Normal';
                                 return 'Gizi Lebih';
                             },
                             get statusClass() {
@@ -160,7 +160,7 @@
                             <td class="py-2 px-3 text-center min-w-[100px] w-28">
                                 <input type="number" step="0.1" min="0" x-model="tb" placeholder=""
                                     class="w-full px-2.5 py-1.5 text-center font-mono font-bold text-sm bg-surface-bright border border-outline rounded focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none" />
-                                @error('formData.' . $santri->id . '.tinggi_badan')
+                                @error('form.formData.' . $santri->id . '.tinggi_badan')
                                     <p class="text-[10px] text-rose-600 font-medium mt-0.5">{{ $message }}</p>
                                 @enderror
                             </td>
@@ -169,7 +169,7 @@
                             <td class="py-2 px-3 text-center min-w-[100px] w-28">
                                 <input type="number" step="0.1" min="0" x-model="bb" placeholder=""
                                     class="w-full px-2.5 py-1.5 text-center font-mono font-bold text-sm bg-surface-bright border border-outline rounded focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none" />
-                                @error('formData.' . $santri->id . '.berat_badan')
+                                @error('form.formData.' . $santri->id . '.berat_badan')
                                     <p class="text-[10px] text-rose-600 font-medium mt-0.5">{{ $message }}</p>
                                 @enderror
                             </td>

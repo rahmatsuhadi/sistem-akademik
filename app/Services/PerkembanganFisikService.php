@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\AuditAction;
 use App\Models\Kelas;
 use App\Models\PerkembanganFisik;
 use Illuminate\Support\Collection;
@@ -9,11 +10,17 @@ use Illuminate\Support\Collection;
 class PerkembanganFisikService
 {
     public const MIN_TB = 30;
+
     public const MAX_TB = 200;
+
     public const MIN_BB = 1;
+
     public const MAX_BB = 200;
+
     public const MAX_BMI_CAP = 999.99;
+
     public const BMI_GIZI_KURANG_LIMIT = 18.5;
+
     public const BMI_NORMAL_LIMIT = 25.0;
 
     public function getExistingRecords(Collection|array $santriIds, int $bulan, int $tahun): Collection
@@ -28,6 +35,11 @@ class PerkembanganFisikService
 
     public function saveBulk(Kelas $kelas, int $bulan, int $tahun, array $formData): int
     {
+        $santriIds = array_keys($formData);
+        $existingRecords = $this->getExistingRecords($santriIds, $bulan, $tahun);
+        $isCreate = $existingRecords->isEmpty();
+        $updatedCount = 0;
+
         $records = [];
         $now = now();
 
@@ -56,12 +68,27 @@ class PerkembanganFisikService
                 }
             }
 
+            $tinggiBadanVal = $tb ?: null;
+            $beratBadanVal = $bb ?: null;
+
+            if (! $isCreate) {
+                $existing = $existingRecords->get($santriId);
+                if (! $existing ||
+                    $existing->tinggi_badan !== $tinggiBadanVal ||
+                    $existing->berat_badan !== $beratBadanVal ||
+                    $existing->bmi !== $bmi ||
+                    $existing->status_gizi !== $statusGizi
+                ) {
+                    $updatedCount++;
+                }
+            }
+
             $records[] = [
                 'santri_id' => $santriId,
                 'bulan' => $bulan,
                 'tahun' => $tahun,
-                'tinggi_badan' => $tb ?: null,
-                'berat_badan' => $bb ?: null,
+                'tinggi_badan' => $tinggiBadanVal,
+                'berat_badan' => $beratBadanVal,
                 'bmi' => $bmi,
                 'status_gizi' => $statusGizi,
                 'created_at' => $now,
@@ -69,25 +96,44 @@ class PerkembanganFisikService
             ];
         }
 
-        if (!empty($records)) {
+        if (! $isCreate && $updatedCount === 0) {
+            return 0;
+        }
+
+        if (! empty($records)) {
             PerkembanganFisik::upsert(
                 $records,
                 ['santri_id', 'bulan', 'tahun'],
                 ['tinggi_badan', 'berat_badan', 'bmi', 'status_gizi', 'updated_at']
             );
 
-            auditLog(
-                $kelas,
-                \App\Enums\AuditAction::BULK_UPDATE,
-                "Mencatat/Update perkembangan fisik massal",
-                [
-                    'module' => 'perkembangan_fisik_bulk',
-                    'count' => count($records),
-                    'bulan' => $bulan,
-                    'tahun' => $tahun,
-                    'jumlah_santri_diupdate' => count($records)
-                ]
-            );
+            $total = count($records);
+
+            if ($isCreate) {
+                auditLog(
+                    $kelas,
+                    AuditAction::BULK_CREATE,
+                    "Perkembangan fisik Kelas {$kelas->nama} periode {$bulan}/{$tahun} tercatat ({$total} santri tercatat)",
+                    [
+                        'module' => 'perkembangan_fisik_bulk',
+                        'count' => $total,
+                        'bulan' => $bulan,
+                        'tahun' => $tahun,
+                    ]
+                );
+            } else {
+                auditLog(
+                    $kelas,
+                    AuditAction::BULK_UPDATE,
+                    "Memperbarui perkembangan fisik Kelas {$kelas->nama} periode {$bulan}/{$tahun} ({$updatedCount} santri diperbarui)",
+                    [
+                        'module' => 'perkembangan_fisik_bulk',
+                        'count' => $updatedCount,
+                        'bulan' => $bulan,
+                        'tahun' => $tahun,
+                    ]
+                );
+            }
         }
 
         return count($records);

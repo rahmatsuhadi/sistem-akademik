@@ -1,0 +1,26 @@
+
+
+
+yang kurang
+
+- di detail santri berikan list perkembangan fisik perbulannya 
+
+- audit log, tiap record (
+    - pencatatan perkembangan fisik, bulk() (create, update)
+    - mencatat prestasi (create, update, delete)
+    - mencatat pelanggrarn guru,santri (create, update, delete)
+    - presensi (create, update)
+)
+
+
+- rekap presensi per kelas danal excel (cvs) table
+- rekap presnsesi per siswa (rentang waktu)
+- rekap perkembangan fisik per kelas 
+- rekap perkembangan fisik per siswa (rentang waktu)
+- matikan dan nyalakan status siswa
+
+- Sistem semsteran
+- sistem ipndah kelas
+
+- dasrhboad guru belum
+

@@ -13,7 +13,7 @@
             <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-secondary"></span>
                 <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-secondary-dark font-mono">
-                    {{ config('app.school_name', 'SIAKAD Pesantren') }}
+                    {{ config('app.school_name', 'Sistem Akademik') }}
                 </span>
             </div>
             <h1 class="text-base sm:text-xl font-extrabold text-primary tracking-tight leading-tight">

@@ -186,7 +186,7 @@
                     <x-input-label for="email" value="Email (Akun Login Guru)" :required="!$isEdit" />
                     @if($isEdit)
                         <div class="px-3 py-2 bg-surface-dim border border-outline rounded-md text-sm text-on-surface-variant/70 cursor-not-allowed font-medium">
-                            {{ $form['email'] ?? '-' }}
+                            {{ $form->email ?? '-' }}
                         </div>
                         <p class="text-[11px] text-on-surface-variant/60 mt-1">Email login dikelola melalui menu pengaturan akun.</p>
                     @else

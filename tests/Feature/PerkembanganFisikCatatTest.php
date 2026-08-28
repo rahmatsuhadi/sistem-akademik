@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Livewire\PerkembanganFisik\CatatFisik;
 use App\Models\Kelas;
-use App\Models\PerkembanganFisik;
 use App\Models\Santri;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -78,10 +77,10 @@ class PerkembanganFisikCatatTest extends TestCase
             ->test(CatatFisik::class, ['kelas' => $kelas])
             ->set('bulan', 8)
             ->set('tahun', 2026)
-            ->set('formData.' . $santri1->id . '.tinggi_badan', 160)
-            ->set('formData.' . $santri1->id . '.berat_badan', 50)
-            ->set('formData.' . $santri2->id . '.tinggi_badan', 150)
-            ->set('formData.' . $santri2->id . '.berat_badan', 60)
+            ->set('form.formData.'.$santri1->id.'.tinggi_badan', 160)
+            ->set('form.formData.'.$santri1->id.'.berat_badan', 50)
+            ->set('form.formData.'.$santri2->id.'.tinggi_badan', 150)
+            ->set('form.formData.'.$santri2->id.'.berat_badan', 60)
             ->call('save')
             ->assertHasNoErrors();
 
@@ -110,8 +109,8 @@ class PerkembanganFisikCatatTest extends TestCase
             ->test(CatatFisik::class, ['kelas' => $kelas])
             ->set('bulan', 8)
             ->set('tahun', 2026)
-            ->set('formData.' . $santri1->id . '.tinggi_badan', 160)
-            ->set('formData.' . $santri1->id . '.berat_badan', 40)
+            ->set('form.formData.'.$santri1->id.'.tinggi_badan', 160)
+            ->set('form.formData.'.$santri1->id.'.berat_badan', 40)
             ->call('save')
             ->assertHasNoErrors();
 
@@ -157,10 +156,10 @@ class PerkembanganFisikCatatTest extends TestCase
 
         Livewire::actingAs($admin)
             ->test(CatatFisik::class, ['kelas' => $kelas])
-            ->set('formData.' . $santri1->id . '.tinggi_badan', 165)
-            ->set('formData.' . $santri1->id . '.berat_badan', 55)
+            ->set('form.formData.'.$santri1->id.'.tinggi_badan', 165)
+            ->set('form.formData.'.$santri1->id.'.berat_badan', 55)
             ->set('search', 'Budi')
-            ->assertSet('formData.' . $santri1->id . '.tinggi_badan', 165)
-            ->assertSet('formData.' . $santri1->id . '.berat_badan', 55);
+            ->assertSet('form.formData.'.$santri1->id.'.tinggi_badan', 165)
+            ->assertSet('form.formData.'.$santri1->id.'.berat_badan', 55);
     }
 }

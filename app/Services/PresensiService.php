@@ -2,12 +2,12 @@
 
 namespace App\Services;
 
+use App\Enums\AuditAction;
 use App\Models\Guru;
 use App\Models\Jadwal;
 use App\Models\Presensi;
 use App\Models\Santri;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\DB;
 
 class PresensiService
 {
@@ -117,6 +117,22 @@ class PresensiService
             return false;
         }
 
+        $existingStatuses = $this->getExistingStatuses($jadwalId, $tanggal);
+        $isCreate = empty($existingStatuses);
+        $updatedCount = 0;
+
+        if (! $isCreate) {
+            foreach ($presensiData as $santriId => $status) {
+                if (! isset($existingStatuses[$santriId]) || $existingStatuses[$santriId] !== $status) {
+                    $updatedCount++;
+                }
+            }
+
+            if ($updatedCount === 0) {
+                return true;
+            }
+        }
+
         $now = now();
         $rows = [];
 
@@ -140,21 +156,38 @@ class PresensiService
             ['status', 'guru_id', 'updated_by', 'updated_at']
         );
 
-        $jadwal = Jadwal::find($jadwalId);
+        $jadwal = Jadwal::with('kelases.kelas')->find($jadwalId);
         if ($jadwal) {
-            auditLog(
-                $jadwal,
-                \App\Enums\AuditAction::BULK_UPDATE,
-                'Mencatat/Update presensi massal',
-                [
-                    'module' => 'presensi_bulk',
-                    'count' => count($rows),
-                    'jadwal_id' => $jadwalId,
-                    'tanggal' => $tanggal,
-                    'guru_id' => $guruId,
-                    'jumlah_presensi_diupdate' => count($rows),
-                ]
-            );
+            $kelasNama = $jadwal->nama_kelas_formatted;
+            $total = count($presensiData);
+
+            if ($isCreate) {
+                auditLog(
+                    $jadwal,
+                    AuditAction::BULK_CREATE,
+                    "Presensi {$jadwal->mata_pelajaran} (Kelas {$kelasNama}) tanggal {$tanggal} tercatat ({$total} santri tercatat)",
+                    [
+                        'module' => 'presensi_bulk',
+                        'count' => $total,
+                        'jadwal_id' => $jadwalId,
+                        'tanggal' => $tanggal,
+                        'guru_id' => $guruId,
+                    ]
+                );
+            } else {
+                auditLog(
+                    $jadwal,
+                    AuditAction::BULK_UPDATE,
+                    "Memperbarui presensi {$jadwal->mata_pelajaran} (Kelas {$kelasNama}) tanggal {$tanggal} ({$updatedCount} santri diperbarui)",
+                    [
+                        'module' => 'presensi_bulk',
+                        'count' => $updatedCount,
+                        'jadwal_id' => $jadwalId,
+                        'tanggal' => $tanggal,
+                        'guru_id' => $guruId,
+                    ]
+                );
+            }
         }
 
         return true;

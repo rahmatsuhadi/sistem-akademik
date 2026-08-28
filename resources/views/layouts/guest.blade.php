@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'SIAKAD Pesantren') }} - {{ config('app.school_name', 'Pondok Pesantren Indah Permata') }}</title>
+        <title>{{ config('app.name', 'Sistem Akademik') }} - {{ config('app.school_name', 'Pondok Pesantren Indah Permata') }}</title>
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@
                         <x-application-logo />
                         <div class="flex flex-col min-w-0">
                             <h1 class="font-bold text-sm tracking-wider text-primary uppercase leading-none truncate">
-                                {{ config('app.name', 'SIAKAD Pesantren') }}
+                                {{ config('app.name', 'Sistem Akademik') }}
                             </h1>
                             <p class="text-xs text-secondary-dark tracking-wide truncate mt-0.5 font-medium">
                                 {{ config('app.school_name', 'Pondok Pesantren Indah Permata') }}

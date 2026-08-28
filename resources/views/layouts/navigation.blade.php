@@ -141,14 +141,15 @@
                     </a>
                 @endif
 
-                @if (auth()->user()->isGuru())
+                @if (auth()->user()->isAdmin() || auth()->user()->isGuru())
                     <!-- Presensi Santri -->
                     <a href="{{ route('presensi.index') }}" wire:navigate
-                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-sm font-medium transition-colors duration-150 {{ request()->routeIs('presensi.index') || request()->routeIs('presensi.input') ? 'bg-secondary text-primary-dark font-semibold shadow-xs' : 'text-surface-dim hover:bg-primary-container/60 hover:text-white' }}">
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-sm font-medium transition-colors duration-150 {{ request()->routeIs('presensi.*') ? 'bg-secondary text-primary-dark font-semibold shadow-xs' : 'text-surface-dim hover:bg-primary-container/60 hover:text-white' }}">
                         <x-heroicon-o-check-circle class="w-5 h-5  text-on-primary-container" />
                         <span>Presensi Santri</span>
                     </a>
                 @endif
+
             </div>
         </div>
 
@@ -174,7 +175,7 @@
                     </a>
 
                     <!-- Rekap Presensi -->
-                    <a href="{{ route('presensi.rekap') }}" wire:navigate
+                    <a href="#" wire:navigate
                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-sm font-medium transition-colors duration-150 {{ request()->routeIs('presensi.rekap') ? 'bg-secondary text-primary-dark font-semibold shadow-xs' : 'text-surface-dim hover:bg-primary-container/60 hover:text-white' }}">
                         <x-heroicon-o-chart-bar class="w-5 h-5 " />
                         <span>Rekap Presensi</span>
