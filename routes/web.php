@@ -6,9 +6,6 @@ use App\Livewire\Guru\GuruForm;
 use App\Livewire\Guru\GuruTable;
 use App\Livewire\Kelas\KelasForm;
 use App\Livewire\Kelas\KelasTable;
-use App\Livewire\Presensi\PresensiForm;
-use App\Livewire\Presensi\PresensiIndex;
-use App\Livewire\Presensi\PresensiRekap;
 use App\Livewire\Santri\SantriForm;
 use App\Livewire\Santri\SantriTable;
 use Illuminate\Support\Facades\Route;
@@ -71,17 +68,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Audit Log
         Route::get('/audit-log', \App\Livewire\AuditLog\AuditLogTable::class)->name('audit-log.index');
-
-        // Rekap Presensi (Admin only)
-        Route::get('/presensi/rekap', PresensiRekap::class)->name('presensi.rekap');
     });
 
     // === Guru + Admin routes ===
     Route::middleware('role:admin,guru')->group(function () {
-        // Modul Presensi (Open System)
-        Route::get('/presensi', PresensiIndex::class)->name('presensi.index');
-        Route::get('/presensi/input/{jadwalId}', PresensiForm::class)->name('presensi.input');
+        Route::get('/presensi', \App\Livewire\Presensi\PresensiJadwalTable::class)->name('presensi.index');
+        Route::get('/presensi/{jadwalId}/input', \App\Livewire\Presensi\PresensiForm::class)->name('presensi.input');
     });
+
+
 });
 
 require __DIR__.'/auth.php';

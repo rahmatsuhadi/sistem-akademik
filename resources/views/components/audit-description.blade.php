@@ -13,6 +13,12 @@
         $namaBulan = \App\Helpers\DateHelper::DAFTAR_BULAN[$bulanAngka] ?? $bulanAngka;
     @endphp
     <span>Mencatat perkembangan <strong>{{ $count }}</strong> anak pada bulan <strong>{{ $namaBulan }}</strong>, tahun <strong>{{ $tahun }}</strong></span>
+@elseif($module === 'presensi_bulk')
+    @php
+        $count = $properties['count'] ?? $properties['jumlah_presensi_diupdate'] ?? 0;
+        $tglFormatted = isset($properties['tanggal']) ? \Carbon\Carbon::parse($properties['tanggal'])->translatedFormat('d F Y') : '-';
+    @endphp
+    <span>Mencatat presensi <strong>{{ $count }}</strong> santri pada tanggal <strong>{{ $tglFormatted }}</strong></span>
 @elseif($module === 'prestasi_create')
     <span>Menambahkan prestasi <strong>"{{ $properties['prestasi'] ?? '-' }}"</strong> untuk santri <strong>{{ $properties['santri_nama'] ?? '-' }}</strong></span>
 @elseif($module === 'prestasi_update')

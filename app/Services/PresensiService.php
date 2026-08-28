@@ -117,38 +117,47 @@ class PresensiService
             return false;
         }
 
-        return DB::transaction(function () use ($jadwalId, $tanggal, $guruId, $presensiData, $userId) {
-            $now = now();
+        $now = now();
+        $rows = [];
 
-            foreach ($presensiData as $santriId => $status) {
-                $existing = Presensi::query()
-                    ->where('santri_id', (int) $santriId)
-                    ->where('jadwal_id', $jadwalId)
-                    ->where('tanggal', $tanggal)
-                    ->first();
+        foreach ($presensiData as $santriId => $status) {
+            $rows[] = [
+                'santri_id' => (int) $santriId,
+                'jadwal_id' => $jadwalId,
+                'guru_id' => $guruId,
+                'tanggal' => $tanggal,
+                'status' => $status,
+                'created_by' => $userId,
+                'updated_by' => $userId,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
+        }
 
-                if ($existing) {
-                    $existing->forceFill([
-                        'status' => $status,
-                        'guru_id' => $guruId,
-                        'updated_by' => $userId,
-                        'updated_at' => $now,
-                    ])->save();
-                } else {
-                    Presensi::create([
-                        'santri_id' => (int) $santriId,
-                        'jadwal_id' => $jadwalId,
-                        'guru_id' => $guruId,
-                        'tanggal' => $tanggal,
-                        'status' => $status,
-                        'created_by' => $userId,
-                        'updated_by' => $userId,
-                    ]);
-                }
-            }
+        Presensi::upsert(
+            $rows,
+            ['santri_id', 'jadwal_id', 'tanggal'],
+            ['status', 'guru_id', 'updated_by', 'updated_at']
+        );
 
-            return true;
-        });
+        $jadwal = Jadwal::find($jadwalId);
+        if ($jadwal) {
+            auditLog(
+                $jadwal,
+                \App\Enums\AuditAction::BULK_UPDATE,
+                'Mencatat/Update presensi massal',
+                [
+                    'module' => 'presensi_bulk',
+                    'count' => count($rows),
+                    'jadwal_id' => $jadwalId,
+                    'tanggal' => $tanggal,
+                    'guru_id' => $guruId,
+                    'jumlah_presensi_diupdate' => count($rows),
+                ]
+            );
+        }
+
+        return true;
     }
 
     /**

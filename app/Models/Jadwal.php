@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Jadwal extends Model
 {
@@ -38,18 +39,52 @@ class Jadwal extends Model
         return $this->hasMany(JadwalKelas::class, 'jadwal_id');
     }
 
+    public function kelasList(): BelongsToMany
+    {
+        return $this->belongsToMany(Kelas::class, 'jadwal_kelas', 'jadwal_id', 'kelas_id');
+    }
+
     public function getNamaKelasFormattedAttribute(): string
     {
         if ($this->relationLoaded('kelases')) {
             return $this->kelases->map(fn($jk) => $jk->kelas?->nama)->filter()->implode('-');
         }
 
-        return $this->kelases()->with('kelas')->get()->map(fn($jk) => $jk->kelas?->nama)->filter()->implode('-');
+        if ($this->relationLoaded('kelasList')) {
+            return $this->kelasList->pluck('nama')->filter()->implode('-');
+        }
+
+        return $this->kelases->map(fn($jk) => $jk->kelas?->nama)->filter()->implode('-');
     }
 
     public function getPengajarFormattedAttribute(): string
     {
         return $this->guru?->nama ?? $this->pengajar_label ?? '-';
+    }
+
+    public function getStatusWaktuAttribute(): string
+    {
+        if (!$this->relationLoaded('kbm') && $this->kbm_id) {
+            $this->load('kbm');
+        }
+
+        if (!$this->kbm || !$this->kbm->jam_mulai || !$this->kbm->jam_selesai) {
+            return 'AKAN DATANG';
+        }
+
+        $now = now()->format('H:i:s');
+        $start = substr($this->kbm->jam_mulai, 0, 8);
+        $end = substr($this->kbm->jam_selesai, 0, 8);
+
+        if ($now < $start) {
+            return 'AKAN DATANG';
+        }
+
+        if ($now >= $start && $now <= $end) {
+            return 'SEDANG BERLANGSUNG';
+        }
+
+        return 'SELESAI';
     }
 
     public function scopeHari(Builder $query, ?string $hari): Builder

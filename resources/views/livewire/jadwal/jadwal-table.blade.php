@@ -124,9 +124,22 @@
                             <!-- Mata Pelajaran -->
                             <td class="py-3.5 px-4 whitespace-nowrap">
                                 @if ($jadwal && $jadwal->mata_pelajaran)
-                                    <span class="font-bold text-primary text-sm">
-                                        {{ $jadwal->mata_pelajaran }}
-                                    </span>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-bold text-primary text-sm">
+                                            {{ $jadwal->mata_pelajaran }}
+                                        </span>
+                                        @php
+                                            $status = $jadwal->status_waktu;
+                                            $badgeColor = match($status) {
+                                                'SEDANG BERLANGSUNG' => 'bg-emerald-100 text-emerald-800 border-emerald-300',
+                                                'SELESAI' => 'bg-gray-100 text-gray-700 border-gray-300',
+                                                default => 'bg-blue-100 text-blue-800 border-blue-300',
+                                            };
+                                        @endphp
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-extrabold tracking-wider border {{ $badgeColor }}">
+                                            {{ $status }}
+                                        </span>
+                                    </div>
                                 @else
                                     <span class="text-on-surface-variant/50 text-xs italic">- Kosong -</span>
                                 @endif
