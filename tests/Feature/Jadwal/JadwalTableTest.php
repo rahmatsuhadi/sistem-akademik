@@ -216,4 +216,23 @@ class JadwalTableTest extends TestCase
 
         $this->assertDatabaseMissing('jadwal', ['id' => $jadwal->id]);
     }
+
+    public function test_jadwal_table_displays_status_waktu()
+    {
+        \Carbon\Carbon::setTestNow(\Carbon\Carbon::createFromTime(7, 15, 0));
+
+        $user = User::factory()->create(['role' => 'admin']);
+        $kelas = Kelas::create(['nama' => 'Kelas 7A']);
+        $kbm = Kbm::create(['nama' => 'Jam ke-1', 'jam_mulai' => '07:00:00', 'jam_selesai' => '07:40:00']);
+
+        $jadwal = Jadwal::create(['hari' => 'Senin', 'kbm_id' => $kbm->id, 'mata_pelajaran' => 'Nahwu']);
+        JadwalKelas::create(['jadwal_id' => $jadwal->id, 'kelas_id' => $kelas->id]);
+
+        Livewire::actingAs($user)
+            ->test(JadwalTable::class, ['selectedKelasId' => $kelas->id])
+            ->assertSee('SEDANG BERLANGSUNG');
+
+        \Carbon\Carbon::setTestNow();
+    }
 }
+
