@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Jadwal;
 use App\Models\JadwalKelas;
+use App\Models\Kbm;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
@@ -32,7 +33,7 @@ class JadwalService
     }
 
     /**
-     * Hitung jumlah slot terisi 
+     * Hitung jumlah slot terisi
      */
     public function countFiltered(array $filters = []): int
     {
@@ -45,7 +46,7 @@ class JadwalService
     }
 
     /**
-     * Ambil seluruh jadwal by hari 
+     * Ambil seluruh jadwal by hari
      */
     public function getByHari(string $hari, ?int $kelasId = null, ?string $search = null): Collection
     {
@@ -60,9 +61,9 @@ class JadwalService
     /**
      * Ambil semua KBM beserta jadwalnya (jika ada) untuk hari & kelas tertentu.
      */
-    public function getMatrixByHari(string $hari, ?int $kelasId = null, ?string $search = null): \Illuminate\Database\Eloquent\Collection
+    public function getMatrixByHari(string $hari, ?int $kelasId = null, ?string $search = null): Collection
     {
-        return \App\Models\Kbm::query()
+        return Kbm::query()
             ->search($search)
             ->with(['jadwals' => function ($q) use ($hari, $kelasId, $search) {
                 $q->with(['guru', 'kelases.kelas'])
@@ -93,9 +94,9 @@ class JadwalService
     }
 
     /**
-     * Simpan jadwal baru 
-     * @param array $data
-     * @param array<int> $kelases Array of kelas_id
+     * Simpan jadwal baru
+     *
+     * @param  array<int>  $kelases  Array of kelas_id
      */
     public function create(array $data, array $kelases): Jadwal
     {
@@ -103,7 +104,7 @@ class JadwalService
             $jadwal = Jadwal::create($data);
 
             $cleanKelasIds = array_filter(array_map('intval', $kelases));
-            if (!empty($cleanKelasIds)) {
+            if (! empty($cleanKelasIds)) {
                 $now = now();
                 $insertData = array_map(fn ($kId) => [
                     'jadwal_id' => $jadwal->id,
@@ -131,7 +132,7 @@ class JadwalService
             $jadwal->kelases()->delete();
 
             $cleanKelasIds = array_filter(array_map('intval', $kelases));
-            if (!empty($cleanKelasIds)) {
+            if (! empty($cleanKelasIds)) {
                 $now = now();
                 $insertData = array_map(fn ($kId) => [
                     'jadwal_id' => $jadwal->id,
@@ -195,6 +196,7 @@ class JadwalService
 
         return DB::transaction(function () use ($jadwal) {
             $jadwal->kelases()->delete();
+
             return (bool) $jadwal->delete();
         });
     }

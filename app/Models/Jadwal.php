@@ -6,8 +6,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Jadwal extends Model
 {
@@ -22,7 +22,13 @@ class Jadwal extends Model
         'buku',
         'guru_id',
         'pengajar_label',
+        'tahun_ajaran_id',
     ];
+
+    public function tahunAjaran(): BelongsTo
+    {
+        return $this->belongsTo(TahunAjaran::class);
+    }
 
     public function guru(): BelongsTo
     {
@@ -47,14 +53,14 @@ class Jadwal extends Model
     public function getNamaKelasFormattedAttribute(): string
     {
         if ($this->relationLoaded('kelases')) {
-            return $this->kelases->map(fn($jk) => $jk->kelas?->nama)->filter()->implode('-');
+            return $this->kelases->map(fn ($jk) => $jk->kelas?->nama)->filter()->implode('-');
         }
 
         if ($this->relationLoaded('kelasList')) {
             return $this->kelasList->pluck('nama')->filter()->implode('-');
         }
 
-        return $this->kelases->map(fn($jk) => $jk->kelas?->nama)->filter()->implode('-');
+        return $this->kelases->map(fn ($jk) => $jk->kelas?->nama)->filter()->implode('-');
     }
 
     public function getPengajarFormattedAttribute(): string
@@ -64,11 +70,11 @@ class Jadwal extends Model
 
     public function getStatusWaktuAttribute(): string
     {
-        if (!$this->relationLoaded('kbm') && $this->kbm_id) {
+        if (! $this->relationLoaded('kbm') && $this->kbm_id) {
             $this->load('kbm');
         }
 
-        if (!$this->kbm || !$this->kbm->jam_mulai || !$this->kbm->jam_selesai) {
+        if (! $this->kbm || ! $this->kbm->jam_mulai || ! $this->kbm->jam_selesai) {
             return 'AKAN DATANG';
         }
 
@@ -94,13 +100,15 @@ class Jadwal extends Model
 
     public function scopeForKbm(Builder $query, int|string|null $kbmId): Builder
     {
-        $id = !empty($kbmId) ? (int) $kbmId : null;
+        $id = ! empty($kbmId) ? (int) $kbmId : null;
+
         return $query->when($id, fn (Builder $q) => $q->where('kbm_id', $id));
     }
 
     public function scopeForKelas(Builder $query, int|string|null $kelasId): Builder
     {
-        $id = !empty($kelasId) ? (int) $kelasId : null;
+        $id = ! empty($kelasId) ? (int) $kelasId : null;
+
         return $query->when($id, function (Builder $q) use ($id) {
             $q->whereHas('kelases', fn (Builder $sub) => $sub->where('kelas_id', $id));
         });
@@ -108,7 +116,8 @@ class Jadwal extends Model
 
     public function scopeForGuru(Builder $query, int|string|null $guruId): Builder
     {
-        $id = !empty($guruId) ? (int) $guruId : null;
+        $id = ! empty($guruId) ? (int) $guruId : null;
+
         return $query->when($id, fn (Builder $q) => $q->where('guru_id', $id));
     }
 

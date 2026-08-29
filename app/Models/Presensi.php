@@ -23,7 +23,13 @@ class Presensi extends Model
         'created_by',
         'updated_by',
         'deleted_by',
+        'tahun_ajaran_id',
     ];
+
+    public function tahunAjaran(): BelongsTo
+    {
+        return $this->belongsTo(TahunAjaran::class);
+    }
 
     protected function casts(): array
     {

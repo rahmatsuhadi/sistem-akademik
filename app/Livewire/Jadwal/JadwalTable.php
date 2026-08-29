@@ -26,14 +26,23 @@ class JadwalTable extends Component
 
     // Modal state
     public bool $showModal = false;
+
     public ?int $editingJadwalId = null;
+
     public string $formHari = 'Senin';
+
     public ?int $formKbmId = null;
+
     public string $formMataPelajaran = '';
+
     public string $formBuku = '';
+
     public string $pengajarType = 'guru'; // 'guru' or 'text'
+
     public ?int $formGuruId = null;
+
     public string $formPengajarLabel = '';
+
     public array $formKelasIds = [];
 
     protected array $validationAttributes = [
@@ -113,7 +122,7 @@ class JadwalTable extends Component
     {
         $this->resetValidation();
         $jadwal = Jadwal::with('kelases')->find($jadwalId);
-        if (!$jadwal) {
+        if (! $jadwal) {
             return;
         }
 
@@ -122,7 +131,7 @@ class JadwalTable extends Component
         $this->formKbmId = $jadwal->kbm_id;
         $this->formMataPelajaran = $jadwal->mata_pelajaran;
         $this->formBuku = $jadwal->buku ?? '';
-        
+
         if ($jadwal->guru_id) {
             $this->pengajarType = 'guru';
             $this->formGuruId = $jadwal->guru_id;
