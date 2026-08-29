@@ -11,8 +11,11 @@ class PrestasiFormObject extends Form
     public ?int $prestasiId = null;
 
     public string $santri_id = '';
+
     public string $tanggal = '';
+
     public string $prestasi = '';
+
     public string $keterangan = '';
 
     public function setPrestasi(PrestasiSantri $prestasi): void
@@ -48,6 +51,7 @@ class PrestasiFormObject extends Form
     {
         $data = $this->all();
         unset($data['prestasiId']);
+
         return $data;
     }
 }

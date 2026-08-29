@@ -11,15 +11,25 @@ class GuruFormObject extends Form
     public ?int $guruId = null;
 
     public ?string $nip = '';
+
     public string $nama = '';
+
     public string $email = '';
+
     public string $tempat_lahir = '';
+
     public string $tanggal_lahir = '';
+
     public string $alamat = '';
+
     public string $kontak = '';
+
     public string $pendidikan = '';
+
     public string $status_kepegawaian = '';
+
     public string $status_pernikahan = '';
+
     public string $bagian = '';
 
     public function setGuru(Guru $guru): void
@@ -87,6 +97,7 @@ class GuruFormObject extends Form
             $data['nip'] = null;
         }
         unset($data['guruId']);
+
         return $data;
     }
 }

@@ -2,7 +2,6 @@
 
 namespace App\Livewire\Presensi;
 
-use App\Models\Guru;
 use App\Models\Jadwal;
 use App\Models\Kelas;
 use App\Services\JadwalService;
@@ -35,7 +34,7 @@ class PresensiJadwalTable extends Component
         ];
 
         $today = Carbon::now()->format('l');
-        if (isset($dayMap[$today]) && !request()->has('activeHari')) {
+        if (isset($dayMap[$today]) && ! request()->has('activeHari')) {
             $this->activeHari = $dayMap[$today];
         }
     }

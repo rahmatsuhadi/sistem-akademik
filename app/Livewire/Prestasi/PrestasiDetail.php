@@ -11,6 +11,7 @@ class PrestasiDetail extends Component
     private PrestasiSantriService $prestasiService;
 
     public int $prestasiId;
+
     public ?PrestasiSantri $prestasi = null;
 
     public function boot(PrestasiSantriService $service): void

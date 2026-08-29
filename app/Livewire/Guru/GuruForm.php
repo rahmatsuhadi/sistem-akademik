@@ -17,13 +17,15 @@ class GuruForm extends Component
 
     public bool $isEdit = false;
 
-    public float $cropRatio = 3/4; // 1:1 default ratio
+    public float $cropRatio = 3 / 4; // 1:1 default ratio
 
     // Konfigurasi file upload
     public int $maxFileSize = 2048; // dalam kilobyte (2MB)
+
     public array $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp'];
 
     public $fotoUpload; // untuk menampung file upload baru
+
     public ?string $fotoLama = null; // untuk menampilkan foto existing
 
     public array $statusKepegawaianOptions = [];
@@ -46,7 +48,7 @@ class GuruForm extends Component
 
         if ($id) {
             $guru = $this->guruService->find($id);
-            if (!$guru) {
+            if (! $guru) {
                 abort(404);
             }
             $this->form->setGuru($guru);

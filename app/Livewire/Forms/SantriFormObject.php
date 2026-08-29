@@ -12,14 +12,23 @@ class SantriFormObject extends Form
     public ?int $santriId = null;
 
     public ?string $nis = '';
+
     public string $nama = '';
+
     public string $tempat_lahir = '';
+
     public string $tanggal_lahir = '';
+
     public string $alamat = '';
+
     public ?string $nama_orang_tua = '';
+
     public ?string $nomor_telepon = '';
+
     public string $kelas_id = '';
+
     public string $kelas_umum = '';
+
     public string $satuan_pendidikan = '';
 
     public function setSantri(Santri $santri): void
@@ -80,6 +89,7 @@ class SantriFormObject extends Form
             $data['nis'] = null;
         }
         unset($data['santriId']);
+
         return $data;
     }
 }

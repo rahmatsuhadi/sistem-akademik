@@ -11,8 +11,11 @@ class PelanggaranSantriFormObject extends Form
     public ?int $pelanggaranId = null;
 
     public string $santri_id = '';
+
     public string $tanggal = '';
+
     public string $pelanggaran = '';
+
     public string $keterangan = '';
 
     public function setPelanggaran(PelanggaranSantri $pelanggaran): void
@@ -48,6 +51,7 @@ class PelanggaranSantriFormObject extends Form
     {
         $data = $this->all();
         unset($data['pelanggaranId']);
+
         return $data;
     }
 }

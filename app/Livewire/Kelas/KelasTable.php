@@ -24,9 +24,13 @@ class KelasTable extends Component
 
     // Modal Form Properties
     public bool $showFormModal = false;
+
     public bool $isEdit = false;
+
     public ?int $editingId = null;
+
     public string $nama = '';
+
     public ?int $wali_kelas_id = null;
 
     public function boot(KelasService $service): void
@@ -64,6 +68,7 @@ class KelasTable extends Component
 
         if (! $kelas) {
             session()->flash('error', 'Data kelas tidak ditemukan.');
+
             return;
         }
 
@@ -107,12 +112,14 @@ class KelasTable extends Component
         $kelas = $this->kelasService->find($id);
         if (! $kelas) {
             session()->flash('error', 'Data kelas tidak ditemukan.');
+
             return;
         }
 
         // Cek jika kelas masih memiliki santri aktif
         if ($kelas->santris()->count() > 0) {
             session()->flash('error', "Tidak dapat menghapus kelas '{$kelas->nama}' karena masih memiliki {$kelas->santris()->count()} santri.");
+
             return;
         }
 

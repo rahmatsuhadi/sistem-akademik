@@ -9,6 +9,7 @@ use Livewire\Component;
 class PelanggaranSantriDetail extends Component
 {
     public int $pelanggaranId;
+
     public ?PelanggaranSantri $pelanggaran = null;
 
     public function mount(PelanggaranSantriService $service, int $id): void

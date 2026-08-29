@@ -9,6 +9,7 @@ use Livewire\Component;
 class SantriDetail extends Component
 {
     public int $santriId;
+
     public ?Santri $santri = null;
 
     public function mount(SantriService $service, int $id): void

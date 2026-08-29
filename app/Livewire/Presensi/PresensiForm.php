@@ -3,8 +3,8 @@
 namespace App\Livewire\Presensi;
 
 use App\Models\Jadwal;
-use App\Models\Presensi;
 use App\Models\Santri;
+use App\Services\PresensiService;
 use Carbon\Carbon;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
@@ -21,7 +21,7 @@ class PresensiForm extends Component
 
     public string $tanggal = '';
 
-    public function mount(int $jadwalId, \App\Services\PresensiService $presensiService): void
+    public function mount(int $jadwalId, PresensiService $presensiService): void
     {
         $this->jadwalId = $jadwalId;
         $this->tanggal = Carbon::today()->toDateString();
@@ -41,7 +41,7 @@ class PresensiForm extends Component
         }
     }
 
-    public function save(\App\Services\PresensiService $presensiService): void
+    public function save(PresensiService $presensiService): void
     {
         $userId = auth()->id();
         abort_unless($userId, 401, 'Unauthenticated');
@@ -59,7 +59,6 @@ class PresensiForm extends Component
 
         session()->flash('message', 'Data presensi berhasil disimpan.');
     }
-
 
     #[Computed]
     public function jadwal()
