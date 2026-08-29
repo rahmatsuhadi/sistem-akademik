@@ -89,14 +89,14 @@ class SantriTable extends Component
         $totalSantri = Santri::count();
         $totalKelasKmi = count($this->kelasKmiOptions);
         $totalSatuan = count($this->satuanOptions);
-        
-        $santriLengkap = $totalSantri > 0 
+
+        $santriLengkap = $totalSantri > 0
             ? Santri::whereNotNull('nis')
                 ->whereNotNull('nama_orang_tua')
                 ->whereNotNull('nomor_telepon')
-                ->count() 
+                ->count()
             : 0;
-            
+
         $persentaseLengkap = $totalSantri > 0 ? round(($santriLengkap / $totalSantri) * 100) : 0;
 
         return view('livewire.santri.santri-table', [

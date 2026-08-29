@@ -58,7 +58,7 @@ class KelasService
     {
         return Kelas::create([
             'nama' => $data['nama'],
-            'wali_kelas_id' => !empty($data['wali_kelas_id']) ? $data['wali_kelas_id'] : null,
+            'wali_kelas_id' => ! empty($data['wali_kelas_id']) ? $data['wali_kelas_id'] : null,
         ]);
     }
 
@@ -74,7 +74,7 @@ class KelasService
 
         return $kelas->update([
             'nama' => $data['nama'],
-            'wali_kelas_id' => !empty($data['wali_kelas_id']) ? $data['wali_kelas_id'] : null,
+            'wali_kelas_id' => ! empty($data['wali_kelas_id']) ? $data['wali_kelas_id'] : null,
         ]);
     }
 

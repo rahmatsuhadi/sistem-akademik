@@ -38,11 +38,11 @@ class AuditLogTable extends Component
         $logs = Activity::query()
             ->with(['causer', 'subject'])
             ->when($this->search, function ($query) {
-                $query->where('description', 'like', '%' . $this->search . '%')
-                      ->orWhere('log_name', 'like', '%' . $this->search . '%')
-                      ->orWhereHasMorph('causer', '*', function ($q) {
-                          $q->where('name', 'like', '%' . $this->search . '%');
-                      });
+                $query->where('description', 'like', '%'.$this->search.'%')
+                    ->orWhere('log_name', 'like', '%'.$this->search.'%')
+                    ->orWhereHasMorph('causer', '*', function ($q) {
+                        $q->where('name', 'like', '%'.$this->search.'%');
+                    });
             })
             ->when($this->actionFilter, function ($query) {
                 $query->where('event', $this->actionFilter);

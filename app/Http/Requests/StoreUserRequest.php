@@ -19,7 +19,7 @@ class StoreUserRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', Password::defaults()],
-            'role' => ['required', 'in:' . implode(',', User::roles())],
+            'role' => ['required', 'in:'.implode(',', User::roles())],
         ];
     }
 }

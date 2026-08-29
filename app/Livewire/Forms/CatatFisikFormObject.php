@@ -31,8 +31,8 @@ class CatatFisikFormObject extends Form
     public function rules(): array
     {
         return [
-            'formData.*.tinggi_badan' => 'nullable|numeric|min:' . PerkembanganFisikService::MIN_TB . '|max:' . PerkembanganFisikService::MAX_TB,
-            'formData.*.berat_badan' => 'nullable|numeric|min:' . PerkembanganFisikService::MIN_BB . '|max:' . PerkembanganFisikService::MAX_BB,
+            'formData.*.tinggi_badan' => 'nullable|numeric|min:'.PerkembanganFisikService::MIN_TB.'|max:'.PerkembanganFisikService::MAX_TB,
+            'formData.*.berat_badan' => 'nullable|numeric|min:'.PerkembanganFisikService::MIN_BB.'|max:'.PerkembanganFisikService::MAX_BB,
         ];
     }
 
@@ -40,11 +40,11 @@ class CatatFisikFormObject extends Form
     {
         return [
             'formData.*.tinggi_badan.numeric' => 'Tinggi badan harus angka.',
-            'formData.*.tinggi_badan.min' => 'Min ' . PerkembanganFisikService::MIN_TB . ' cm.',
-            'formData.*.tinggi_badan.max' => 'Maks ' . PerkembanganFisikService::MAX_TB . ' cm.',
+            'formData.*.tinggi_badan.min' => 'Min '.PerkembanganFisikService::MIN_TB.' cm.',
+            'formData.*.tinggi_badan.max' => 'Maks '.PerkembanganFisikService::MAX_TB.' cm.',
             'formData.*.berat_badan.numeric' => 'Berat badan harus angka.',
-            'formData.*.berat_badan.min' => 'Min ' . PerkembanganFisikService::MIN_BB . ' kg.',
-            'formData.*.berat_badan.max' => 'Maks ' . PerkembanganFisikService::MAX_BB . ' kg.',
+            'formData.*.berat_badan.min' => 'Min '.PerkembanganFisikService::MIN_BB.' kg.',
+            'formData.*.berat_badan.max' => 'Maks '.PerkembanganFisikService::MAX_BB.' kg.',
         ];
     }
 }

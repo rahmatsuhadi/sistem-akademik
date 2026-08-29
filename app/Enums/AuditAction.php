@@ -51,14 +51,14 @@ enum AuditAction: string
             return [
                 'label' => $action->label(),
                 'class' => $action->badgeClass(),
-                'icon'  => $action->icon(),
+                'icon' => $action->icon(),
             ];
         }
 
         return [
             'label' => $event ? ucfirst($event) : 'Aktivitas',
             'class' => 'bg-slate-50 text-slate-700 border-slate-200',
-            'icon'  => 'heroicon-o-clipboard-document-list',
+            'icon' => 'heroicon-o-clipboard-document-list',
         ];
     }
 }

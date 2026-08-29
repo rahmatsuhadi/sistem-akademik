@@ -35,7 +35,7 @@ class SantriService
      */
     public function all(array $filters = [], int $perPage = 10): LengthAwarePaginator
     {
-        $kelasId = !empty($filters['kelas_id']) ? (int) $filters['kelas_id'] : null;
+        $kelasId = ! empty($filters['kelas_id']) ? (int) $filters['kelas_id'] : null;
 
         return Santri::query()
             ->with('kelas')
@@ -61,7 +61,7 @@ class SantriService
     public function create(array $data, $foto = null): Santri
     {
         if ($foto) {
-            $filename = Str::slug($data['nama']) . '-' . time();
+            $filename = Str::slug($data['nama']).'-'.time();
             $data['foto'] = $this->fileUploadService->upload($foto, 'santris', null, $filename);
         }
 
@@ -79,7 +79,7 @@ class SantriService
         }
 
         if ($foto) {
-            $filename = Str::slug($data['nama']) . '-' . time();
+            $filename = Str::slug($data['nama']).'-'.time();
             $data['foto'] = $this->fileUploadService->upload($foto, 'santris', $santri->foto, $filename);
         }
 
