@@ -20,6 +20,7 @@ class User extends Authenticatable
      * Role constants.
      */
     public const ROLE_ADMIN = 'admin';
+
     public const ROLE_GURU = 'guru';
 
     /**

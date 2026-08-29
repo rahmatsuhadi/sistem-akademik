@@ -24,11 +24,11 @@ class PrestasiDokumenController extends Controller
 
         // Cek file pada disk local (private)
         if (! Storage::disk('local')->exists($filePath)) {
-                abort(404, 'File dokumen tidak ditemukan pada penyimpanan server.');
+            abort(404, 'File dokumen tidak ditemukan pada penyimpanan server.');
         }
 
-        $fullPath = Storage::disk("local")->path($filePath);
-        $mimeType = Storage::disk("local")->mimeType($filePath) ?: 'application/octet-stream';
+        $fullPath = Storage::disk('local')->path($filePath);
+        $mimeType = Storage::disk('local')->mimeType($filePath) ?: 'application/octet-stream';
         $download = $request->boolean('download');
 
         $headers = [

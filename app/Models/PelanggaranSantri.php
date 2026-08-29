@@ -6,12 +6,12 @@ use App\Traits\Blameable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 class PelanggaranSantri extends Model
 {
-    use HasFactory, SoftDeletes, Blameable;
+    use Blameable, HasFactory, SoftDeletes;
 
     protected $table = 'pelanggaran_santri';
 

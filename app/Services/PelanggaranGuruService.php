@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\AuditAction;
 use App\Models\PelanggaranGuru;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Str;
@@ -57,7 +58,7 @@ class PelanggaranGuruService
     public function create(array $data, $dokumenFile = null): PelanggaranGuru
     {
         if ($dokumenFile) {
-            $filename = 'pelanggaran-guru-' . Str::slug($data['pelanggaran'] ?? 'dokumen') . '-' . time();
+            $filename = 'pelanggaran-guru-'.Str::slug($data['pelanggaran'] ?? 'dokumen').'-'.time();
             $data['dokumen_file'] = $this->fileUploadService->upload($dokumenFile, 'pelanggaran-guru', null, $filename, 'local');
         }
 
@@ -66,8 +67,8 @@ class PelanggaranGuruService
 
         auditLog(
             $pelanggaran,
-            \App\Enums\AuditAction::CREATE,
-            "Menambah data pelanggaran guru",
+            AuditAction::CREATE,
+            'Menambah data pelanggaran guru',
             [
                 'module' => 'pelanggaran_guru_create',
                 'guru_nama' => $pelanggaran->guru?->nama,
@@ -90,7 +91,7 @@ class PelanggaranGuruService
         }
 
         if ($dokumenFile) {
-            $filename = 'pelanggaran-guru-' . Str::slug($data['pelanggaran'] ?? 'dokumen') . '-' . time();
+            $filename = 'pelanggaran-guru-'.Str::slug($data['pelanggaran'] ?? 'dokumen').'-'.time();
             $data['dokumen_file'] = $this->fileUploadService->upload($dokumenFile, 'pelanggaran-guru', $pelanggaran->dokumen_file, $filename, 'local');
         }
 
@@ -100,8 +101,8 @@ class PelanggaranGuruService
             $pelanggaran->loadMissing('guru');
             auditLog(
                 $pelanggaran,
-                \App\Enums\AuditAction::UPDATE,
-                "Mengubah data pelanggaran guru",
+                AuditAction::UPDATE,
+                'Mengubah data pelanggaran guru',
                 [
                     'module' => 'pelanggaran_guru_update',
                     'guru_nama' => $pelanggaran->guru?->nama,
@@ -137,8 +138,8 @@ class PelanggaranGuruService
         if ($deleted) {
             auditLog(
                 $pelanggaran,
-                \App\Enums\AuditAction::DELETE,
-                "Menghapus data pelanggaran guru",
+                AuditAction::DELETE,
+                'Menghapus data pelanggaran guru',
                 [
                     'module' => 'pelanggaran_guru_delete',
                     'guru_nama' => $guruNama,

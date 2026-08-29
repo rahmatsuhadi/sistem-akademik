@@ -27,12 +27,11 @@ class DateHelper
     {
         return self::DAFTAR_BULAN;
     }
+
     /**
      * Hitung umur dari tanggal lahir.
      *
-     * @param string|DateTimeInterface|null $birthDate
-     * @param string|DateTimeInterface|null $atDate Tanggal patokan perhitungan (default: hari ini)
-     * @return int|null
+     * @param  string|DateTimeInterface|null  $atDate  Tanggal patokan perhitungan (default: hari ini)
      */
     public static function calculateAge(string|DateTimeInterface|null $birthDate, string|DateTimeInterface|null $atDate = null): ?int
     {
@@ -58,20 +57,13 @@ class DateHelper
     /**
      * Format umur menjadi string siap tampil (contoh: "15 tahun").
      *
-     * @param string|DateTimeInterface|null $birthDate
-     * @param string $suffix
-     * @param string $default
-     * @param string|DateTimeInterface|null $atDate
-     * @return string
+     * @param  string|DateTimeInterface|null  $birthDate
+     * @param  string  $suffix
+     * @param  string|DateTimeInterface|null  $atDate
      */
 
     /**
      * Format tanggal dengan locale translation (default Bahasa Indonesia).
-     *
-     * @param string|DateTimeInterface|null $date
-     * @param string $format
-     * @param string $default
-     * @return string
      */
     public static function formatDate(
         string|DateTimeInterface|null $date,

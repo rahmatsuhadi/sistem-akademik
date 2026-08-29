@@ -11,10 +11,7 @@ class FileUploadService
     /**
      * Handle the file upload.
      *
-     * @param UploadedFile|TemporaryUploadedFile $file
-     * @param string $directory
-     * @param string|null $oldFilePath
-     * @param string|null $filename
+     * @param  UploadedFile|TemporaryUploadedFile  $file
      * @return string The path to the stored file.
      */
     public function upload($file, string $directory = 'uploads', ?string $oldFilePath = null, ?string $filename = null, string $disk = 'public'): string
@@ -27,7 +24,8 @@ class FileUploadService
         // Simpan dengan nama custom jika diberikan
         if ($filename) {
             $extension = $file->getClientOriginalExtension();
-            return $file->storeAs($directory, $filename . '.' . $extension, $disk);
+
+            return $file->storeAs($directory, $filename.'.'.$extension, $disk);
         }
 
         // Simpan file baru di disk dengan nama random (default)
@@ -36,10 +34,6 @@ class FileUploadService
 
     /**
      * Hapus file dari storage.
-     *
-     * @param string $filePath
-     * @param string $disk
-     * @return bool
      */
     public function delete(string $filePath, string $disk = 'public'): bool
     {

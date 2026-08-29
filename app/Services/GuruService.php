@@ -4,9 +4,10 @@ namespace App\Services;
 
 use App\Models\Guru;
 use App\Models\User;
-use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class GuruService
 {
@@ -42,14 +43,14 @@ class GuruService
     {
         return Guru::query()
             ->with('user')
-            ->when(!empty($filters['search']), function ($query) use ($filters) {
-                $query->where(function($q) use ($filters) {
-                    $q->where('nama', 'like', '%' . $filters['search'] . '%')
-                      ->orWhere('nip', 'like', '%' . $filters['search'] . '%');
+            ->when(! empty($filters['search']), function ($query) use ($filters) {
+                $query->where(function ($q) use ($filters) {
+                    $q->where('nama', 'like', '%'.$filters['search'].'%')
+                        ->orWhere('nip', 'like', '%'.$filters['search'].'%');
                 });
             })
-            ->when(!empty($filters['bagian']), fn ($q) => $q->where('bagian', $filters['bagian']))
-            ->when(!empty($filters['status_kepegawaian']), fn ($q) => $q->where('status_kepegawaian', $filters['status_kepegawaian']))
+            ->when(! empty($filters['bagian']), fn ($q) => $q->where('bagian', $filters['bagian']))
+            ->when(! empty($filters['status_kepegawaian']), fn ($q) => $q->where('status_kepegawaian', $filters['status_kepegawaian']))
             ->latest()
             ->paginate(10);
     }
@@ -73,22 +74,22 @@ class GuruService
             $data['nip'] = null;
         }
 
-        if (!empty($data['nip']) && Guru::where('nip', $data['nip'])->exists()) {
-            throw \Illuminate\Validation\ValidationException::withMessages([
+        if (! empty($data['nip']) && Guru::where('nip', $data['nip'])->exists()) {
+            throw ValidationException::withMessages([
                 'form.nip' => 'NIP sudah terdaftar.',
             ]);
         }
 
         $email = null;
         if (empty($data['user_id'])) {
-            $email = !empty($data['email']) ? trim($data['email']) : null;
-            if (!$email) {
-                $baseEmail = !empty($data['nip']) ? $data['nip'] : Str::slug($data['nama']);
-                $email = $baseEmail . '@siakad.id';
+            $email = ! empty($data['email']) ? trim($data['email']) : null;
+            if (! $email) {
+                $baseEmail = ! empty($data['nip']) ? $data['nip'] : Str::slug($data['nama']);
+                $email = $baseEmail.'@siakad.id';
             }
 
             if (User::where('email', $email)->exists()) {
-                throw \Illuminate\Validation\ValidationException::withMessages([
+                throw ValidationException::withMessages([
                     'form.email' => 'Email sudah terdaftar.',
                 ]);
             }
@@ -96,9 +97,9 @@ class GuruService
 
         return DB::transaction(function () use ($data, $foto, $email) {
             if (empty($data['user_id'])) {
-                $password = !empty($data['password'])
+                $password = ! empty($data['password'])
                     ? $data['password']
-                    : (!empty($data['tanggal_lahir']) ? \Illuminate\Support\Carbon::parse($data['tanggal_lahir'])->format('dmY') : '2wsx1qaz');
+                    : (! empty($data['tanggal_lahir']) ? Carbon::parse($data['tanggal_lahir'])->format('dmY') : '2wsx1qaz');
 
                 $user = User::create([
                     'name' => $data['nama'],
@@ -112,7 +113,7 @@ class GuruService
             }
 
             if ($foto) {
-                $filename = Str::slug($data['nama']) . '-' . time();
+                $filename = Str::slug($data['nama']).'-'.time();
                 $data['foto'] = $this->fileUploadService->upload($foto, 'gurus', null, $filename);
             }
 
@@ -131,22 +132,22 @@ class GuruService
             $data['nip'] = null;
         }
 
-        if (!empty($data['nip']) && $data['nip'] !== $guru->nip && Guru::where('nip', $data['nip'])->exists()) {
-            throw \Illuminate\Validation\ValidationException::withMessages([
+        if (! empty($data['nip']) && $data['nip'] !== $guru->nip && Guru::where('nip', $data['nip'])->exists()) {
+            throw ValidationException::withMessages([
                 'form.nip' => 'NIP sudah terdaftar.',
             ]);
         }
 
-        $email = !empty($data['email']) ? trim($data['email']) : null;
+        $email = ! empty($data['email']) ? trim($data['email']) : null;
         if ($email && $guru->user && $email !== $guru->user->email && User::where('email', $email)->exists()) {
-            throw \Illuminate\Validation\ValidationException::withMessages([
+            throw ValidationException::withMessages([
                 'form.email' => 'Email sudah terdaftar.',
             ]);
         }
 
         return DB::transaction(function () use ($guru, $data, $foto, $email) {
             if ($foto) {
-                $filename = Str::slug($data['nama']) . '-' . time();
+                $filename = Str::slug($data['nama']).'-'.time();
                 $data['foto'] = $this->fileUploadService->upload($foto, 'gurus', $guru->foto, $filename);
             }
 
@@ -154,13 +155,13 @@ class GuruService
 
             if ($guru->user) {
                 $userUpdates = [];
-                if (!empty($data['nama'])) {
+                if (! empty($data['nama'])) {
                     $userUpdates['name'] = $data['nama'];
                 }
                 if ($email && $email !== $guru->user->email) {
                     $userUpdates['email'] = $email;
                 }
-                if (!empty($userUpdates)) {
+                if (! empty($userUpdates)) {
                     $guru->user->update($userUpdates);
                 }
             }

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\AuditAction;
 use App\Models\PelanggaranSantri;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Str;
@@ -57,7 +58,7 @@ class PelanggaranSantriService
     public function create(array $data, $dokumenFile = null): PelanggaranSantri
     {
         if ($dokumenFile) {
-            $filename = 'pelanggaran-santri-' . Str::slug($data['pelanggaran'] ?? 'dokumen') . '-' . time();
+            $filename = 'pelanggaran-santri-'.Str::slug($data['pelanggaran'] ?? 'dokumen').'-'.time();
             $data['dokumen_file'] = $this->fileUploadService->upload($dokumenFile, 'pelanggaran-santri', null, $filename, 'local');
         }
 
@@ -66,8 +67,8 @@ class PelanggaranSantriService
 
         auditLog(
             $pelanggaran,
-            \App\Enums\AuditAction::CREATE,
-            "Menambah data pelanggaran santri",
+            AuditAction::CREATE,
+            'Menambah data pelanggaran santri',
             [
                 'module' => 'pelanggaran_santri_create',
                 'santri_nama' => $pelanggaran->santri?->nama,
@@ -90,7 +91,7 @@ class PelanggaranSantriService
         }
 
         if ($dokumenFile) {
-            $filename = 'pelanggaran-santri-' . Str::slug($data['pelanggaran'] ?? 'dokumen') . '-' . time();
+            $filename = 'pelanggaran-santri-'.Str::slug($data['pelanggaran'] ?? 'dokumen').'-'.time();
             $data['dokumen_file'] = $this->fileUploadService->upload($dokumenFile, 'pelanggaran-santri', $pelanggaran->dokumen_file, $filename, 'local');
         }
 
@@ -100,8 +101,8 @@ class PelanggaranSantriService
             $pelanggaran->loadMissing('santri');
             auditLog(
                 $pelanggaran,
-                \App\Enums\AuditAction::UPDATE,
-                "Mengubah data pelanggaran santri",
+                AuditAction::UPDATE,
+                'Mengubah data pelanggaran santri',
                 [
                     'module' => 'pelanggaran_santri_update',
                     'santri_nama' => $pelanggaran->santri?->nama,
@@ -137,8 +138,8 @@ class PelanggaranSantriService
         if ($deleted) {
             auditLog(
                 $pelanggaran,
-                \App\Enums\AuditAction::DELETE,
-                "Menghapus data pelanggaran santri",
+                AuditAction::DELETE,
+                'Menghapus data pelanggaran santri',
                 [
                     'module' => 'pelanggaran_santri_delete',
                     'santri_nama' => $santriNama,

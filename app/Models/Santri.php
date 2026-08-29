@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
+use App\Helpers\DateHelper;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Casts\Attribute;
-use App\Helpers\DateHelper;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Santri extends Model
@@ -38,7 +38,7 @@ class Santri extends Model
         ];
     }
 
-public function kelas(): BelongsTo
+    public function kelas(): BelongsTo
     {
         return $this->belongsTo(Kelas::class, 'kelas_id');
     }
@@ -56,7 +56,8 @@ public function kelas(): BelongsTo
 
     public function scopeFilterKelasKmi(Builder $query, int|string|null $kelasId): Builder
     {
-        $id = !empty($kelasId) ? (int) $kelasId : null;
+        $id = ! empty($kelasId) ? (int) $kelasId : null;
+
         return $query->when($id, fn (Builder $q) => $q->where('kelas_id', $id));
     }
 

@@ -30,6 +30,7 @@ class KbmService
             ->get()
             ->mapWithKeys(function ($kbm) {
                 $label = "{$kbm->nama} ({$kbm->rentang_waktu})";
+
                 return [$kbm->id => $label];
             })
             ->toArray();

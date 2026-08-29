@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\AuditAction;
 use App\Models\PrestasiSantri;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Str;
@@ -57,7 +58,7 @@ class PrestasiSantriService
     public function create(array $data, $dokumenFile = null): PrestasiSantri
     {
         if ($dokumenFile) {
-            $filename = 'prestasi-' . Str::slug($data['prestasi'] ?? 'dokumen') . '-' . time();
+            $filename = 'prestasi-'.Str::slug($data['prestasi'] ?? 'dokumen').'-'.time();
             $data['dokumen_file'] = $this->fileUploadService->upload($dokumenFile, 'prestasi', null, $filename, 'local');
         }
 
@@ -66,8 +67,8 @@ class PrestasiSantriService
 
         auditLog(
             $prestasi,
-            \App\Enums\AuditAction::CREATE,
-            "Menambah data prestasi santri",
+            AuditAction::CREATE,
+            'Menambah data prestasi santri',
             [
                 'module' => 'prestasi_create',
                 'santri_nama' => $prestasi->santri?->nama,
@@ -90,7 +91,7 @@ class PrestasiSantriService
         }
 
         if ($dokumenFile) {
-            $filename = 'prestasi-' . Str::slug($data['prestasi'] ?? 'dokumen') . '-' . time();
+            $filename = 'prestasi-'.Str::slug($data['prestasi'] ?? 'dokumen').'-'.time();
             $data['dokumen_file'] = $this->fileUploadService->upload($dokumenFile, 'prestasi', $prestasi->dokumen_file, $filename, 'local');
         }
 
@@ -100,8 +101,8 @@ class PrestasiSantriService
             $prestasi->loadMissing('santri');
             auditLog(
                 $prestasi,
-                \App\Enums\AuditAction::UPDATE,
-                "Mengubah data prestasi santri",
+                AuditAction::UPDATE,
+                'Mengubah data prestasi santri',
                 [
                     'module' => 'prestasi_update',
                     'santri_nama' => $prestasi->santri?->nama,
@@ -137,8 +138,8 @@ class PrestasiSantriService
         if ($deleted) {
             auditLog(
                 $prestasi,
-                \App\Enums\AuditAction::DELETE,
-                "Menghapus data prestasi santri",
+                AuditAction::DELETE,
+                'Menghapus data prestasi santri',
                 [
                     'module' => 'prestasi_delete',
                     'santri_nama' => $santriNama,

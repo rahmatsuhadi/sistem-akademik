@@ -17,7 +17,6 @@ return [
 
     'school_name' => env('APP_SCHOOL_NAME', 'Pondok Pesantren Indah Permata'),
 
-
     /*
     |--------------------------------------------------------------------------
     | Application Environment

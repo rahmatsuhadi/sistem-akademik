@@ -19,7 +19,7 @@ class JadwalPolicy
 
         if ($user->isGuru()) {
             $guru = Guru::where('user_id', $user->id)->first();
-            if (!$guru) {
+            if (! $guru) {
                 return false;
             }
 
@@ -29,6 +29,7 @@ class JadwalPolicy
 
             // Check if guru is wali kelas
             $waliKelasIds = $jadwal->kelases->pluck('kelas.wali_kelas_id')->filter()->toArray();
+
             return in_array($guru->id, $waliKelasIds, true);
         }
 

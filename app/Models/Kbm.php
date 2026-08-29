@@ -3,10 +3,10 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Kbm extends Model
 {
@@ -38,7 +38,7 @@ class Kbm extends Model
     protected function rentangWaktu(): Attribute
     {
         return Attribute::make(
-            get: fn () => substr($this->jam_mulai, 0, 5) . ' - ' . substr($this->jam_selesai, 0, 5),
+            get: fn () => substr($this->jam_mulai, 0, 5).' - '.substr($this->jam_selesai, 0, 5),
         );
     }
 }
