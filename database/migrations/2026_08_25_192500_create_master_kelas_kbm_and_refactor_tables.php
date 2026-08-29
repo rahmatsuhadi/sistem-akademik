@@ -2,15 +2,15 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
     public function up(): void
     {
         // 1. Create table `kelas` (Master Kelas KMI)
-        if (!Schema::hasTable('kelas')) {
+        if (! Schema::hasTable('kelas')) {
             Schema::create('kelas', function (Blueprint $table) {
                 $table->id();
                 $table->string('nama');
@@ -30,7 +30,7 @@ return new class extends Migration
         }
 
         // 2. Create table `kbm` (Master Slot Waktu KBM)
-        if (!Schema::hasTable('kbm')) {
+        if (! Schema::hasTable('kbm')) {
             Schema::create('kbm', function (Blueprint $table) {
                 $table->id();
                 $table->string('nama');
@@ -66,7 +66,7 @@ return new class extends Migration
             if (Schema::hasColumn('jadwal', 'kbm_ke')) {
                 $table->dropColumn(['kbm_ke', 'jam_mulai', 'jam_selesai']);
             }
-            if (!Schema::hasColumn('jadwal', 'kbm_id')) {
+            if (! Schema::hasColumn('jadwal', 'kbm_id')) {
                 $table->foreignId('kbm_id')->nullable()->after('hari')->constrained('kbm')->nullOnDelete();
             }
         });
@@ -80,7 +80,7 @@ return new class extends Migration
             });
         }
 
-        if (!Schema::hasColumn('jadwal_kelas', 'kelas_id')) {
+        if (! Schema::hasColumn('jadwal_kelas', 'kelas_id')) {
             Schema::table('jadwal_kelas', function (Blueprint $table) {
                 $table->foreignId('kelas_id')->after('jadwal_id')->constrained('kelas')->cascadeOnDelete();
                 $table->unique(['jadwal_id', 'kelas_id']);
@@ -92,7 +92,7 @@ return new class extends Migration
                     $table->foreign('kelas_id')->references('id')->on('kelas')->cascadeOnDelete();
                     $table->unique(['jadwal_id', 'kelas_id']);
                 });
-            } catch (\Throwable $e) {
+            } catch (Throwable $e) {
                 // Ignore if constraint already added
             }
         }
@@ -121,7 +121,7 @@ return new class extends Migration
     public function down(): void
     {
         // Revert santri
-        if (!Schema::hasColumn('santri', 'kelas_kmi')) {
+        if (! Schema::hasColumn('santri', 'kelas_kmi')) {
             Schema::table('santri', function (Blueprint $table) {
                 $table->enum('kelas_kmi', ['1', '2', '3', '4', '5', '6'])->nullable()->after('foto');
             });
@@ -158,7 +158,7 @@ return new class extends Migration
                 $table->dropColumn('kbm_id');
                 $table->enum('kbm_ke', [
                     'KBM 1', 'KBM 2', 'KBM 3', 'KBM 4', 'KBM 5', 'KBM 6',
-                    'IDHOFAH 1', 'KBM 7', 'KBM 8', 'IDHOFAH 2', 'BELAJAR MALAM'
+                    'IDHOFAH 1', 'KBM 7', 'KBM 8', 'IDHOFAH 2', 'BELAJAR MALAM',
                 ])->after('hari');
                 $table->time('jam_mulai')->nullable()->after('kbm_ke');
                 $table->time('jam_selesai')->nullable()->after('jam_mulai');

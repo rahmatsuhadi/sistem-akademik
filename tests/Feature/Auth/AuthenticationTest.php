@@ -103,4 +103,3 @@ class AuthenticationTest extends TestCase
         $response->assertRedirect('/login');
     }
 }
-

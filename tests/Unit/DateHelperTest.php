@@ -70,7 +70,6 @@ class DateHelperTest extends TestCase
         $this->assertNull(DateHelper::calculateAge('not-a-valid-date'));
     }
 
-
     public function test_format_date_with_valid_date(): void
     {
         Carbon::setLocale('id');

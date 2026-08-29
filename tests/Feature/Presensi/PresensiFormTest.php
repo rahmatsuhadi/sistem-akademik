@@ -3,7 +3,6 @@
 namespace Tests\Feature\Presensi;
 
 use App\Livewire\Presensi\PresensiForm;
-use App\Models\Guru;
 use App\Models\Jadwal;
 use App\Models\JadwalKelas;
 use App\Models\Kbm;
@@ -56,7 +55,6 @@ class PresensiFormTest extends TestCase
             'status' => 'aktif',
         ]);
 
-
         $this->actingAs($admin)
             ->get(route('presensi.input', $jadwal->id))
             ->assertOk();
@@ -66,8 +64,8 @@ class PresensiFormTest extends TestCase
             ->assertSee('Tafsir Jalalain')
             ->assertSee('Ahmad Fauzi')
             ->assertSee('M. Rayhan')
-            ->assertSet('statuses.' . $santri1->id, 'H')
-            ->assertSet('statuses.' . $santri2->id, 'H');
+            ->assertSet('statuses.'.$santri1->id, 'H')
+            ->assertSet('statuses.'.$santri2->id, 'H');
     }
 
     public function test_loads_existing_presensi_data_for_today_if_present()
@@ -106,7 +104,6 @@ class PresensiFormTest extends TestCase
             'status' => 'aktif',
         ]);
 
-
         // Existing attendance today
         Presensi::create([
             'santri_id' => $santri1->id,
@@ -123,8 +120,8 @@ class PresensiFormTest extends TestCase
 
         Livewire::actingAs($admin)
             ->test(PresensiForm::class, ['jadwalId' => $jadwal->id])
-            ->assertSet('statuses.' . $santri1->id, 'H')
-            ->assertSet('statuses.' . $santri2->id, 'A');
+            ->assertSet('statuses.'.$santri1->id, 'H')
+            ->assertSet('statuses.'.$santri2->id, 'A');
     }
 
     public function test_can_batch_save_and_update_attendance_records()
@@ -185,4 +182,3 @@ class PresensiFormTest extends TestCase
         ]);
     }
 }
-

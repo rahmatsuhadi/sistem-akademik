@@ -3,8 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\Santri;
-use Illuminate\Database\Seeder;
 use Faker\Factory as Faker;
+use Illuminate\Database\Seeder;
 
 class SantriSeeder extends Seeder
 {
@@ -21,7 +21,7 @@ class SantriSeeder extends Seeder
 
         for ($i = 1; $i <= $total; $i++) {
             $data[] = [
-                'nis' => '2026' . str_pad((string) $i, 5, '0', STR_PAD_LEFT),
+                'nis' => '2026'.str_pad((string) $i, 5, '0', STR_PAD_LEFT),
                 'nama' => $faker->name(),
                 'tempat_lahir' => $faker->city(),
                 'tanggal_lahir' => $faker->dateTimeBetween('-18 years', '-12 years')->format('Y-m-d'),
@@ -42,9 +42,8 @@ class SantriSeeder extends Seeder
             }
         }
 
-        if (!empty($data)) {
+        if (! empty($data)) {
             Santri::insert($data);
         }
     }
 }
-

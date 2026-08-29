@@ -5,8 +5,6 @@ namespace Tests\Feature;
 use App\Enums\AuditAction;
 use App\Models\Guru;
 use App\Models\Kelas;
-use App\Models\PelanggaranGuru;
-use App\Models\PelanggaranSantri;
 use App\Models\Santri;
 use App\Services\FileUploadService;
 use App\Services\PelanggaranGuruService;
@@ -20,6 +18,7 @@ class AuditLogPelanggaranTest extends TestCase
     use RefreshDatabase;
 
     private PelanggaranSantriService $santriService;
+
     private PelanggaranGuruService $guruService;
 
     protected function setUp(): void
@@ -33,6 +32,7 @@ class AuditLogPelanggaranTest extends TestCase
     private function createSantri(): Santri
     {
         $kelas = Kelas::create(['nama' => '7A']);
+
         return Santri::create([
             'nis' => '12345',
             'nama' => 'Santri Pelanggar',

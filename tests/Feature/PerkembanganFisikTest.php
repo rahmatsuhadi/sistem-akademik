@@ -7,7 +7,6 @@ use App\Models\PerkembanganFisik;
 use App\Models\Santri;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Livewire\Livewire;
 use Tests\TestCase;
 
 class PerkembanganFisikTest extends TestCase

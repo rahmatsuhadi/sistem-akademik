@@ -17,7 +17,7 @@ class JadwalStatusWaktuTest extends TestCase
             'jam_mulai' => '07:00:00',
             'jam_selesai' => '07:40:00',
         ]);
-        $jadwal = new Jadwal();
+        $jadwal = new Jadwal;
         $jadwal->setRelation('kbm', $kbm);
 
         $this->assertEquals('AKAN DATANG', $jadwal->status_waktu);
@@ -33,7 +33,7 @@ class JadwalStatusWaktuTest extends TestCase
             'jam_mulai' => '07:00:00',
             'jam_selesai' => '07:40:00',
         ]);
-        $jadwal = new Jadwal();
+        $jadwal = new Jadwal;
         $jadwal->setRelation('kbm', $kbm);
 
         $this->assertEquals('SEDANG BERLANGSUNG', $jadwal->status_waktu);
@@ -49,7 +49,7 @@ class JadwalStatusWaktuTest extends TestCase
             'jam_mulai' => '07:00:00',
             'jam_selesai' => '07:40:00',
         ]);
-        $jadwal = new Jadwal();
+        $jadwal = new Jadwal;
         $jadwal->setRelation('kbm', $kbm);
 
         $this->assertEquals('SELESAI', $jadwal->status_waktu);

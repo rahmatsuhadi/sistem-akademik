@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\Kelas;
 use App\Models\Kbm;
+use App\Models\Kelas;
 use App\Models\Santri;
 use Illuminate\Database\Seeder;
 

@@ -13,7 +13,7 @@ return new class extends Migration
             $table->enum('hari', ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu']);
             $table->enum('kbm_ke', [
                 'KBM 1', 'KBM 2', 'KBM 3', 'KBM 4', 'KBM 5', 'KBM 6',
-                'IDHOFAH 1', 'KBM 7', 'KBM 8', 'IDHOFAH 2', 'BELAJAR MALAM'
+                'IDHOFAH 1', 'KBM 7', 'KBM 8', 'IDHOFAH 2', 'BELAJAR MALAM',
             ]);
             $table->time('jam_mulai')->nullable();
             $table->time('jam_selesai')->nullable();
