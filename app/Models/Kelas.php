@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Kelas extends Model
@@ -28,6 +29,23 @@ class Kelas extends Model
     public function santris(): HasMany
     {
         return $this->hasMany(Santri::class, 'kelas_id');
+    }
+
+    public function anggotaKelases(): HasMany
+    {
+        return $this->hasMany(AnggotaKelas::class, 'kelas_id');
+    }
+
+    public function santriAktif(): HasManyThrough
+    {
+        return $this->hasManyThrough(
+            Santri::class,
+            AnggotaKelas::class,
+            'kelas_id',
+            'id',
+            'id',
+            'santri_id'
+        )->where('anggota_kelases.status', 'aktif');
     }
 
     public function jadwalKelases(): HasMany

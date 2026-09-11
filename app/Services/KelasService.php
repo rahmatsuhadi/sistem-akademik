@@ -90,4 +90,18 @@ class KelasService
 
         return (bool) $kelas->delete();
     }
+
+    /**
+     * Cek apakah suatu kelas merupakan tingkat akhir (misal kelas 6 di KMI).
+     */
+    public function isTingkatAkhir(int $id): bool
+    {
+        $kelas = $this->find($id);
+        if (! $kelas) {
+            return false;
+        }
+
+        // Kelas tingkat akhir di KMI memiliki angka dasar 6 (misal '6', '6B', '6C')
+        return (bool) preg_match('/(^|\D)6($|\D)/i', $kelas->nama);
+    }
 }

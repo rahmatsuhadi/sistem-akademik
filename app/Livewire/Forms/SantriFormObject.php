@@ -56,7 +56,7 @@ class SantriFormObject extends Form
             'alamat' => ['required', 'string'],
             'nama_orang_tua' => ['nullable', 'string', 'max:255'],
             'nomor_telepon' => ['nullable', 'string', 'max:50'],
-            'kelas_id' => ['required', 'exists:kelas,id'],
+            'kelas_id' => [$this->santriId ? 'nullable' : 'required', 'exists:kelas,id'],
             'kelas_umum' => ['required', 'in:7,8,9,10,11,12,Kuliah'],
             'satuan_pendidikan' => ['required', 'string'],
         ];
@@ -74,7 +74,7 @@ class SantriFormObject extends Form
             'tanggal_lahir.required' => 'Tanggal lahir wajib diisi.',
             'tanggal_lahir.date' => 'Format tanggal lahir tidak valid.',
             'alamat.required' => 'Alamat wajib diisi.',
-            'kelas_id.required' => 'Kelas KMI wajib dipilih.',
+            'kelas_id.required' => 'Kelas KMI wajib dipilih untuk santri baru.',
             'kelas_id.exists' => 'Pilihan kelas KMI tidak valid.',
             'kelas_umum.required' => 'Kelas umum wajib dipilih.',
             'kelas_umum.in' => 'Pilihan kelas umum tidak valid.',
@@ -87,6 +87,9 @@ class SantriFormObject extends Form
         $data = $this->all();
         if (array_key_exists('nis', $data) && trim((string) $data['nis']) === '') {
             $data['nis'] = null;
+        }
+        if ($this->santriId) {
+            unset($data['kelas_id']);
         }
         unset($data['santriId']);
 

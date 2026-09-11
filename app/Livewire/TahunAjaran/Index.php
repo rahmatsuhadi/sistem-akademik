@@ -2,7 +2,7 @@
 
 namespace App\Livewire\TahunAjaran;
 
-use App\Models\TahunAjaran;
+use App\Services\TahunAjaranService;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -37,31 +37,30 @@ class Index extends Component
         'tahun.unique' => 'Tahun ajaran dan semester tersebut sudah ada.',
     ];
 
-    public function save(): void
+    public function save(TahunAjaranService $service): void
     {
         $validated = $this->validate();
 
         if ($this->editingId) {
-            TahunAjaran::findOrFail($this->editingId)->update($validated);
+            $service->update($this->editingId, $validated);
         } else {
-            TahunAjaran::create($validated);
+            $service->create($validated);
         }
 
         $this->reset(['tahun', 'semester', 'tanggal_mulai', 'tanggal_selesai', 'editingId']);
         session()->flash('message', 'Tahun Ajaran berhasil disimpan.');
     }
 
-    public function activate(int $id): void
+    public function activate(int $id, TahunAjaranService $service, bool $autoRollover = true): void
     {
-        $ta = TahunAjaran::findOrFail($id);
-        $ta->activate();
+        $service->activate($id, $autoRollover);
         session()->flash('message', 'Tahun Ajaran aktif berhasil diubah.');
     }
 
-    public function render()
+    public function render(TahunAjaranService $service)
     {
         return view('livewire.tahun-ajaran.index', [
-            'tahunAjarans' => TahunAjaran::latest()->paginate(10),
+            'tahunAjarans' => $service->paginate([], 10),
         ]);
     }
 }

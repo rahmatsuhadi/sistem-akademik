@@ -57,6 +57,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/kelas', KelasTable::class)->name('kelas.index');
         Route::get('/jadwal', JadwalTable::class)->name('jadwal.index');
         Route::get('/tahun-ajaran', \App\Livewire\TahunAjaran\Index::class)->name('tahun-ajaran.index');
+        Route::get('/kenaikan-kelas', \App\Livewire\KenaikanKelas\Index::class)->name('kenaikan-kelas.index');
 
         // Perkembangan Fisik Santri
         Route::get('/perkembangan-fisik', PerkembanganFisikTable::class)->name('perkembangan-fisik.index');

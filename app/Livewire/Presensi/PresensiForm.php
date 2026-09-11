@@ -2,8 +2,6 @@
 
 namespace App\Livewire\Presensi;
 
-use App\Models\Jadwal;
-use App\Models\Santri;
 use App\Services\PresensiService;
 use Carbon\Carbon;
 use Livewire\Attributes\Computed;
@@ -21,13 +19,20 @@ class PresensiForm extends Component
 
     public string $tanggal = '';
 
-    public function mount(int $jadwalId, PresensiService $presensiService): void
+    protected PresensiService $presensiService;
+
+    public function boot(PresensiService $presensiService): void
+    {
+        $this->presensiService = $presensiService;
+    }
+
+    public function mount(int $jadwalId): void
     {
         $this->jadwalId = $jadwalId;
         $this->tanggal = Carbon::today()->toDateString();
 
-        $santris = $presensiService->getSantriForJadwal($this->jadwalId);
-        $existing = $presensiService->getExistingStatuses($this->jadwalId, $this->tanggal);
+        $santris = $this->presensiService->getSantriForJadwal($this->jadwalId, $this->tanggal);
+        $existing = $this->presensiService->getExistingStatuses($this->jadwalId, $this->tanggal);
 
         foreach ($santris as $santri) {
             $this->statuses[$santri->id] = $existing[$santri->id] ?? 'H';
@@ -41,7 +46,7 @@ class PresensiForm extends Component
         }
     }
 
-    public function save(PresensiService $presensiService): void
+    public function save(): void
     {
         $userId = auth()->id();
         abort_unless($userId, 401, 'Unauthenticated');
@@ -49,7 +54,7 @@ class PresensiForm extends Component
         $jadwal = $this->jadwal();
         $guruId = $jadwal->guru_id;
 
-        $presensiService->saveBatch(
+        $this->presensiService->saveBatch(
             $this->jadwalId,
             $this->tanggal,
             $guruId,
@@ -63,7 +68,9 @@ class PresensiForm extends Component
     #[Computed]
     public function jadwal()
     {
-        return Jadwal::with(['guru', 'kbm', 'kelases.kelas'])->findOrFail($this->jadwalId);
+        $jadwal = $this->presensiService->getJadwal($this->jadwalId);
+        abort_unless($jadwal, 404, 'Jadwal tidak ditemukan.');
+        return $jadwal;
     }
 
     #[Computed]
@@ -89,17 +96,14 @@ class PresensiForm extends Component
 
     public function render()
     {
-        $jadwal = $this->jadwal();
-        $kelasIds = $jadwal->kelases->pluck('kelas_id')->toArray();
-
-        $santris = Santri::query()
-            ->whereIn('kelas_id', $kelasIds)
-            ->search($this->search)
-            ->orderBy('nama')
-            ->get();
+        $santris = $this->presensiService->getSantriForJadwal(
+            $this->jadwalId,
+            $this->tanggal,
+            $this->search
+        );
 
         return view('livewire.presensi.presensi-form', [
-            'jadwal' => $jadwal,
+            'jadwal' => $this->jadwal(),
             'santris' => $santris,
             'counts' => $this->counts(),
         ]);

@@ -235,4 +235,89 @@ class PelanggaranSantriTest extends TestCase
         Livewire::test(PelanggaranSantriDetail::class, ['id' => 99999])
             ->assertStatus(404);
     }
+
+    public function test_pelanggaran_santri_table_filter_kelas_kmi(): void
+    {
+        $kelas2 = Kelas::create(['nama' => '2']);
+        $santri2 = Santri::create([
+            'nis' => '2026222',
+            'nama' => 'Santri Kelas Dua',
+            'tempat_lahir' => 'Bandung',
+            'tanggal_lahir' => '2011-01-01',
+            'alamat' => 'Bandung',
+            'kelas_id' => $kelas2->id,
+            'kelas_umum' => '8',
+            'satuan_pendidikan' => 'SPM Wustho',
+        ]);
+
+        PelanggaranSantri::create([
+            'santri_id' => $this->santri->id,
+            'tanggal' => '2026-08-20',
+            'pelanggaran' => 'Pelanggaran Santri Satu',
+        ]);
+
+        PelanggaranSantri::create([
+            'santri_id' => $santri2->id,
+            'tanggal' => '2026-08-21',
+            'pelanggaran' => 'Pelanggaran Santri Dua',
+        ]);
+
+        $this->actingAs($this->user);
+
+        // Filter by ID
+        Livewire::test(PelanggaranSantriTable::class)
+            ->set('kelasKmi', (string) $this->kelas->id)
+            ->assertSee('Pelanggaran Santri Satu')
+            ->assertDontSee('Pelanggaran Santri Dua');
+
+        // Filter by class 2
+        Livewire::test(PelanggaranSantriTable::class)
+            ->set('kelasKmi', (string) $kelas2->id)
+            ->assertSee('Pelanggaran Santri Dua')
+            ->assertDontSee('Pelanggaran Santri Satu');
+    }
+
+    public function test_pelanggaran_santri_table_filter_kelas_kmi_via_anggota_kelas(): void
+    {
+        $ta = \App\Models\TahunAjaran::create([
+            'tahun' => '2026/2027',
+            'semester' => 'ganjil',
+            'is_active' => true,
+        ]);
+
+        $kelasB = Kelas::create(['nama' => '1B']);
+
+        // Santri whose pointer kelas_id is null or different, but active in anggota_kelases
+        $santriMutasi = Santri::create([
+            'nis' => '2026333',
+            'nama' => 'Santri Riwayat Rombel',
+            'tempat_lahir' => 'Surabaya',
+            'tanggal_lahir' => '2011-05-05',
+            'alamat' => 'Surabaya',
+            'kelas_id' => null,
+            'kelas_umum' => '7',
+            'satuan_pendidikan' => 'SPM Wustho',
+        ]);
+
+        \App\Models\AnggotaKelas::create([
+            'santri_id' => $santriMutasi->id,
+            'kelas_id' => $kelasB->id,
+            'tahun_ajaran_id' => $ta->id,
+            'status' => 'aktif',
+            'tanggal_mulai' => '2026-07-15',
+        ]);
+
+        PelanggaranSantri::create([
+            'santri_id' => $santriMutasi->id,
+            'tanggal' => '2026-08-25',
+            'pelanggaran' => 'Pelanggaran Di Kelas 1B',
+        ]);
+
+        $this->actingAs($this->user);
+
+        Livewire::test(PelanggaranSantriTable::class)
+            ->set('kelasKmi', (string) $kelasB->id)
+            ->assertSee('Pelanggaran Di Kelas 1B')
+            ->assertSee('Santri Riwayat Rombel');
+    }
 }

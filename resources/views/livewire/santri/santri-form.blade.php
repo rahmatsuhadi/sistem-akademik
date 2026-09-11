@@ -212,14 +212,21 @@
                 
                 <!-- Kelas KMI -->
                 <div>
-                    <x-input-label for="kelas_id" value="Kelas KMI" :required="true" />
-                    <x-select id="kelas_id" wire:model="form.kelas_id" required :error="$errors->has('form.kelas_id')">
+                    <x-input-label for="kelas_id" value="Kelas KMI" :required="!$isEdit" />
+                    <x-select id="kelas_id" wire:model="form.kelas_id" :disabled="$isEdit" :error="$errors->has('form.kelas_id')">
                         <option value="">-- Pilih Kelas KMI --</option>
                         @foreach ($kelasKmiOptions as $id => $nama)
                             <option value="{{ $id }}">KMI {{ $nama }}</option>
                         @endforeach
                     </x-select>
-                    <x-input-error :messages="$errors->get('form.kelas_id')" class="mt-1" />
+                    @if ($isEdit)
+                        <p class="text-[11px] text-amber-700 mt-1 flex items-center gap-1 font-medium">
+                            <x-heroicon-s-information-circle class="w-3.5 h-3.5 inline shrink-0" />
+                            Kelas dikunci. Gunakan menu <strong>Pindah Kelas</strong> untuk mutasi rombel.
+                        </p>
+                    @else
+                        <x-input-error :messages="$errors->get('form.kelas_id')" class="mt-1" />
+                    @endif
                 </div>
 
                 <!-- Kelas Umum -->

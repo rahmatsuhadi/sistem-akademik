@@ -2,7 +2,6 @@
 
 namespace App\Livewire\Santri;
 
-use App\Models\Santri;
 use App\Services\KelasService;
 use App\Services\SantriService;
 use Livewire\Attributes\Url;
@@ -40,7 +39,10 @@ class SantriTable extends Component
 
     public array $satuanOptions = [];
 
-    protected $listeners = ['santriSaved' => '$refresh'];
+    protected $listeners = [
+        'santriSaved' => '$refresh',
+        'santri-mutated' => '$refresh',
+    ];
 
     public function boot(SantriService $santriService, KelasService $kelasService): void
     {
@@ -86,25 +88,16 @@ class SantriTable extends Component
             'satuan_pendidikan' => $this->satuanPendidikan,
         ], $this->perPage);
 
-        $totalSantri = Santri::count();
+        $stats = $this->santriService->getStats();
         $totalKelasKmi = count($this->kelasKmiOptions);
         $totalSatuan = count($this->satuanOptions);
 
-        $santriLengkap = $totalSantri > 0
-            ? Santri::whereNotNull('nis')
-                ->whereNotNull('nama_orang_tua')
-                ->whereNotNull('nomor_telepon')
-                ->count()
-            : 0;
-
-        $persentaseLengkap = $totalSantri > 0 ? round(($santriLengkap / $totalSantri) * 100) : 0;
-
         return view('livewire.santri.santri-table', [
             'santris' => $data,
-            'totalSantri' => $totalSantri,
+            'totalSantri' => $stats['totalSantri'],
             'totalKelasKmi' => $totalKelasKmi,
             'totalSatuan' => $totalSatuan,
-            'persentaseLengkap' => $persentaseLengkap,
+            'persentaseLengkap' => $stats['persentaseLengkap'],
         ]);
     }
 }

@@ -2,8 +2,12 @@
 
 namespace App\Services;
 
+use App\Models\AnggotaKelas;
 use App\Models\Santri;
+use App\Models\TahunAjaran;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class SantriService
@@ -56,16 +60,36 @@ class SantriService
     }
 
     /**
-     * Simpan data Siswa
+     * Simpan data Siswa beserta penempatan rombel awal di periode aktif.
      */
     public function create(array $data, $foto = null): Santri
     {
-        if ($foto) {
-            $filename = Str::slug($data['nama']).'-'.time();
-            $data['foto'] = $this->fileUploadService->upload($foto, 'santris', null, $filename);
-        }
+        return DB::transaction(function () use ($data, $foto) {
+            if ($foto) {
+                $filename = Str::slug($data['nama']).'-'.time();
+                $data['foto'] = $this->fileUploadService->upload($foto, 'santris', null, $filename);
+            }
 
-        return Santri::create($data);
+            $santri = Santri::create($data);
+
+            if (! empty($santri->kelas_id)) {
+                $activeTa = TahunAjaran::query()->active()->first();
+                if ($activeTa) {
+                    AnggotaKelas::create([
+                        'santri_id' => $santri->id,
+                        'kelas_id' => $santri->kelas_id,
+                        'tahun_ajaran_id' => $activeTa->id,
+                        'status' => 'aktif',
+                        'tanggal_mulai' => $activeTa->tanggal_mulai ? $activeTa->tanggal_mulai->toDateString() : now()->toDateString(),
+                        'alasan' => 'Penempatan awal santri baru',
+                        'created_by' => auth()->id(),
+                        'updated_by' => auth()->id(),
+                    ]);
+                }
+            }
+
+            return $santri;
+        });
     }
 
     /**
@@ -77,6 +101,9 @@ class SantriService
         if (! $santri) {
             return false;
         }
+
+        // Lindungi kelas_id agar tidak diubah langsung lewat profil tanpa mutasi tercatat
+        unset($data['kelas_id']);
 
         if ($foto) {
             $filename = Str::slug($data['nama']).'-'.time();
@@ -101,5 +128,39 @@ class SantriService
         }
 
         return (bool) $santri->delete();
+    }
+
+    /**
+     * Ambil statistik data santri.
+     */
+    public function getStats(): array
+    {
+        $totalSantri = Santri::count();
+        $santriLengkap = $totalSantri > 0
+            ? Santri::whereNotNull('nis')
+                ->whereNotNull('nama_orang_tua')
+                ->whereNotNull('nomor_telepon')
+                ->count()
+            : 0;
+
+        $persentaseLengkap = $totalSantri > 0 ? (int) round(($santriLengkap / $totalSantri) * 100) : 0;
+
+        return [
+            'totalSantri' => $totalSantri,
+            'santriLengkap' => $santriLengkap,
+            'persentaseLengkap' => $persentaseLengkap,
+        ];
+    }
+
+    /**
+     * Ambil riwayat penempatan kelas santri.
+     */
+    public function getRiwayatKelas(int $santriId): Collection
+    {
+        return AnggotaKelas::query()
+            ->where('santri_id', $santriId)
+            ->with(['kelas.waliKelas', 'tahunAjaran'])
+            ->orderByDesc('tanggal_mulai')
+            ->get();
     }
 }

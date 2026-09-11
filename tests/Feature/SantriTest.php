@@ -156,4 +156,71 @@ class SantriTest extends TestCase
             'id' => $santri->id,
         ]);
     }
+
+    public function test_santri_detail_displays_riwayat_kelas_timeline(): void
+    {
+        $santri = Santri::create([
+            'nis' => '2026777',
+            'nama' => 'Santri Riwayat',
+            'tempat_lahir' => 'Solo',
+            'tanggal_lahir' => '2010-10-10',
+            'alamat' => 'Solo',
+            'kelas_id' => $this->kelas->id,
+            'kelas_umum' => '7',
+            'satuan_pendidikan' => 'SPM Wustho',
+        ]);
+
+        $ta = \App\Models\TahunAjaran::create([
+            'tahun' => '2026/2027',
+            'semester' => 'ganjil',
+            'is_active' => true,
+        ]);
+
+        \App\Models\AnggotaKelas::create([
+            'santri_id' => $santri->id,
+            'kelas_id' => $this->kelas->id,
+            'tahun_ajaran_id' => $ta->id,
+            'status' => 'aktif',
+            'tanggal_mulai' => '2026-07-15',
+        ]);
+
+        $this->actingAs($this->user);
+
+        $response = $this->get(route('santri.show', $santri->id));
+        $response->assertOk();
+        $response->assertSee('Linimasa Riwayat Penempatan');
+        $response->assertSee($this->kelas->nama);
+    }
+
+
+    public function test_creating_santri_with_class_creates_initial_anggota_kelas(): void
+    {
+        $ta = \App\Models\TahunAjaran::create([
+            'tahun' => '2026/2027',
+            'semester' => 'ganjil',
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($this->user);
+
+        $service = app(\App\Services\SantriService::class);
+        $santri = $service->create([
+            'nis' => '2026888',
+            'nama' => 'Santri Penempatan Awal',
+            'tempat_lahir' => 'Solo',
+            'tanggal_lahir' => '2010-10-10',
+            'alamat' => 'Solo',
+            'kelas_id' => $this->kelas->id,
+            'kelas_umum' => '7',
+            'satuan_pendidikan' => 'SPM Wustho',
+        ]);
+
+        $this->assertDatabaseHas('anggota_kelases', [
+            'santri_id' => $santri->id,
+            'kelas_id' => $this->kelas->id,
+            'tahun_ajaran_id' => $ta->id,
+            'status' => 'aktif',
+        ]);
+    }
+
 }

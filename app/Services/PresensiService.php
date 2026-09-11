@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\AuditAction;
+use App\Models\AnggotaKelas;
 use App\Models\Guru;
 use App\Models\Jadwal;
 use App\Models\Presensi;
@@ -14,8 +15,9 @@ class PresensiService
 {
     /**
      * Ambil daftar santri untuk satu slot jadwal.
+     * Mengambil santri melalui AnggotaKelas aktif pada tanggal presensi dengan fallback ke santris.kelas_id.
      */
-    public function getSantriForJadwal(int $jadwalId): Collection
+    public function getSantriForJadwal(int $jadwalId, ?string $tanggal = null, ?string $search = null): Collection
     {
         $jadwal = Jadwal::with('kelases')->find($jadwalId);
         abort_unless($jadwal, 404, 'Jadwal tidak ditemukan.');
@@ -27,8 +29,29 @@ class PresensiService
             ->values()
             ->toArray();
 
+        $date = $tanggal ?? now()->toDateString();
+        $tahunAjaranId = $jadwal->tahun_ajaran_id ?? TahunAjaran::query()->active()->value('id');
+
+        if ($tahunAjaranId) {
+            $santriIds = AnggotaKelas::query()
+                ->whereIn('kelas_id', $kelasIds)
+                ->where('tahun_ajaran_id', $tahunAjaranId)
+                ->activeAtDate($date)
+                ->pluck('santri_id')
+                ->toArray();
+
+            if (! empty($santriIds)) {
+                return Santri::query()
+                    ->whereIn('id', $santriIds)
+                    ->search($search)
+                    ->orderBy('nama')
+                    ->get();
+            }
+        }
+
         return Santri::query()
             ->whereIn('kelas_id', $kelasIds)
+            ->search($search)
             ->orderBy('nama')
             ->get();
     }

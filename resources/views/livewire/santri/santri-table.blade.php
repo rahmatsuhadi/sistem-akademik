@@ -64,8 +64,8 @@
                     <label class="block text-[11px] font-extrabold uppercase tracking-wider text-primary">Kelas KMI</label>
                     <x-select wire:model.live="kelasKmi">
                         <option value="">Semua</option>
-                        @foreach ($kelasKmiOptions as $opt)
-                            <option value="{{ $opt }}">{{ $opt }}</option>
+                        @foreach ($kelasKmiOptions as $id => $nama)
+                            <option value="{{ $id }}">{{ $nama }}</option>
                         @endforeach
                     </x-select>
                 </div>
@@ -199,6 +199,12 @@
                                                     <span>Edit</span>
                                                 </a>
                                                 <button type="button" 
+                                                        x-on:click="menuOpen = false; $dispatch('open-mutasi-modal', { santriIds: [{{ $santri['id'] }}], santriNames: ['{{ addslashes($santri['nama']) }}'] })" 
+                                                        class="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-primary hover:bg-surface-dim transition cursor-pointer text-left">
+                                                    <x-heroicon-o-arrows-right-left class="w-3.5 h-3.5 text-secondary" />
+                                                    <span>Pindah Kelas</span>
+                                                </button>
+                                                <button type="button" 
                                                         x-on:click="menuOpen = false; openDelete = true; selectedId = {{ $santri['id'] }}; selectedName = '{{ addslashes($santri['nama']) }}'" 
                                                         class="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-red-700 hover:bg-red-200 transition cursor-pointer text-left">
                                                     <x-heroicon-o-trash class="w-3.5 h-3.5 text-red-600" />
@@ -253,5 +259,8 @@
             </x-button>
         </div>
     </x-modal>
+
+    <!-- Modal Mutasi Kelas -->
+    <livewire:kelas.mutasi-kelas-modal />
 
 </div>

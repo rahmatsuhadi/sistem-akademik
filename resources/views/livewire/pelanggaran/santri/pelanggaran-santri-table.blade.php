@@ -63,8 +63,8 @@
                     <label class="block text-[11px] font-extrabold uppercase tracking-wider text-primary">Kelas KMI</label>
                     <x-select wire:model.live="kelasKmi">
                         <option value="">Semua Kelas KMI</option>
-                        @foreach ($kelasKmiOptions as $k)
-                            <option value="{{ $k }}">KMI {{ $k }}</option>
+                        @foreach ($kelasKmiOptions as $id => $nama)
+                            <option value="{{ $id }}">KMI {{ $nama }}</option>
                         @endforeach
                     </x-select>
                 </div>

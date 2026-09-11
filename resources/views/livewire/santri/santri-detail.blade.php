@@ -254,6 +254,11 @@
                 @endif
             </div>
 
+            <!-- Section 4: Riwayat Kelas -->
+            <div class="bg-white border border-outline p-6 space-y-4 rounded-lg">
+                <livewire:santri.riwayat-kelas :santri-id="$santri->id" />
+            </div>
+
         </div>
     </div>
 </div>

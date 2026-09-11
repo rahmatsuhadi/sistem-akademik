@@ -43,6 +43,11 @@ class Santri extends Model
         return $this->belongsTo(Kelas::class, 'kelas_id');
     }
 
+    public function riwayatKelas(): HasMany
+    {
+        return $this->hasMany(AnggotaKelas::class, 'santri_id')->orderByDesc('tanggal_mulai');
+    }
+
     public function scopeSearch(Builder $query, ?string $search): Builder
     {
         return $query->when($search, function (Builder $q, string $term) {
@@ -56,9 +61,25 @@ class Santri extends Model
 
     public function scopeFilterKelasKmi(Builder $query, int|string|null $kelasId): Builder
     {
-        $id = ! empty($kelasId) ? (int) $kelasId : null;
+        if (empty($kelasId)) {
+            return $query;
+        }
 
-        return $query->when($id, fn (Builder $q) => $q->where('kelas_id', $id));
+        return $query->where(function (Builder $q) use ($kelasId) {
+            if (is_numeric($kelasId)) {
+                $id = (int) $kelasId;
+                $q->where('kelas_id', $id)
+                    ->orWhereHas('anggotaKelases', fn (Builder $ak) => $ak->where('status', 'aktif')->where('kelas_id', $id));
+            } else {
+                $q->whereHas('kelas', fn (Builder $kq) => $kq->where('nama', $kelasId))
+                    ->orWhereHas('anggotaKelases.kelas', fn (Builder $kq) => $kq->where('nama', $kelasId));
+            }
+        });
+    }
+
+    public function anggotaKelases(): HasMany
+    {
+        return $this->hasMany(AnggotaKelas::class, 'santri_id');
     }
 
     public function scopeFilterKelasUmum(Builder $query, ?string $kelasUmum): Builder

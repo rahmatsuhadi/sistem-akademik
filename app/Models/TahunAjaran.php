@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TahunAjaran extends Model
@@ -25,9 +26,19 @@ class TahunAjaran extends Model
         'tanggal_selesai' => 'date',
     ];
 
+    public function anggotaKelases(): HasMany
+    {
+        return $this->hasMany(AnggotaKelas::class, 'tahun_ajaran_id');
+    }
+
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);
+    }
+
+    public function scopeByTahun(Builder $query, string $tahun): Builder
+    {
+        return $query->where('tahun', $tahun);
     }
 
     public function activate(): bool

@@ -35,8 +35,9 @@ class PelanggaranSantriService
                 });
             })
             ->when(! empty($filters['kelas_id']), function ($query) use ($filters) {
-                $query->whereHas('santri', function ($sq) use ($filters) {
-                    $sq->where('kelas_id', $filters['kelas_id']);
+                $kelasId = $filters['kelas_id'];
+                $query->whereHas('santri', function ($sq) use ($kelasId) {
+                    $sq->filterKelasKmi($kelasId);
                 });
             })
             ->latest('tanggal')
