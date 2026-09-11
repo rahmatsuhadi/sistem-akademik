@@ -17,11 +17,11 @@ $sizeClasses = [
 
 $variantClasses = [
     'primary' => 'bg-primary text-on-primary-container border-transparent hover:bg-primary-container focus:ring-primary/40',
-    'secondary' => 'bg-secondary text-primary-dark border-transparent hover:bg-secondary-container focus:ring-secondary/40',
+    'secondary' => 'bg-secondary text-on-secondary border-transparent hover:bg-secondary-dark focus:ring-secondary/40',
     'tertiary' => 'bg-secondary-dark text-on-primary border-transparent hover:bg-secondary focus:ring-secondary/40',
     'outline' => 'bg-white text-primary border-outline hover:bg-surface-dim focus:ring-outline/30 shadow-2xs',
     'ghost' => 'bg-transparent text-on-surface-variant border-transparent hover:bg-surface-dim hover:text-on-surface focus:ring-outline/30 shadow-none',
-    'danger' => 'bg-red-700 text-white border-transparent hover:bg-red-800 focus:ring-red-700/40',
+    'danger' => 'bg-error text-on-error border-transparent hover:bg-error/90 focus:ring-error/40',
 ][$variant] ?? 'bg-primary text-on-primary-container border-transparent hover:bg-primary-container focus:ring-primary/40';
 
 $classes = $baseClasses . ' ' . $sizeClasses . ' ' . $variantClasses;

@@ -98,6 +98,13 @@ class Jadwal extends Model
         return $query->when($hari, fn (Builder $q) => $q->where('hari', $hari));
     }
 
+    public function scopeForTahunAjaran(Builder $query, int|string|null $tahunAjaranId): Builder
+    {
+        $id = ! empty($tahunAjaranId) ? (int) $tahunAjaranId : null;
+
+        return $query->when($id, fn (Builder $q) => $q->where('tahun_ajaran_id', $id));
+    }
+
     public function scopeForKbm(Builder $query, int|string|null $kbmId): Builder
     {
         $id = ! empty($kbmId) ? (int) $kbmId : null;

@@ -14,19 +14,12 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @livewireStyles
 
-        <style>
-            .bg-manuscript-pattern {
-                background-color: #0F382C;
-                background-image: radial-gradient(#C58B43 0.65px, transparent 0.65px);
-                background-size: 24px 24px;
-            }
-        </style>
     </head>
     <body class="h-full font-sans antialiased text-on-surface bg-surface selection:bg-secondary selection:text-white">
 
         <main class="min-h-screen grid grid-cols-1 lg:grid-cols-2">
 
-            <section class="flex flex-col justify-between p-6 sm:p-10 lg:p-14 xl:p-16 bg-white min-h-screen border-r border-outline/60 z-10">
+            <section class="flex flex-col justify-between p-6 sm:p-10 lg:p-14 xl:p-16 bg-surface-container-lowest min-h-screen border-r border-outline/60 z-10">
                 
                 <header class="flex items-center justify-between">
                     <div class="flex items-center gap-3.5 min-w-0">

@@ -6,6 +6,25 @@
 
     <div class="space-y-8">
 
+        <!-- Header Info Periode Akademik -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-paper-300">
+            <div>
+                <h2 class="text-xl font-bold text-emerald-950 tracking-tight">Ringkasan Akademik</h2>
+                <p class="text-xs text-stone-600">Pusat kendali dan monitoring aktivitas kegiatan belajar mengajar.</p>
+            </div>
+            @if ($activeTahunAjaran ?? null)
+                <div class="inline-flex items-center gap-2 self-start sm:self-auto px-3 py-1.5 bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-lg text-xs font-medium">
+                    <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                    <span>Tahun Ajaran: <strong class="font-bold">{{ $activeTahunAjaran->tahun }}</strong> (Semester {{ ucfirst($activeTahunAjaran->semester) }})</span>
+                </div>
+            @else
+                <a href="{{ route('tahun-ajaran.index') }}" wire:navigate class="inline-flex items-center gap-2 self-start sm:self-auto px-3 py-1.5 bg-amber-50 border border-amber-300 text-amber-900 rounded-lg text-xs font-semibold hover:bg-amber-100 transition">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    <span>TA Belum Aktif — Klik untuk Konfigurasi</span>
+                </a>
+            @endif
+        </div>
+
         <!-- (Manuscript Paper Bar) -->
         <section class="border-y border-paper-300 py-4 bg-white/50 backdrop-blur-xs  shadow-2xs">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-paper-300/80">
@@ -277,5 +296,4 @@
 
     </div>
 </x-app-layout>
-
 

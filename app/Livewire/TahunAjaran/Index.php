@@ -3,6 +3,7 @@
 namespace App\Livewire\TahunAjaran;
 
 use App\Models\TahunAjaran;
+use Illuminate\Validation\Rule;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -16,11 +17,24 @@ class Index extends Component
     public ?string $tanggal_selesai = null;
     public ?int $editingId = null;
 
-    protected array $rules = [
-        'tahun' => 'required|string',
-        'semester' => 'required|in:ganjil,genap',
-        'tanggal_mulai' => 'nullable|date',
-        'tanggal_selesai' => 'nullable|date|after_or_equal:tanggal_mulai',
+    protected function rules(): array
+    {
+        return [
+            'tahun' => [
+                'required',
+                'string',
+                Rule::unique('tahun_ajarans', 'tahun')
+                    ->where('semester', $this->semester)
+                    ->ignore($this->editingId),
+            ],
+            'semester' => 'required|in:ganjil,genap',
+            'tanggal_mulai' => 'nullable|date',
+            'tanggal_selesai' => 'nullable|date|after_or_equal:tanggal_mulai',
+        ];
+    }
+
+    protected array $messages = [
+        'tahun.unique' => 'Tahun ajaran dan semester tersebut sudah ada.',
     ];
 
     public function save(): void

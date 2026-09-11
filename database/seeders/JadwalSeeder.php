@@ -3,6 +3,10 @@
 namespace Database\Seeders;
 
 use App\Services\JadwalService;
+use App\Models\Guru;
+use App\Models\Kbm;
+use App\Models\Kelas;
+use App\Models\TahunAjaran;
 use Illuminate\Database\Seeder;
 
 class JadwalSeeder extends Seeder
@@ -10,139 +14,76 @@ class JadwalSeeder extends Seeder
     public function run(): void
     {
         $jadwalService = app(JadwalService::class);
+        $activeTa = TahunAjaran::active()->first();
+        $guru1 = Guru::first();
+        $guru2 = Guru::skip(1)->first() ?? $guru1;
 
-        // --- Data Sampel Hari Senin (Dari Gambar Jadwal) ---
+        $kbmMap = Kbm::pluck('id', 'nama');
+        $kelasMap = Kelas::pluck('id', 'nama');
 
-        // 1. Kelas 1B
-        $jadwalService->create([
-            'hari' => 'Senin',
-            'kbm_ke' => 'KBM 1',
-            'mata_pelajaran' => 'ISTIMA KALAM',
-            'buku' => 'ISMA WA TAKALLAM',
-            'pengajar_label' => 'MUJID NASYITH MURTADLO',
-        ], ['1B']);
+        if ($kbmMap->isEmpty() || $kelasMap->isEmpty()) {
+            return;
+        }
 
-        $jadwalService->create([
-            'hari' => 'Senin',
-            'kbm_ke' => 'KBM 2',
-            'mata_pelajaran' => 'ISTIMA KALAM',
-            'buku' => 'ISMA WA TAKALLAM',
-            'pengajar_label' => 'MUJID NASYITH MURTADLO',
-        ], ['1B']);
+        $k1B = $kelasMap['1B'] ?? $kelasMap->first();
+        $k2B = $kelasMap['2B'] ?? $kelasMap->first();
+        $k3E = $kelasMap['3E'] ?? $kelasMap->first();
 
-        $jadwalService->create([
-            'hari' => 'Senin',
-            'kbm_ke' => 'KBM 3',
-            'mata_pelajaran' => 'QIROAH KITABAH',
-            'buku' => 'DURUSULLUGHOH',
-            'pengajar_label' => 'ARUNA ARAKA',
-        ], ['1B']);
+        // 1. Kelas 1B - Senin
+        if (isset($kbmMap['KBM 1'])) {
+            $jadwalService->create([
+                'hari' => 'Senin',
+                'kbm_id' => $kbmMap['KBM 1'],
+                'mata_pelajaran' => 'ISTIMA KALAM',
+                'buku' => 'ISMA WA TAKALLAM',
+                'guru_id' => $guru1?->id,
+                'tahun_ajaran_id' => $activeTa?->id,
+            ], [$k1B]);
+        }
 
-        $jadwalService->create([
-            'hari' => 'Senin',
-            'kbm_ke' => 'KBM 4',
-            'mata_pelajaran' => 'QIROAH KITABAH',
-            'buku' => 'DURUSULLUGHOH',
-            'pengajar_label' => 'ARUNA ARAKA',
-        ], ['1B']);
+        if (isset($kbmMap['KBM 2'])) {
+            $jadwalService->create([
+                'hari' => 'Senin',
+                'kbm_id' => $kbmMap['KBM 2'],
+                'mata_pelajaran' => 'QIROAH KITABAH',
+                'buku' => 'DURUSULLUGHOH',
+                'guru_id' => $guru2?->id,
+                'tahun_ajaran_id' => $activeTa?->id,
+            ], [$k1B]);
+        }
 
-        $jadwalService->create([
-            'hari' => 'Senin',
-            'kbm_ke' => 'KBM 5',
-            'mata_pelajaran' => 'TARJAMAH',
-            'buku' => 'MUTHOLAAH',
-        ], ['1B']);
+        if (isset($kbmMap['KBM 3'])) {
+            $jadwalService->create([
+                'hari' => 'Senin',
+                'kbm_id' => $kbmMap['KBM 3'],
+                'mata_pelajaran' => 'TARJAMAH',
+                'buku' => 'MUTHOLAAH',
+                'pengajar_label' => 'Ustadz Tamu',
+                'tahun_ajaran_id' => $activeTa?->id,
+            ], [$k1B]);
+        }
 
-        $jadwalService->create([
-            'hari' => 'Senin',
-            'kbm_ke' => 'KBM 6',
-            'mata_pelajaran' => 'KITABAH',
-        ], ['1B']);
+        // 2. Kelas Gabungan 2B & 3E - Senin
+        if (isset($kbmMap['KBM 1'])) {
+            $jadwalService->create([
+                'hari' => 'Senin',
+                'kbm_id' => $kbmMap['KBM 1'],
+                'mata_pelajaran' => 'MATEMATIKA / IPA',
+                'buku' => 'ARITMATIKA DASAR',
+                'guru_id' => $guru2?->id,
+                'tahun_ajaran_id' => $activeTa?->id,
+            ], [$k2B, $k3E]);
+        }
 
-        $jadwalService->create([
-            'hari' => 'Senin',
-            'kbm_ke' => 'KBM 7',
-            'mata_pelajaran' => 'MATEMATIKA / IPA',
-            'buku' => 'ARITMATIKA DASAR',
-            'pengajar_label' => 'BUNDA',
-        ], ['1B']);
-
-        $jadwalService->create([
-            'hari' => 'Senin',
-            'kbm_ke' => 'KBM 8',
-            'mata_pelajaran' => 'MATEMATIKA / IPA',
-            'buku' => 'ARITMATIKA DASAR',
-            'pengajar_label' => 'BUNDA',
-        ], ['1B']);
-
-        $jadwalService->create([
-            'hari' => 'Senin',
-            'kbm_ke' => 'IDHOFAH 1',
-            'mata_pelajaran' => 'IMLA',
-            'buku' => 'MUHADATSAH',
-        ], ['1B']);
-
-        $jadwalService->create([
-            'hari' => 'Senin',
-            'kbm_ke' => 'IDHOFAH 2',
-            'mata_pelajaran' => 'KHOT',
-            'buku' => 'NASKHI',
-            'pengajar_label' => 'AYAH',
-        ], ['1B']);
-
-        $jadwalService->create([
-            'hari' => 'Senin',
-            'kbm_ke' => 'BELAJAR MALAM',
-            'mata_pelajaran' => 'B. INDONESIA',
-            'buku' => 'ULANG PELAJARAN',
-            'pengajar_label' => 'WALI KELAS',
-        ], ['1B']);
-
-        // 2. Kelas Gabungan 2B-3E
-        $jadwalService->create([
-            'hari' => 'Senin',
-            'kbm_ke' => 'KBM 1',
-            'mata_pelajaran' => 'MATEMATIKA / IPA',
-            'buku' => 'ARITMATIKA DASAR',
-            'pengajar_label' => 'BUNDA',
-        ], ['2B', '3E']);
-
-        $jadwalService->create([
-            'hari' => 'Senin',
-            'kbm_ke' => 'KBM 2',
-            'mata_pelajaran' => 'MATEMATIKA / IPA',
-            'buku' => 'ARITMATIKA DASAR',
-            'pengajar_label' => 'BUNDA',
-        ], ['2B', '3E']);
-
-        $jadwalService->create([
-            'hari' => 'Senin',
-            'kbm_ke' => 'KBM 3',
-            'mata_pelajaran' => 'QOWAID',
-            'buku' => 'NAHWU WADHIH 2',
-        ], ['2B', '3E']);
-
-        $jadwalService->create([
-            'hari' => 'Senin',
-            'kbm_ke' => 'KBM 4',
-            'mata_pelajaran' => 'ISTIMA',
-            'buku' => 'FIQIH WADHIH 2',
-        ], ['2B', '3E']);
-
-        $jadwalService->create([
-            'hari' => 'Senin',
-            'kbm_ke' => 'IDHOFAH 2',
-            'mata_pelajaran' => 'KHOT',
-            'buku' => 'NASKHI',
-            'pengajar_label' => 'AYAH',
-        ], ['2B', '3E']);
-
-        $jadwalService->create([
-            'hari' => 'Senin',
-            'kbm_ke' => 'BELAJAR MALAM',
-            'mata_pelajaran' => 'MUWAJAHAH',
-            'buku' => 'ULANG PELAJARAN',
-            'pengajar_label' => 'WALI KELAS',
-        ], ['2B', '3E']);
+        if (isset($kbmMap['KBM 2'])) {
+            $jadwalService->create([
+                'hari' => 'Senin',
+                'kbm_id' => $kbmMap['KBM 2'],
+                'mata_pelajaran' => 'QOWAID NAHWU',
+                'buku' => 'NAHWU WADHIH',
+                'guru_id' => $guru1?->id,
+                'tahun_ajaran_id' => $activeTa?->id,
+            ], [$k2B]);
+        }
     }
 }

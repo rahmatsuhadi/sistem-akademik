@@ -1,5 +1,8 @@
 <header class="h-20 bg-surface border-b border-outline px-4 sm:px-8 flex items-center justify-between gap-4 shrink-0 z-10">
     <div class="flex items-center gap-3">
+        <button @click="sidebarCollapsed = !sidebarCollapsed" type="button" class="sidebar-expand-btn hidden lg:hidden p-2 rounded-lg text-primary hover:bg-surface-dim transition cursor-pointer" aria-label="Perluas sidebar">
+            <x-heroicon-o-bars-3 class="w-5 h-5" />
+        </button>
         <!--Menu Button -->
         <button @click="mobileOpen = !mobileOpen" 
                 class="lg:hidden p-2 rounded-lg text-primary hover:bg-surface-dim transition cursor-pointer"
@@ -22,15 +25,21 @@
         </div>
     </div>
 
-    <!-- Dual Date Indicator -->
-    {{-- <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center gap-3 bg-white/70 border border-outline px-3.5 py-1.5 rounded-lg text-xs shadow-xs">
-            <x-heroicon-o-calendar-days class="w-4 h-4 text-secondary-dark" />
-            <span class="font-bold text-primary font-mono">8 SAFAR 1448 H</span>
-            <span class="text-outline">|</span>
-            <span class="text-on-surface-variant font-medium">{{ date('d F Y') }}</span>
-        </div>
-    </div> --}}
+    <div class="flex items-center gap-3">
+        <button @click="sidebarCollapsed = !sidebarCollapsed" type="button" class="sidebar-toggle-desktop hidden lg:inline-flex p-2 rounded-lg text-primary hover:bg-surface-dim transition cursor-pointer" aria-label="Ciutkan sidebar">
+            <x-heroicon-o-bars-3 class="w-5 h-5" />
+        </button>
+
+        @if ($activeTahunAjaran ?? null)
+            <div class="hidden sm:flex items-center gap-2 bg-primary-container/10 border border-primary/20 px-3 py-1.5 rounded-lg text-xs">
+                <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                <span class="font-bold text-primary font-mono">TA {{ $activeTahunAjaran->tahun }} ({{ ucfirst($activeTahunAjaran->semester) }})</span>
+            </div>
+        @else
+            <div class="hidden sm:flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 px-3 py-1.5 rounded-lg text-xs">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                <span class="font-medium text-amber-800">TA Belum Aktif</span>
+            </div>
+        @endif
+    </div>
 </header>
-
-

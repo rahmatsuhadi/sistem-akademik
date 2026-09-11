@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Kbm;
 use App\Models\Kelas;
+use App\Models\Guru;
 use App\Models\Santri;
 use Illuminate\Database\Seeder;
 
@@ -13,9 +14,17 @@ class MasterKelasKbmSeeder extends Seeder
     {
         // 1. Seed Kelas
         $kelasList = ['1', '2', '3', '4', '5', '6', '1B', '2B', '3E', '4B', '5B', '6B'];
+        $guruList = Guru::pluck('id')->all();
         $kelasMap = [];
-        foreach ($kelasList as $nama) {
-            $k = Kelas::firstOrCreate(['nama' => $nama]);
+        foreach ($kelasList as $index => $nama) {
+            $waliId = ! empty($guruList) ? $guruList[$index % count($guruList)] : null;
+            $k = Kelas::firstOrCreate(
+                ['nama' => $nama],
+                ['wali_kelas_id' => $waliId]
+            );
+            if (! $k->wali_kelas_id && $waliId) {
+                $k->update(['wali_kelas_id' => $waliId]);
+            }
             $kelasMap[$nama] = $k->id;
         }
 

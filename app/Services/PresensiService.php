@@ -7,6 +7,7 @@ use App\Models\Guru;
 use App\Models\Jadwal;
 use App\Models\Presensi;
 use App\Models\Santri;
+use App\Models\TahunAjaran;
 use Illuminate\Database\Eloquent\Collection;
 
 class PresensiService
@@ -45,7 +46,10 @@ class PresensiService
      */
     public function getJadwalOptions(?string $hari = null, $kelasId = null, ?string $search = null): Collection
     {
+        $taId = TahunAjaran::active()->value('id');
+
         return Jadwal::with(['guru', 'kbm', 'kelases.kelas'])
+            ->forTahunAjaran($taId)
             ->when($hari, fn ($q) => $q->where('hari', $hari))
             ->when($kelasId, function ($q) use ($kelasId) {
                 $q->whereHas('kelases', fn ($sub) => $sub->where('kelas_id', $kelasId));
@@ -135,12 +139,14 @@ class PresensiService
 
         $now = now();
         $rows = [];
+        $activeTaId = TahunAjaran::active()->value('id');
 
         foreach ($presensiData as $santriId => $status) {
             $rows[] = [
                 'santri_id' => (int) $santriId,
                 'jadwal_id' => $jadwalId,
                 'guru_id' => $guruId,
+                'tahun_ajaran_id' => $activeTaId,
                 'tanggal' => $tanggal,
                 'status' => $status,
                 'created_by' => $userId,
@@ -153,7 +159,7 @@ class PresensiService
         Presensi::upsert(
             $rows,
             ['santri_id', 'jadwal_id', 'tanggal'],
-            ['status', 'guru_id', 'updated_by', 'updated_at']
+            ['status', 'guru_id', 'tahun_ajaran_id', 'updated_by', 'updated_at']
         );
 
         $jadwal = Jadwal::with('kelases.kelas')->find($jadwalId);
@@ -198,8 +204,11 @@ class PresensiService
      */
     public function getRekap(?string $mulai = null, ?string $selesai = null, ?string $kelas = null, ?string $search = null): Collection
     {
+        $taId = TahunAjaran::active()->value('id');
+
         return Presensi::query()
             ->with(['santri', 'jadwal.guru', 'jadwal.kelases', 'guru'])
+            ->forTahunAjaran($taId)
             ->forKelas($kelas)
             ->betweenTanggal($mulai, $selesai)
             ->when($search, fn ($q) => $q->whereHas('santri', fn ($sub) => $sub->where('nama', 'like', "%{$search}%")))

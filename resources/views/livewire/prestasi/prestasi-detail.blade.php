@@ -105,14 +105,14 @@
                 </div>
 
                 <div class="flex items-center justify-between">
-                    <span class="text-stone-500 font-semibold">Tanggal Dicapai</span>
+                    <span class="text-on-surface-variant font-semibold">Tanggal Dicapai</span>
                     <span class="font-bold text-primary">
                         {{ is_object($prestasi->tanggal) ? $prestasi->tanggal->translatedFormat('d F Y') : \Carbon\Carbon::parse($prestasi->tanggal)->translatedFormat('d F Y') }}
                     </span>
                 </div>
 
                 <div class="flex items-center justify-between">
-                    <span class="text-stone-500 font-semibold">Dicatat Pada</span>
+                    <span class="text-on-surface-variant font-semibold">Dicatat Pada</span>
                     <span class="font-mono text-on-surface">
                         {{ $prestasi->created_at->translatedFormat('d M Y, H:i') }}
                     </span>

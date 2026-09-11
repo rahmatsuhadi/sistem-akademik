@@ -25,7 +25,7 @@
         </script>
     </head>
     <body class="h-full font-sans antialiased bg-surface text-on-surface min-h-screen">
-        <div x-data="{ mobileOpen: false }" class="flex min-h-screen relative">
+        <div x-data="{ mobileOpen: false, sidebarCollapsed: false, init() { this.sidebarCollapsed = localStorage.getItem('sidebar_collapsed') === 'true'; this.$watch('sidebarCollapsed', value => { document.documentElement.classList.toggle('sidebar-collapsed', value); localStorage.setItem('sidebar_collapsed', value); }); } }" class="flex min-h-screen relative">
             <!-- Sidebar Navigation  -->
             @include('layouts.navigation')
 
@@ -45,6 +45,5 @@
     </body>
 
 </html>
-
 
 

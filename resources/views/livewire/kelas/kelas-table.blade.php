@@ -13,13 +13,13 @@
     @endif
 
     @if (session()->has('error'))
-        <div class="flex items-center gap-3 p-4 bg-red-50 border border-red-200 text-red-800 rounded-lg"
+        <div class="flex items-center gap-3 p-4 bg-error-container border border-error/30 text-on-error-container rounded-lg"
              x-data="{ show: true }" x-cloak x-show="show" x-transition>
-            <div class="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <div class="w-7 h-7 rounded-full bg-error text-on-error flex items-center justify-center shrink-0 shadow-xs">
                 <x-heroicon-o-exclamation-triangle class="w-4 h-4" />
             </div>
             <p class="text-xs font-bold">{{ session('error') }}</p>
-            <button class="ml-auto text-red-600 hover:text-red-800 transition cursor-pointer text-base" x-on:click="show = false">&times;</button>
+            <button class="ml-auto text-error hover:text-on-error-container transition cursor-pointer text-base" x-on:click="show = false">&times;</button>
         </div>
     @endif
 
@@ -84,23 +84,19 @@
                 <div class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-primary/70">
                     <x-heroicon-o-magnifying-glass class="w-4 h-4" />
                 </div>
-                <input 
+                <x-input
                     type="text" 
                     wire:model.live.debounce.300ms="search" 
                     placeholder="Cari nama kelas atau nama wali kelas..." 
-                    class="w-full pl-10 pr-4 py-2.5 bg-surface-bright/50 border border-outline/80 rounded-lg text-sm font-medium text-primary placeholder:text-on-surface-variant/50 focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none"
+                    class="pl-10"
                 />
             </div>
 
             @if ($search)
-                <button 
-                    type="button" 
-                    wire:click="resetFilters" 
-                    class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-bold text-red-700 hover:text-red-800 cursor-pointer"
-                >
+                <x-button variant="ghost" type="button" wire:click="resetFilters" class="text-error">
                     <x-heroicon-o-x-mark class="w-3.5 h-3.5" />
                     <span>Reset Filter</span>
-                </button>
+                </x-button>
             @endif
         </div>
     </div>

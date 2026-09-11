@@ -17,6 +17,8 @@ return new class extends Migration
             $table->date('tanggal_selesai')->nullable();
             $table->timestamps();
             $table->softDeletes();
+
+            $table->unique(['tahun', 'semester']);
         });
     }
 

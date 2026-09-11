@@ -93,21 +93,21 @@
                 </div>
 
                 <div class="flex items-center justify-between">
-                    <span class="text-stone-500 font-semibold">Tanggal Pelanggaran</span>
+                    <span class="text-on-surface-variant font-semibold">Tanggal Pelanggaran</span>
                     <span class="font-bold text-primary">
                         {{ is_object($pelanggaran->tanggal) ? $pelanggaran->tanggal->translatedFormat('d F Y') : \Carbon\Carbon::parse($pelanggaran->tanggal)->translatedFormat('d F Y') }}
                     </span>
                 </div>
 
                 <div class="flex items-center justify-between">
-                    <span class="text-stone-500 font-semibold">Dicatat Pada</span>
+                    <span class="text-on-surface-variant font-semibold">Dicatat Pada</span>
                     <span class="font-mono text-on-surface">
                         {{ $pelanggaran->created_at->translatedFormat('d M Y, H:i') }}
                     </span>
                 </div>
 
                 <div class="pt-2 border-t border-outline flex items-center justify-between">
-                    <span class="text-stone-500 font-semibold">Dicatat Oleh</span>
+                    <span class="text-on-surface-variant font-semibold">Dicatat Oleh</span>
                     <span class="font-bold text-primary">
                         {{ $pelanggaran->creator->name ?? 'Sistem / Tidak Diketahui' }}
                     </span>
@@ -115,7 +115,7 @@
 
                 @if ($pelanggaran->updater && $pelanggaran->updated_by !== $pelanggaran->created_by)
                     <div class="pt-2 border-t border-outline flex items-center justify-between">
-                        <span class="text-stone-500 font-semibold">Diubah Oleh</span>
+                        <span class="text-on-surface-variant font-semibold">Diubah Oleh</span>
                         <span class="font-bold text-primary">
                             {{ $pelanggaran->updater->name }}
                         </span>

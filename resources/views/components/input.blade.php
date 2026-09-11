@@ -6,8 +6,8 @@ $baseClasses = 'w-full px-3.5 py-2.5 rounded-md text-sm font-medium transition-a
 //     ? 'bg-surface-container-lowest border-error text-on-surface focus:border-error focus:ring-error/20 placeholder-error/40'
 //     : 'bg-surface-container-lowest border-outline-variant/60 text-on-surface hover:border-outline focus:border-primary focus:ring-primary-container/30 placeholder:text-outline';
 $colorClasses = $error
-    ? 'bg-white border-error text-on-surface focus:border-error focus:ring-2 focus:ring-error/20'
-    : 'bg-white border-outline/80 text-primary hover:border-secondary focus:border-primary focus:ring-2 focus:ring-primary/10 shadow-2xs';
+    ? 'bg-surface-container-lowest border-error text-on-surface focus:border-error focus:ring-2 focus:ring-error/20'
+    : 'bg-surface-container-lowest border-outline/80 text-primary hover:border-secondary focus:border-primary focus:ring-2 focus:ring-primary/10 shadow-2xs';
 
 @endphp
 

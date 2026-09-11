@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Jadwal;
 use App\Models\JadwalKelas;
 use App\Models\Kbm;
+use App\Models\TahunAjaran;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
@@ -21,8 +22,13 @@ class JadwalService
      */
     public function all(array $filters = [], int $perPage = 15): LengthAwarePaginator
     {
+        $taId = array_key_exists('tahun_ajaran_id', $filters)
+            ? $filters['tahun_ajaran_id']
+            : TahunAjaran::active()->value('id');
+
         return Jadwal::query()
             ->with(['guru', 'kbm', 'kelases.kelas'])
+            ->forTahunAjaran($taId)
             ->hari($filters['hari'] ?? null)
             ->forKbm($filters['kbm_id'] ?? null)
             ->forKelas($filters['kelas_id'] ?? null)
@@ -37,7 +43,12 @@ class JadwalService
      */
     public function countFiltered(array $filters = []): int
     {
+        $taId = array_key_exists('tahun_ajaran_id', $filters)
+            ? $filters['tahun_ajaran_id']
+            : TahunAjaran::active()->value('id');
+
         return Jadwal::query()
+            ->forTahunAjaran($taId)
             ->hari($filters['hari'] ?? null)
             ->forKbm($filters['kbm_id'] ?? null)
             ->forKelas($filters['kelas_id'] ?? null)
@@ -50,8 +61,11 @@ class JadwalService
      */
     public function getByHari(string $hari, ?int $kelasId = null, ?string $search = null): Collection
     {
+        $taId = TahunAjaran::active()->value('id');
+
         return Jadwal::query()
             ->with(['guru', 'kbm', 'kelases.kelas'])
+            ->forTahunAjaran($taId)
             ->hari($hari)
             ->forKelas($kelasId)
             ->search($search)
@@ -63,10 +77,13 @@ class JadwalService
      */
     public function getMatrixByHari(string $hari, ?int $kelasId = null, ?string $search = null): Collection
     {
+        $taId = TahunAjaran::active()->value('id');
+
         return Kbm::query()
             ->search($search)
-            ->with(['jadwals' => function ($q) use ($hari, $kelasId, $search) {
+            ->with(['jadwals' => function ($q) use ($hari, $kelasId, $search, $taId) {
                 $q->with(['guru', 'kelases.kelas'])
+                    ->forTahunAjaran($taId)
                     ->hari($hari)
                     ->forKelas($kelasId)
                     ->search($search);
@@ -80,8 +97,11 @@ class JadwalService
      */
     public function getByGuru(int $guruId, ?string $hari = null): Collection
     {
+        $taId = TahunAjaran::active()->value('id');
+
         return Jadwal::query()
             ->with(['guru', 'kbm', 'kelases.kelas'])
+            ->forTahunAjaran($taId)
             ->forGuru($guruId)
             ->hari($hari)
             ->orderBy('hari')
@@ -100,6 +120,10 @@ class JadwalService
      */
     public function create(array $data, array $kelases): Jadwal
     {
+        if (! isset($data['tahun_ajaran_id'])) {
+            $data['tahun_ajaran_id'] = TahunAjaran::active()->value('id');
+        }
+
         return DB::transaction(function () use ($data, $kelases) {
             $jadwal = Jadwal::create($data);
 
@@ -152,16 +176,23 @@ class JadwalService
      */
     public function saveWithOverwrite(array $data, array $kelases): Jadwal
     {
+        if (! isset($data['tahun_ajaran_id'])) {
+            $data['tahun_ajaran_id'] = TahunAjaran::active()->value('id');
+        }
+
         return DB::transaction(function () use ($data, $kelases) {
             $hari = $data['hari'];
             $kbmId = (int) $data['kbm_id'];
             $cleanKelasIds = array_filter(array_map('intval', $kelases));
+            $taId = $data['tahun_ajaran_id'] ?? null;
 
             // Cari apakah ada jadwal eksisting untuk kombi (hari, kbm_id, kelas_id)
             $existingJadwalIds = JadwalKelas::query()
                 ->whereIn('kelas_id', $cleanKelasIds)
-                ->whereHas('jadwal', function ($q) use ($hari, $kbmId) {
-                    $q->where('hari', $hari)->where('kbm_id', $kbmId);
+                ->whereHas('jadwal', function ($q) use ($hari, $kbmId, $taId) {
+                    $q->where('hari', $hari)
+                        ->where('kbm_id', $kbmId)
+                        ->when($taId, fn ($sub) => $sub->where('tahun_ajaran_id', $taId));
                 })
                 ->pluck('jadwal_id')
                 ->unique();

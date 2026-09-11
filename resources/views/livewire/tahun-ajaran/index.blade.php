@@ -1,61 +1,12 @@
-<div class="p-6">
-    <h2 class="text-xl font-bold mb-4">Manajemen Tahun Ajaran & Semester</h2>
-
+<div class="max-w-5xl mx-auto space-y-6">
+    <div class="pb-4 border-b-2 border-primary"><h2 class="text-xl font-black text-primary">Manajemen Tahun Ajaran</h2><p class="mt-1 text-xs text-on-surface-variant">Atur periode akademik dan semester aktif.</p></div>
     @if (session()->has('message'))
-        <div class="p-3 mb-4 bg-green-100 text-green-800 rounded">
-            {{ session('message') }}
-        </div>
+        <div class="flex items-center gap-3 p-4 bg-primary-container/10 border border-primary/30 text-on-surface rounded-lg"><div class="w-7 h-7 rounded-full bg-primary text-on-primary-container flex items-center justify-center shrink-0"><x-heroicon-o-check class="w-4 h-4" /></div><p class="text-xs font-bold">{{ session('message') }}</p></div>
     @endif
-
-    <form wire:submit.prevent="save" class="mb-6 p-4 bg-white rounded shadow space-y-4">
-        <div>
-            <label class="block font-medium">Tahun Ajaran (Contoh: 2026/2027)</label>
-            <input type="text" wire:model="tahun" class="w-full border rounded p-2" required>
-            @error('tahun') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-        </div>
-
-        <div>
-            <label class="block font-medium">Semester</label>
-            <select wire:model="semester" class="w-full border rounded p-2">
-                <option value="ganjil">Ganjil</option>
-                <option value="genap">Genap</option>
-            </select>
-            @error('semester') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-        </div>
-
-        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Simpan</button>
+    <form wire:submit.prevent="save" class="bg-surface-container-lowest border border-outline/70 border-l-4 border-l-primary rounded-r-xl rounded-l-sm p-5 space-y-4">
+        <h3 class="text-sm font-extrabold text-primary">Tambah Tahun Ajaran</h3>
+        <div class="grid gap-4 sm:grid-cols-2"><div><x-input-label for="tahun" value="Tahun Ajaran" /><x-input id="tahun" type="text" wire:model="tahun" required class="mt-1" placeholder="Contoh: 2026/2027" /><x-input-error :messages="$errors->get('tahun')" class="mt-1" /></div><div><x-input-label for="semester" value="Semester" /><x-select id="semester" wire:model="semester" class="mt-1"><option value="ganjil">Ganjil</option><option value="genap">Genap</option></x-select><x-input-error :messages="$errors->get('semester')" class="mt-1" /></div></div>
+        <x-button type="submit"><x-heroicon-o-plus class="w-4 h-4" />Simpan</x-button>
     </form>
-
-    <div class="bg-white rounded shadow overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-            <thead>
-                <tr class="border-b bg-gray-50">
-                    <th class="p-3">Tahun</th>
-                    <th class="p-3">Semester</th>
-                    <th class="p-3">Status</th>
-                    <th class="p-3">Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($tahunAjarans as $ta)
-                    <tr class="border-b">
-                        <td class="p-3">{{ $ta->tahun }}</td>
-                        <td class="p-3 capitalize">{{ $ta->semester }}</td>
-                        <td class="p-3">
-                            @if ($ta->is_active)
-                                <span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full font-bold">Aktif</span>
-                            @else
-                                <span class="px-2 py-1 text-xs bg-gray-100 text-gray-600 rounded-full">Tidak Aktif</span>
-                            @endif
-                        </td>
-                        <td class="p-3">
-                            @if (!$ta->is_active)
-                                <button wire:click="activate({{ $ta->id }})" class="bg-emerald-600 text-white px-3 py-1 text-sm rounded">Aktifkan</button>
-                            @endif
-                        </td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
-    </div>
+    <div class="bg-surface-container-lowest border border-outline rounded-sm overflow-x-auto"><table class="w-full text-left border-collapse text-sm"><thead><tr class="bg-primary text-on-primary uppercase tracking-wider text-xs border-b border-secondary/40"><th class="p-3.5 font-bold">Tahun</th><th class="p-3.5 font-bold">Semester</th><th class="p-3.5 font-bold">Status</th><th class="p-3.5 font-bold text-right">Aksi</th></tr></thead><tbody class="divide-y divide-outline">@foreach ($tahunAjarans as $ta)<tr class="hover:bg-surface-bright transition"><td class="p-3.5 font-bold text-primary">{{ $ta->tahun }}</td><td class="p-3.5 capitalize text-on-surface">{{ $ta->semester }}</td><td class="p-3.5"><span class="px-2 py-1 text-xs rounded-full font-bold {{ $ta->is_active ? 'bg-primary-container text-on-primary-container' : 'bg-surface-container-high text-on-surface-variant' }}">{{ $ta->is_active ? 'Aktif' : 'Tidak Aktif' }}</span></td><td class="p-3.5 text-right">@if (! $ta->is_active)<x-button size="sm" wire:click="activate({{ $ta->id }})">Aktifkan</x-button>@endif</td></tr>@endforeach</tbody></table></div>
 </div>

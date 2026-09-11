@@ -108,6 +108,13 @@ class Presensi extends Model
         return $query->where('jadwal_id', $jadwalId);
     }
 
+    public function scopeForTahunAjaran(Builder $query, int|string|null $tahunAjaranId): Builder
+    {
+        $id = ! empty($tahunAjaranId) ? (int) $tahunAjaranId : null;
+
+        return $query->when($id, fn (Builder $q) => $q->where('tahun_ajaran_id', $id));
+    }
+
     public function scopeStatusIn(Builder $query, array $statuses): Builder
     {
         return $query->when($statuses, fn (Builder $q) => $q->whereIn('status', $statuses));

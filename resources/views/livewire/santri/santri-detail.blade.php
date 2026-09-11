@@ -95,44 +95,44 @@
 
                 <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 text-sm">
                     <div>
-                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">NIS (Nomor Induk Santri)</dt>
+<dt class="font-bold text-on-surface-variant uppercase tracking-wider text-xs">NIS (Nomor Induk Santri)</dt>
                         <dd class="mt-1 font-mono font-bold text-primary text-base">{{ $santri->nis ?? '-' }}</dd>
                     </div>
 
                     <div>
-                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">Nama Lengkap Santri</dt>
+<dt class="font-bold text-on-surface-variant uppercase tracking-wider text-xs">Nama Lengkap Santri</dt>
                         <dd class="mt-1 font-extrabold text-primary text-base">{{ $santri->nama }}</dd>
                     </div>
 
                     <div>
-                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">Tempat, Tanggal Lahir</dt>
+<dt class="font-bold text-on-surface-variant uppercase tracking-wider text-xs">Tempat, Tanggal Lahir</dt>
                         <dd class="mt-1 font-bold text-on-surface text-sm">
                             {{ $santri->tempat_lahir ? $santri->tempat_lahir . ', ' : '' }}{{ \App\Helpers\DateHelper::formatDate($santri->tanggal_lahir) }}
                         </dd>
                     </div>
 
                     <div>
-                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">Estimasi Umur</dt>
+<dt class="font-bold text-on-surface-variant uppercase tracking-wider text-xs">Estimasi Umur</dt>
                         <dd class="mt-1 font-bold text-on-surface text-sm">{{ $santri->umur ?? '-' }} Tahun</dd>
                     </div>
 
                     <div>
-                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">Kelas KMI / Kelas Umum</dt>
+<dt class="font-bold text-on-surface-variant uppercase tracking-wider text-xs">Kelas KMI / Kelas Umum</dt>
                         <dd class="mt-1 font-bold text-primary text-sm">KMI {{ $santri->kelas?->nama ?? '-' }} &bull; {{ $santri->kelas_umum }}</dd>
                     </div>
 
                     <div>
-                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">Satuan Pendidikan</dt>
+<dt class="font-bold text-on-surface-variant uppercase tracking-wider text-xs">Satuan Pendidikan</dt>
                         <dd class="mt-1 font-bold text-primary text-sm">{{ $santri->satuan_pendidikan }}</dd>
                     </div>
 
                     <div>
-                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">Nama Orang Tua / Wali</dt>
+<dt class="font-bold text-on-surface-variant uppercase tracking-wider text-xs">Nama Orang Tua / Wali</dt>
                         <dd class="mt-1 font-bold text-on-surface text-sm">{{ $santri->nama_orang_tua ?? '-' }}</dd>
                     </div>
 
                     <div>
-                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">Nomor Telepon / WA Wali</dt>
+<dt class="font-bold text-on-surface-variant uppercase tracking-wider text-xs">Nomor Telepon / WA Wali</dt>
                         <dd class="mt-1 font-mono font-bold text-on-surface text-sm">
                             @if ($santri->nomor_telepon)
                                 <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $santri->nomor_telepon) }}" target="_blank" class="hover:underline text-secondary-dark inline-flex items-center gap-1">
@@ -146,7 +146,7 @@
                     </div>
 
                     <div class="sm:col-span-2 pt-3 border-t border-outline/50">
-                        <dt class="font-bold text-stone-500 uppercase tracking-wider text-xs">Alamat Domisili Rumah</dt>
+<dt class="font-bold text-on-surface-variant uppercase tracking-wider text-xs">Alamat Domisili Rumah</dt>
                         <dd class="mt-1 font-medium text-on-surface text-sm leading-relaxed whitespace-pre-line">{{ $santri->alamat ?? '-' }}</dd>
                     </div>
                 </dl>

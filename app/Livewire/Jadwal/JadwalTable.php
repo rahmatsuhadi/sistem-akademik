@@ -6,6 +6,7 @@ use App\Models\Guru;
 use App\Models\Jadwal;
 use App\Models\Kbm;
 use App\Models\Kelas;
+use App\Models\TahunAjaran;
 use App\Services\JadwalService;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
@@ -156,6 +157,8 @@ class JadwalTable extends Component
     {
         $this->validate();
 
+        $activeTa = TahunAjaran::active()->first();
+
         $data = [
             'hari' => $this->formHari,
             'kbm_id' => $this->formKbmId,
@@ -163,9 +166,12 @@ class JadwalTable extends Component
             'buku' => $this->formBuku ?: null,
             'guru_id' => $this->pengajarType === 'guru' ? $this->formGuruId : null,
             'pengajar_label' => $this->pengajarType === 'text' ? $this->formPengajarLabel : null,
+            'tahun_ajaran_id' => $activeTa?->id,
         ];
 
         if ($this->editingJadwalId) {
+            $existing = Jadwal::find($this->editingJadwalId);
+            $data['tahun_ajaran_id'] = $existing?->tahun_ajaran_id ?? $activeTa?->id;
             $this->jadwalService->update($this->editingJadwalId, $data, $this->formKelasIds);
             session()->flash('message', 'Jadwal berhasil diperbarui.');
         } else {

@@ -4,6 +4,7 @@ namespace App\Livewire\Presensi;
 
 use App\Models\Jadwal;
 use App\Models\Kelas;
+use App\Models\TahunAjaran;
 use App\Services\JadwalService;
 use Carbon\Carbon;
 use Livewire\Attributes\Computed;
@@ -67,8 +68,11 @@ class PresensiJadwalTable extends Component
 
     public function render()
     {
+        $taId = TahunAjaran::active()->value('id');
+
         $query = Jadwal::query()
             ->with(['guru', 'kbm', 'kelases.kelas'])
+            ->forTahunAjaran($taId)
             ->hari($this->activeHari)
             ->forKelas($this->selectedKelasId)
             ->search($this->search)

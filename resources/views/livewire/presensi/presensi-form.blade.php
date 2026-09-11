@@ -86,12 +86,12 @@
 
             <!-- Summary Badges -->
             <div class="flex items-center gap-2 shrink-0">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 text-emerald-800 border border-emerald-300/80 rounded-md text-xs font-bold">
-                    <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary-container/10 text-primary border border-primary/30 rounded-md text-xs font-bold">
+                    <span class="w-2 h-2 rounded-full bg-attendance-h"></span>
                     <span>{{ $counts['hadir'] }} Hadir</span>
                 </span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-red-50 text-red-800 border border-red-300/80 rounded-md text-xs font-bold">
-                    <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-error-container text-on-error-container border border-error/30 rounded-md text-xs font-bold">
+                    <span class="w-2 h-2 rounded-full bg-attendance-a"></span>
                     <span>{{ $counts['absen'] }} Absen</span>
                 </span>
             </div>
@@ -101,10 +101,10 @@
         <div class="pt-3 border-t border-outline/30 flex items-center justify-between flex-wrap gap-2 text-xs">
             <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-on-surface-variant">
                 <span class="text-primary font-extrabold uppercase tracking-wider text-[11px]">Keterangan Status:</span>
-                <span class="inline-flex items-center gap-1.5  px-2.5 py-1 text-sm"><span class="w-2.5 h-2.5 rounded bg-emerald-600"></span> H (Hadir)</span>
-                <span class="inline-flex items-center gap-1.5  px-2.5 py-1 text-sm"><span class="w-2.5 h-2.5 rounded bg-amber-500"></span> S (Sakit)</span>
-                <span class="inline-flex items-center gap-1.5  px-2.5 py-1 text-sm"><span class="w-2.5 h-2.5 rounded bg-blue-600"></span> I (Izin)</span>
-                <span class="inline-flex items-center gap-1.5  px-2.5 py-1 text-sm"><span class="w-2.5 h-2.5 rounded bg-red-600"></span> A (Alpa)</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-sm"><span class="w-2.5 h-2.5 rounded bg-attendance-h"></span> H (Hadir)</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-sm"><span class="w-2.5 h-2.5 rounded bg-attendance-s"></span> S (Sakit)</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-sm"><span class="w-2.5 h-2.5 rounded bg-attendance-i"></span> I (Izin)</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-sm"><span class="w-2.5 h-2.5 rounded bg-attendance-a"></span> A (Alpa)</span>
             </div>
         </div>
 
@@ -143,28 +143,28 @@
                     <!-- Hadir (H) -->
                     <button type="button" 
                             wire:click="setStatus({{ $santri->id }}, 'H')"
-                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-md font-black text-sm flex items-center justify-center transition cursor-pointer {{ $currentStatus === 'H' ? 'bg-emerald-600 text-white shadow-sm' : 'text-on-surface-variant hover:bg-surface-bright hover:text-primary' }}">
+                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-md font-black text-sm flex items-center justify-center transition cursor-pointer {{ $currentStatus === 'H' ? 'bg-attendance-h text-white shadow-sm' : 'text-on-surface-variant hover:bg-surface-bright hover:text-primary' }}">
                         H
                     </button>
 
                     <!-- Sakit (S) -->
                     <button type="button" 
                             wire:click="setStatus({{ $santri->id }}, 'S')"
-                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-md font-black text-sm flex items-center justify-center transition cursor-pointer {{ $currentStatus === 'S' ? 'bg-amber-500 text-white shadow-sm' : 'text-on-surface-variant hover:bg-surface-bright hover:text-primary' }}">
+                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-md font-black text-sm flex items-center justify-center transition cursor-pointer {{ $currentStatus === 'S' ? 'bg-attendance-s text-white shadow-sm' : 'text-on-surface-variant hover:bg-surface-bright hover:text-primary' }}">
                         S
                     </button>
 
                     <!-- Izin (I) -->
                     <button type="button" 
                             wire:click="setStatus({{ $santri->id }}, 'I')"
-                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-md font-black text-sm flex items-center justify-center transition cursor-pointer {{ $currentStatus === 'I' ? 'bg-blue-600 text-white shadow-sm' : 'text-on-surface-variant hover:bg-surface-bright hover:text-primary' }}">
+                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-md font-black text-sm flex items-center justify-center transition cursor-pointer {{ $currentStatus === 'I' ? 'bg-attendance-i text-white shadow-sm' : 'text-on-surface-variant hover:bg-surface-bright hover:text-primary' }}">
                         I
                     </button>
 
                     <!-- Alpa (A) -->
                     <button type="button" 
                             wire:click="setStatus({{ $santri->id }}, 'A')"
-                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-md font-black text-sm flex items-center justify-center transition cursor-pointer {{ $currentStatus === 'A' ? 'bg-red-600 text-white shadow-sm' : 'text-on-surface-variant hover:bg-surface-bright hover:text-primary' }}">
+                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-md font-black text-sm flex items-center justify-center transition cursor-pointer {{ $currentStatus === 'A' ? 'bg-attendance-a text-white shadow-sm' : 'text-on-surface-variant hover:bg-surface-bright hover:text-primary' }}">
                         A
                     </button>
                 </div>

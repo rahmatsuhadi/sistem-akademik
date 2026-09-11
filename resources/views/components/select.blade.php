@@ -3,8 +3,8 @@
 @php
 $baseClasses = 'w-full appearance-none pl-3.5 pr-9 py-3 rounded-md text-xs font-semibold tracking-wide transition-all duration-200 ease-in-out outline-none border cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
 $colorClasses = $error
-    ? 'bg-white border-error text-on-surface focus:border-error focus:ring-2 focus:ring-error/20'
-    : 'bg-white border-outline/80 text-primary hover:border-secondary focus:border-primary focus:ring-2 focus:ring-primary/10 shadow-2xs';
+    ? 'bg-surface-container-lowest border-error text-on-surface focus:border-error focus:ring-2 focus:ring-error/20'
+    : 'bg-surface-container-lowest border-outline/80 text-primary hover:border-secondary focus:border-primary focus:ring-2 focus:ring-primary/10 shadow-2xs';
 @endphp
 
 <div class="relative w-full">
