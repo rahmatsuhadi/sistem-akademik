@@ -23,23 +23,31 @@ class Index extends Component
             'tahun' => [
                 'required',
                 'string',
+                'regex:/^\d{4}\/\d{4}$/',
                 Rule::unique('tahun_ajarans', 'tahun')
                     ->where('semester', $this->semester)
                     ->ignore($this->editingId),
             ],
             'semester' => 'required|in:ganjil,genap',
-            'tanggal_mulai' => 'nullable|date',
-            'tanggal_selesai' => 'nullable|date|after_or_equal:tanggal_mulai',
+            'tanggal_mulai' => 'required|date',
+            'tanggal_selesai' => 'required|date|after_or_equal:tanggal_mulai',
         ];
     }
 
     protected array $messages = [
         'tahun.unique' => 'Tahun ajaran dan semester tersebut sudah ada.',
+        'tahun.regex' => 'Format tahun ajaran harus berupa 0000/0000 (contoh: 2023/2024).',
     ];
 
     public function save(TahunAjaranService $service): void
     {
         $validated = $this->validate();
+
+        if ($service->hasOverlappingDates($validated['tanggal_mulai'], $validated['tanggal_selesai'], $this->editingId)) {
+            $this->addError('tanggal_mulai', 'Rentang tanggal bersinggungan dengan tahun ajaran lain.');
+            $this->addError('tanggal_selesai', 'Rentang tanggal bersinggungan dengan tahun ajaran lain.');
+            return;
+        }
 
         if ($this->editingId) {
             $service->update($this->editingId, $validated);

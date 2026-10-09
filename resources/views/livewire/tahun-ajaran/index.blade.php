@@ -1,4 +1,4 @@
-<div class="max-w-5xl mx-auto space-y-6">
+<div x-data="{ confirmActivate: false, selectedTaId: null, selectedTaLabel: '', isGenap: false }" class="max-w-5xl mx-auto space-y-6">
     <div class="pb-4 border-b-2 border-primary">
         <h2 class="text-xl font-black text-primary">Manajemen Tahun Ajaran</h2>
         <p class="mt-1 text-xs text-on-surface-variant">Atur periode akademik dan semester aktif.</p>
@@ -17,12 +17,12 @@
         <h3 class="text-sm font-extrabold text-primary">Tambah Tahun Ajaran</h3>
         <div class="grid gap-4 sm:grid-cols-2">
             <div>
-                <x-input-label for="tahun" value="Tahun Ajaran" />
+                <x-input-label for="tahun" value="Tahun Ajaran"  :required="true"/>
                 <x-input id="tahun" type="text" wire:model="tahun" required class="mt-1" placeholder="Contoh: 2026/2027" />
                 <x-input-error :messages="$errors->get('tahun')" class="mt-1" />
             </div>
             <div>
-                <x-input-label for="semester" value="Semester" />
+                <x-input-label for="semester" value="Semester" :required="true"/>
                 <x-select id="semester" wire:model="semester" class="mt-1">
                     <option value="ganjil">Ganjil</option>
                     <option value="genap">Genap</option>
@@ -30,12 +30,12 @@
                 <x-input-error :messages="$errors->get('semester')" class="mt-1" />
             </div>
             <div>
-                <x-input-label for="tanggal_mulai" value="Tanggal Mulai" />
+                <x-input-label for="tanggal_mulai" value="Tanggal Mulai"  :required="true"/>
                 <x-input id="tanggal_mulai" type="date" wire:model="tanggal_mulai" class="mt-1" />
                 <x-input-error :messages="$errors->get('tanggal_mulai')" class="mt-1" />
             </div>
             <div>
-                <x-input-label for="tanggal_selesai" value="Tanggal Selesai" />
+                <x-input-label for="tanggal_selesai" value="Tanggal Selesai"  :required="true"  />
                 <x-input id="tanggal_selesai" type="date" wire:model="tanggal_selesai" class="mt-1" />
                 <x-input-error :messages="$errors->get('tanggal_selesai')" class="mt-1" />
             </div>
@@ -73,7 +73,7 @@
                         </td>
                         <td class="p-3.5 text-right">
                             @if (! $ta->is_active)
-                                <x-button size="sm" wire:click="activate({{ $ta->id }})" wire:confirm="{{ $ta->semester === 'genap' ? 'Aktifkan semester Genap? Anggota rombel aktif dari semester Ganjil akan disalin secara otomatis.' : 'Aktifkan tahun ajaran ini?' }}">
+                                <x-button size="sm" type="button" x-on:click="selectedTaId = {{ $ta->id }}; selectedTaLabel = '{{ $ta->tahun }} ({{ ucfirst($ta->semester) }})'; isGenap = {{ $ta->semester === 'genap' ? 'true' : 'false' }}; confirmActivate = true">
                                     Aktifkan
                                 </x-button>
                             @endif
@@ -86,4 +86,31 @@
     <div class="mt-4">
         {{ $tahunAjarans->links() }}
     </div>
+
+    <!-- Modal Konfirmasi Aktivasi Tahun Ajaran -->
+    <x-modal x-model="confirmActivate" maxWidth="md">
+        <div class="flex items-center gap-3 text-secondary mb-2">
+            <x-heroicon-o-academic-cap class="w-6 h-6 shrink-0" />
+            <h3 class="text-base font-extrabold tracking-tight">Konfirmasi Aktivasi Periode</h3>
+        </div>
+
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+            Aktifkan periode akademik <span class="font-bold text-primary" x-text="selectedTaLabel"></span>?
+        </p>
+        <template x-if="isGenap">
+            <p class="mt-2 text-xs text-amber-700 bg-amber-50 p-2.5 rounded-lg border border-amber-200">
+                Anggota rombel aktif dari semester Ganjil akan disalin secara otomatis ke semester Genap ini.
+            </p>
+        </template>
+
+        <div class="mt-6 flex justify-end gap-2">
+            <x-button variant="outline" type="button" x-on:click="confirmActivate = false">
+                Batal
+            </x-button>
+            <x-button type="button" x-on:click="$wire.activate(selectedTaId); confirmActivate = false">
+                Aktifkan Sekarang
+            </x-button>
+        </div>
+    </x-modal>
 </div>
+

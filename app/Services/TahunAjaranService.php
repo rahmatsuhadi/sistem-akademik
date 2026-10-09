@@ -62,6 +62,21 @@ class TahunAjaranService
         });
     }
 
+    public function hasOverlappingDates(string $startDate, string $endDate, ?int $excludeId = null): bool
+    {
+        $query = TahunAjaran::query()
+            ->whereNotNull('tanggal_mulai')
+            ->whereNotNull('tanggal_selesai')
+            ->where('tanggal_mulai', '<=', $endDate)
+            ->where('tanggal_selesai', '>=', $startDate);
+
+        if ($excludeId) {
+            $query->where('id', '!=', $excludeId);
+        }
+
+        return $query->exists();
+    }
+
     public function activate(int $id, bool $autoRollover = true): bool
     {
         return DB::transaction(function () use ($id, $autoRollover) {
