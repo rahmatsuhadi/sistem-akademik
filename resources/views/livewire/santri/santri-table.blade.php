@@ -103,7 +103,7 @@
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
                     <tr class="bg-primary text-on-primary uppercase tracking-wider text-xs border-b border-secondary/40">
-                        <th class="py-3.5 px-4 font-bold">Profil Santri & NIS</th>
+                        <th class="py-3.5 px-4 font-bold">Santri</th>
                         <th class="py-3.5 px-4 font-bold hidden md:table-cell">Tempat, Tgl Lahir</th>
                         <th class="py-3.5 px-4 font-bold">Kelas & Satuan</th>
                         <th class="py-3.5 px-4 font-bold">Status</th>
@@ -119,13 +119,7 @@
                             <!-- Profil Santri -->
                             <td class="py-3.5 px-4">
                                 <div class="flex items-center gap-3">
-                                    @if(!empty($santri['foto']))
-                                        <img src="{{ asset('storage/' . $santri['foto']) }}" class="w-8 h-8 rounded bg-primary-container border border-secondary object-cover" alt="Foto {{ $santri['nama'] }}">
-                                    @else
-                                        <div class="w-8 h-8 rounded bg-primary-container border border-secondary flex items-center justify-center font-bold text-on-primary-container text-xs shrink-0 shadow-xs">
-                                            <span>{{ strtoupper(substr($santri['nama'], 0, 1)) }}</span>
-                                        </div>
-                                    @endif
+                                    
                                     <div>
                                         <a href="{{ route('santri.show', $santri['id']) }}" wire:navigate class="font-bold text-primary text-sm hover:text-secondary-dark transition">
                                             {{ $santri['nama'] }}

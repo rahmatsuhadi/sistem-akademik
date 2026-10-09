@@ -20,7 +20,7 @@ class SantriForm extends Component
 
     public bool $isEdit = false;
 
-    public float $cropRatio = 1.0; // 1:1 ratio
+    public float $cropRatio = 3 / 4; // 1:1 ratio
 
     public int $maxFileSize = 2048; // 2MB
 

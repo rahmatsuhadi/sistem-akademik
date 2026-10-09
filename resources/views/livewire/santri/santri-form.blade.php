@@ -285,7 +285,7 @@
                 <!-- Alamat Domisili Rumah -->
                 <div class="sm:col-span-2">
                     <x-input-label for="alamat" value="Alamat Domisili Rumah" :required="true" />
-                    <x-textarea id="alamat" wire:model="form.alamat" rows="2.5" required placeholder="Alamat lengkap tempat tinggal (RT/RW, Desa, Kecamatan, Kabupaten)..." :error="$errors->has('form.alamat')" />
+                    <x-textarea id="alamat" wire:model="form.alamat" rows="2.5"  placeholder="Alamat lengkap tempat tinggal (RT/RW, Desa, Kecamatan, Kabupaten)..." :error="$errors->has('form.alamat')" />
                     <x-input-error :messages="$errors->get('form.alamat')" class="mt-1" />
                 </div>
 

@@ -108,13 +108,6 @@
                             <!-- Profil Guru & NIP -->
                             <td class="py-3.5 px-4">
                                 <div class="flex items-center gap-3">
-                                    @if(!empty($guru['foto']))
-                                        <img src="{{ asset('storage/' . $guru['foto']) }}" class="w-8 h-8 rounded bg-primary-container border border-secondary object-cover" alt="Foto {{ $guru['nama'] }}">
-                                    @else
-                                        <div class="w-8 h-8 rounded bg-primary-container border border-secondary flex items-center justify-center font-bold text-on-primary-container text-xs shrink-0 shadow-xs">
-                                            <span>{{ strtoupper(substr($guru['nama'], 0, 1)) }}</span>
-                                        </div>
-                                    @endif
                                     <div>
                                         <a href="{{ route('guru.edit', $guru['id']) }}" wire:navigate class="font-bold text-primary text-sm hover:text-secondary-dark transition">
                                             {{ $guru['nama'] }}
