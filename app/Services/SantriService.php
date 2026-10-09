@@ -131,6 +131,14 @@ class SantriService
     }
 
     /**
+     * Menghitung jumlah seluruh santri aktif dalam sistem.
+     */
+    public function getTotalActiveCount(): int
+    {
+        return Santri::count();
+    }
+
+    /**
      * Ambil statistik data santri.
      */
     public function getStats(): array

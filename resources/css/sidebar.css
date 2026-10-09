@@ -4,6 +4,11 @@
     }
 
     html.sidebar-collapsed .sidebar-text,
+    html.sidebar-collapsed .sidebar-search,
+    html.sidebar-collapsed .sidebar-badge,
+    html.sidebar-collapsed .sidebar-group-title,
+    html.sidebar-collapsed .sidebar-group-arrow,
+    html.sidebar-collapsed .sidebar-status-card,
     html.sidebar-collapsed .sidebar-toggle-desktop {
         display: none !important;
     }

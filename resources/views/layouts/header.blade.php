@@ -1,15 +1,14 @@
 <header class="h-20 bg-surface border-b border-outline px-4 sm:px-8 flex items-center justify-between gap-4 shrink-0 z-10">
     <div class="flex items-center gap-3">
-        <button @click="sidebarCollapsed = !sidebarCollapsed" type="button" class="sidebar-expand-btn hidden lg:hidden p-2 rounded-lg text-primary hover:bg-surface-dim transition cursor-pointer" aria-label="Perluas sidebar">
+        <button @click="sidebarCollapsed = !sidebarCollapsed" type="button" class="sidebar-expand-btn hidden lg:hidden p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-primary hover:bg-surface-dim transition cursor-pointer" aria-label="Perluas sidebar">
             <x-heroicon-o-bars-3 class="w-5 h-5" />
         </button>
-        <!--Menu Button -->
+        <!-- Mobile Menu Button -->
         <button @click="mobileOpen = !mobileOpen" 
-                class="lg:hidden p-2 rounded-lg text-primary hover:bg-surface-dim transition cursor-pointer"
+                type="button"
+                class="lg:hidden p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-primary hover:bg-surface-dim transition cursor-pointer"
                 aria-label="Buka Menu">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
+            <x-heroicon-o-bars-3 class="w-6 h-6" />
         </button>
 
         <div>
@@ -26,14 +25,14 @@
     </div>
 
     <div class="flex items-center gap-3">
-        <button @click="sidebarCollapsed = !sidebarCollapsed" type="button" class="sidebar-toggle-desktop hidden lg:inline-flex p-2 rounded-lg text-primary hover:bg-surface-dim transition cursor-pointer" aria-label="Ciutkan sidebar">
+        <button @click="sidebarCollapsed = !sidebarCollapsed" type="button" class="sidebar-toggle-desktop hidden lg:inline-flex p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-primary hover:bg-surface-dim transition cursor-pointer" aria-label="Ciutkan sidebar">
             <x-heroicon-o-bars-3 class="w-5 h-5" />
         </button>
 
         @if ($activeTahunAjaran ?? null)
             <div class="hidden sm:flex items-center gap-2 bg-primary-container/10 border border-primary/20 px-3 py-1.5 rounded-lg text-xs">
-                <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-                <span class="font-bold text-primary font-mono">TA {{ $activeTahunAjaran->tahun }} ({{ ucfirst($activeTahunAjaran->semester) }})</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                <span class="font-bold text-primary text-sm">TA {{ $activeTahunAjaran->tahun }} ({{ ucfirst($activeTahunAjaran->semester) }})</span>
             </div>
         @else
             <div class="hidden sm:flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 px-3 py-1.5 rounded-lg text-xs">
