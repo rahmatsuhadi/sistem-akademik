@@ -1,4 +1,4 @@
-<div class="space-y-6">
+<div x-data="{ openDelete: false, selectedJadwalId: null }" class="space-y-6">
 
     <!-- Flash Message Notification -->
     @if (session()->has('message'))
@@ -181,8 +181,7 @@
                                         </button>
                                         <button 
                                             type="button" 
-                                            wire:click="deleteJadwal({{ $jadwal->id }})" 
-                                            wire:confirm="Apakah Anda yakin ingin menghapus jadwal ini?"
+                                            x-on:click="selectedJadwalId = {{ $jadwal->id }}; openDelete = true" 
                                             class="p-1.5 text-red-600 hover:bg-red-50 rounded border border-outline/60 transition cursor-pointer"
                                             title="Hapus Jadwal"
                                         >
@@ -324,6 +323,28 @@
         </form>
     </x-modal>
 
+
+    <!-- Modal Konfirmasi Hapus Jadwal -->
+    <x-modal x-model="openDelete" maxWidth="md">
+        <div class="flex items-center gap-3 text-red-700 mb-2">
+            <x-heroicon-o-exclamation-triangle class="w-6 h-6 shrink-0" />
+            <h3 class="text-base font-extrabold tracking-tight">Hapus Jadwal Pelajaran</h3>
+        </div>
+
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+            Apakah Anda yakin ingin menghapus jadwal ini? Tindakan ini akan menghapus alokasi jadwal yang dipilih dari sistem.
+        </p>
+
+        <div class="mt-6 flex justify-end gap-2">
+            <x-button variant="outline" type="button" x-on:click="openDelete = false">
+                Batal
+            </x-button>
+            <x-button variant="danger" type="button" x-on:click="$wire.deleteJadwal(selectedJadwalId); openDelete = false">
+                Hapus Jadwal
+            </x-button>
+        </div>
+    </x-modal>
 </div>
+
 
 

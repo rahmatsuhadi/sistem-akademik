@@ -1,4 +1,4 @@
-<div class="max-w-6xl mx-auto space-y-6">
+<div x-data="{ confirmPromotion: false }" class="max-w-6xl mx-auto space-y-6">
     <div class="pb-4 border-b-2 border-primary">
         <h2 class="text-xl font-black text-primary">Kenaikan Kelas & Evaluasi Akhir Tahun</h2>
         <p class="mt-1 text-xs text-on-surface-variant">Kelola promosi kenaikan kelas, tinggal kelas, dan kelulusan santri massal.</p>
@@ -229,11 +229,33 @@
                 <x-button variant="outline" type="button" wire:click="backToStep2">
                     Kembali ke Evaluasi
                 </x-button>
-                <x-button type="button" wire:click="executePromotion" wire:confirm="Apakah Anda yakin ingin mengeksekusi kenaikan kelas massal ini?">
+                <x-button type="button" x-on:click="confirmPromotion = true">
                     <x-heroicon-o-check class="w-4 h-4" />
                     Eksekusi Kenaikan Kelas
                 </x-button>
             </div>
         </div>
     @endif
+
+    <!-- Modal Konfirmasi Eksekusi Kenaikan Kelas -->
+    <x-modal x-model="confirmPromotion" maxWidth="md">
+        <div class="flex items-center gap-3 text-secondary mb-2">
+            <x-heroicon-o-arrow-trending-up class="w-6 h-6 shrink-0" />
+            <h3 class="text-base font-extrabold tracking-tight">Konfirmasi Kenaikan Kelas</h3>
+        </div>
+
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+            Apakah Anda yakin ingin mengeksekusi kenaikan kelas massal ini? Seluruh keputusan promosi santri akan disimpan ke tahun ajaran tujuan.
+        </p>
+
+        <div class="mt-6 flex justify-end gap-2">
+            <x-button variant="outline" type="button" x-on:click="confirmPromotion = false">
+                Batal
+            </x-button>
+            <x-button type="button" x-on:click="$wire.executePromotion(); confirmPromotion = false">
+                Ya, Eksekusi Sekarang
+            </x-button>
+        </div>
+    </x-modal>
 </div>
+
